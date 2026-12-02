@@ -5,6 +5,7 @@ import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.core.command.knownPlayer
 import wiki.ecohub.data.playerbase.forEachSavedProfile
 import wiki.ecohub.data.profile.PlayerProfile
 import wiki.ecohub.game.entity.player.PlayerUtils

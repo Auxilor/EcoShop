@@ -4,6 +4,7 @@ import com.willfp.ecoshop.sellchest.SellChestLimits
 import com.willfp.ecoshop.util.infiniteDisplay
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.knownPlayer
 import wiki.ecohub.game.entity.player.PlayerUtils
 
 private val setCompletions = listOf("set")
