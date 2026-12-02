@@ -11,9 +11,9 @@ import com.willfp.ecoshop.sell.Seller
 import com.willfp.ecoshop.sell.Sells
 import org.bukkit.Bukkit
 import org.bukkit.block.Container
-import wiki.ecohub.core.Eco
 import wiki.ecohub.core.scheduler.EcoTask
 import wiki.ecohub.game.entity.player.asAudience
+import wiki.ecohub.game.world.isReachable
 import wiki.ecohub.ui.text.StringUtils
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -63,7 +63,7 @@ object SellChestTask {
                 continue
             }
 
-            if (Eco.get().isOwnedByCurrentRegion(location)) {
+            if (location.isReachable()) {
                 if (sellChest(chest, type, nowTick)) budget--
                 continue
             }

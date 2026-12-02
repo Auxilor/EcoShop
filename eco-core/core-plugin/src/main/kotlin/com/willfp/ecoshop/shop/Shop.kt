@@ -1,12 +1,13 @@
 package com.willfp.ecoshop.shop
 
 import com.willfp.ecoshop.commands.shopCommand
-import com.willfp.ecoshop.runOwned
+import com.willfp.ecoshop.plugin
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.KRegistrable
 import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.addPage
@@ -116,7 +117,7 @@ class Shop(
 
         val sound = broadcastSound ?: return
         for (p in Bukkit.getOnlinePlayers()) {
-            p.runOwned { sound.playTo(p) }
+            p.runOwned(plugin) { sound.playTo(p) }
         }
     }
 

@@ -16,8 +16,8 @@ import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.config.section.getDoubleFromExpression
 import wiki.ecohub.config.section.getIntFromExpression
-import wiki.ecohub.core.Eco
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.game.world.isReachable
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
@@ -88,7 +88,7 @@ object EffectSellContainer : Effect<NoCompileData>("sell_container") {
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
         val player = data.player ?: return false
         val location = data.location ?: return false
-        if (!Eco.get().isOwnedByCurrentRegion(location)) return false
+        if (!location.isReachable()) return false
         val block = location.block
         val container = block.liveState as? Container ?: return false
 

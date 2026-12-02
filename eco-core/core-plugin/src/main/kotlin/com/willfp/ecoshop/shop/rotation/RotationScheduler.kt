@@ -1,10 +1,10 @@
 package com.willfp.ecoshop.shop.rotation
 
 import com.willfp.ecoshop.plugin
-import com.willfp.ecoshop.runOnGlobalRegion
 import com.willfp.ecoshop.shop.ShopItem
 import org.bukkit.Bukkit
 import wiki.ecohub.config.Config
+import wiki.ecohub.core.platform.runGlobal
 import wiki.ecohub.core.scheduler.EcoTask
 import wiki.ecohub.math.NumberUtils
 import java.io.File
@@ -43,7 +43,7 @@ class RotationScheduler(
         }
     }
 
-    fun forceRotate() = runOnGlobalRegion {
+    fun forceRotate() = Bukkit.getServer().runGlobal(plugin) {
         task?.cancel()
         rotate()
     }

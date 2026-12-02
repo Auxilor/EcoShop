@@ -24,7 +24,7 @@ internal fun shopCommand(shop: Shop): EcoCommand =
                 Bukkit.getPlayerExact(args[0]) ?: fail("invalid-player")
             }
 
-            target.runOwned { openShop(shop, target) }
+            target.runOwned(plugin) { openShop(shop, target) }
         }
 
         completes {

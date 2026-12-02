@@ -23,7 +23,7 @@ internal fun CommandBuilder<CommandSender>.giveWandCommand() = subcommand(
         val wand = SellWands[args.getOrNull(1)] ?: fail("sellwand.invalid-wand")
         val amount = giveAmount()
 
-        player.runOwned {
+        player.runOwned(plugin) {
             DropQueue(player).giveDirectly()
                 .addItems(List(amount) { WandItem.create(wand) })
                 .push()
@@ -46,7 +46,7 @@ internal fun CommandBuilder<CommandSender>.giveSellChestCommand() = subcommand(
         val type = SellChestTypes[args.getOrNull(1)] ?: fail("sellchest.invalid-type")
         val amount = giveAmount()
 
-        player.runOwned {
+        player.runOwned(plugin) {
             DropQueue(player).giveDirectly()
                 .addItems(stacksOf(amount) { SellChestItem.create(type) })
                 .push()

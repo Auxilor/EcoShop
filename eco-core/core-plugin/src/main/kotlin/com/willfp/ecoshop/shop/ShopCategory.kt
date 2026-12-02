@@ -1,13 +1,13 @@
 package com.willfp.ecoshop.shop
 
 import com.willfp.ecoshop.plugin
-import com.willfp.ecoshop.runOwned
 import com.willfp.ecoshop.shop.gui.RotationSlot
 import com.willfp.ecoshop.shop.rotation.RotationScheduler
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.KRegistrable
+import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.modify
 import wiki.ecohub.game.sound.PlayableSound
@@ -190,7 +190,7 @@ class ShopCategory(
                         } else null
 
                         for (player in Bukkit.getOnlinePlayers()) {
-                            player.runOwned {
+                            player.runOwned(plugin) {
                                 if (message != null) {
                                     player.sendMessage(message)
                                 }
