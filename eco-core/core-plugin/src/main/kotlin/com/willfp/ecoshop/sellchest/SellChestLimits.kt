@@ -3,16 +3,16 @@ package com.willfp.ecoshop.sellchest
 import com.willfp.ecoshop.plugin
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
+import wiki.ecohub.core.platform.NumericalPermissions
+import wiki.ecohub.core.platform.grantedPermissions
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import wiki.ecohub.game.entity.player.profile
 
-private const val LIMIT_PREFIX = "ecoshop.sellchest.limit."
+private const val LIMIT_PREFIX = "ecoshop.sellchest.limit"
 
 internal fun resolveChestLimit(grantedPermissions: Collection<String>, default: Int): Int {
-    val limits = grantedPermissions
-        .filter { it.startsWith(LIMIT_PREFIX) }
-        .mapNotNull { it.removePrefix(LIMIT_PREFIX).toIntOrNull() }
+    val limits = NumericalPermissions.values(grantedPermissions, LIMIT_PREFIX).map { it.toInt() }
 
     if (limits.isEmpty()) return default
     if (limits.any { it < 0 }) return -1
@@ -29,7 +29,7 @@ object SellChestLimits {
     )
 
     fun limitFor(player: Player): Int = resolveChestLimit(
-        player.effectivePermissions.filter { it.value }.map { it.permission },
+        player.grantedPermissions,
         plugin.configYml.getIntOrNull("sell-chests.default-limit") ?: 5
     )
 
