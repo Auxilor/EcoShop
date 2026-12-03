@@ -7,7 +7,7 @@ import com.willfp.ecoshop.shop.sell
 import org.bukkit.Material
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
-import wiki.ecohub.game.drop.DropQueue
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -55,10 +55,7 @@ object SellGUI {
 
                 val unsold = items.sell(player, null, SellSource.GUI)
 
-                DropQueue(player)
-                    .addItems(unsold)
-                    .giveDirectly()
-                    .push()
+                player.giveOrDrop(unsold)
             }
 
             addCustomSlots(plugin.configYml, "sell-gui")

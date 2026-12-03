@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
-import wiki.ecohub.game.drop.DropQueue
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.entity.runOwned
 
 private const val AMOUNT_ARGS = 3
@@ -24,9 +24,7 @@ internal fun CommandBuilder<CommandSender>.giveWandCommand() = subcommand(
         val amount = giveAmount()
 
         player.runOwned(plugin) {
-            DropQueue(player).giveDirectly()
-                .addItems(List(amount) { WandItem.create(wand) })
-                .push()
+            player.giveOrDrop(List(amount) { WandItem.create(wand) })
 
             reply("sellwand.given", "amount" to amount, "wand" to wand.displayName, "player" to player.name)
         }
@@ -47,9 +45,7 @@ internal fun CommandBuilder<CommandSender>.giveSellChestCommand() = subcommand(
         val amount = giveAmount()
 
         player.runOwned(plugin) {
-            DropQueue(player).giveDirectly()
-                .addItems(stacksOf(amount) { SellChestItem.create(type) })
-                .push()
+            player.giveOrDrop(stacksOf(amount) { SellChestItem.create(type) })
 
             reply("sellchest.given", "amount" to amount, "type" to type.displayName, "player" to player.name)
         }
