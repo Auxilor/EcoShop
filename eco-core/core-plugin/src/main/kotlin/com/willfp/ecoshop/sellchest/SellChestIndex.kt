@@ -7,6 +7,7 @@ import org.bukkit.Chunk
 import org.bukkit.Location
 import org.bukkit.block.Block
 import wiki.ecohub.core.plugin.startup.Prerequisite
+import wiki.ecohub.game.world.forEachLoadedChunk
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
@@ -105,32 +106,12 @@ object SellChestIndex {
         }
     }
 
+    /**
+     * Rebuild the index from every loaded chunk, each read on the thread that owns it.
+     */
     fun rescanLoaded() {
-        if (Prerequisite.HAS_FOLIA.isMet) {
-            rescanIndexed()
-            return
-        }
-
         chests.clear()
         SellChestHolograms.clear()
-        for (world in Bukkit.getWorlds()) {
-            for (chunk in world.loadedChunks) {
-                scanChunk(chunk)
-            }
-        }
-    }
-
-    private fun rescanIndexed() {
-        val indexedChunks = chests.keys.map { Triple(it.world, it.x shr 4, it.z shr 4) }.toSet()
-        chests.clear()
-        SellChestHolograms.clear()
-        for ((worldId, chunkX, chunkZ) in indexedChunks) {
-            val world = Bukkit.getWorld(worldId) ?: continue
-            plugin.scheduler.at(world, chunkX, chunkZ).run {
-                if (world.isChunkLoaded(chunkX, chunkZ)) {
-                    scanChunk(world.getChunkAt(chunkX, chunkZ))
-                }
-            }
-        }
+        forEachLoadedChunk(plugin, ::scanChunk)
     }
 }
