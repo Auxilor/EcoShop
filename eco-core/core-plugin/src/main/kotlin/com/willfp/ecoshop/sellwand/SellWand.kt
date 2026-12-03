@@ -3,6 +3,7 @@ package com.willfp.ecoshop.sellwand
 import com.willfp.ecoshop.plugin
 import com.willfp.ecoshop.sell.ItemFilter
 import com.willfp.ecoshop.sell.SellBypass
+import com.willfp.ecoshop.util.withDefaultName
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ViolationContext
 import wiki.ecohub.core.registry.KRegistrable
@@ -24,6 +25,7 @@ class SellWand(
     private val context = ViolationContext(plugin, "sell wand $id")
 
     val baseItem = Items.lookup(config.getString("item")).getItem()
+        .withDefaultName(config.getFormattedStringOrNull("name"))
 
     val displayName: String = config.getFormattedStringOrNull("name") ?: id
 

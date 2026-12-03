@@ -1,5 +1,5 @@
 name: "&6Sell Wand"
-item: blaze_rod glint name:"&6Sell Wand"
+item: blaze_rod glint
 lore:
   - "&7Right-click a container to sell its contents."
   - "&7Left-click to preview."

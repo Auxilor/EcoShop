@@ -4,8 +4,8 @@
 # including in subfolders if you want to organize your sell wand configs
 # _example.yml is not loaded.
 
-name: "&6Golden Sell Wand" # The display name used in messages.
-item: blaze_rod glint name:"&6Golden Sell Wand" # The base item. Also available as ecoshop:sellwand_<id> in item lookups.
+name: "&6Golden Sell Wand" # The display name used in messages and on the item.
+item: blaze_rod glint # The base item. Also available as ecoshop:sellwand_<id> in item lookups.
 lore: # Supports %uses%, %max_uses%, %multiplier%, %sold_items% and %sold_value%.
   - "&7Right-click a container to sell its contents."
   - "&7Left-click to preview."

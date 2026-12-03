@@ -127,6 +127,7 @@ class ShopItem(
     )
         .setAmount(buyAmount)
         .addLoreLines(config.getStrings("gui.display.lore"))
+        .apply { config.getStringOrNull("gui.display.name")?.let { setDisplayName(it) } }
         .build()
 
     val displayItem: ItemStack

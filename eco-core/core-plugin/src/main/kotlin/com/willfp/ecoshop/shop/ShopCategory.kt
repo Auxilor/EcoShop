@@ -8,14 +8,13 @@ import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.KRegistrable
 import wiki.ecohub.game.entity.runOwned
-import wiki.ecohub.game.item.Items
-import wiki.ecohub.game.item.builder.modify
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.addPage
 import wiki.ecohub.modules.menus.addPageChanger
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.menuStateVar
@@ -70,9 +69,10 @@ class ShopCategory(
         private set
 
     val slot: Slot = slot({ player, _ ->
-        Items.lookup(config.getString("item")).modify {
-            addLoreLines(config.getStrings("lore").formatEco(player, true))
-        }
+        config.getConfigItem(
+            name = config.getStringOrNull("name")?.formatEco(player, true),
+            lore = config.getStrings("lore").formatEco(player, true)
+        )
     }) {
         onLeftClick { player, _, _, previousMenu ->
             // Previous for category should be shop
@@ -211,7 +211,7 @@ class ShopCategory(
                 setMask(pageConfig)
 
                 addComponent(
-                    ConfigButton(config.getSubsection("gui.backwards-arrow")) { player, _, _, menu ->
+                    ConfigButton(config.getSubsection("gui.backwards-arrow"), state = "active") { player, _, _, menu ->
                         menu.kickBack(player)
                     }
                 )

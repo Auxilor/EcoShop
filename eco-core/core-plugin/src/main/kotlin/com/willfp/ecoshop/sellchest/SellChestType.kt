@@ -3,6 +3,7 @@ package com.willfp.ecoshop.sellchest
 import com.willfp.ecoshop.plugin
 import com.willfp.ecoshop.sell.ItemFilter
 import com.willfp.ecoshop.sell.SellBypass
+import com.willfp.ecoshop.util.withDefaultName
 import org.bukkit.Material
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.plugin.startup.Prerequisite
@@ -28,12 +29,14 @@ class SellChestType(
             Material.CHEST
         }
 
-    val baseItem = Items.lookup(config.getString("item")).getItem().let { item ->
-        if (item.type != block) {
-            plugin.logger.warning("[sell chest $id] item material ${item.type} does not match block $block; using $block")
-            if (Prerequisite.HAS_PAPER.isMet) item.withType(block) else item.clone().apply { type = block }
-        } else item
-    }
+    val baseItem = Items.lookup(config.getString("item")).getItem()
+        .withDefaultName(config.getFormattedStringOrNull("name"))
+        .let { item ->
+            if (item.type != block) {
+                plugin.logger.warning("[sell chest $id] item material ${item.type} does not match block $block; using $block")
+                if (Prerequisite.HAS_PAPER.isMet) item.withType(block) else item.clone().apply { type = block }
+            } else item
+        }
 
     val loreTemplate: List<String> = config.getFormattedStrings("lore")
 

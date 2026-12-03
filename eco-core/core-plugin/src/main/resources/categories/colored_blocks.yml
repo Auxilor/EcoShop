@@ -1,4 +1,5 @@
-item: lime_concrete name:"&aColored Blocks"
+item: lime_concrete
+name: "&aColored Blocks"
 lore: [ ]
 
 dynamic-pricing:
@@ -35,12 +36,17 @@ gui:
 
   forwards-arrow:
     column: 6
-    item: arrow name:"&fNext Page"
-    item-inactive: gray_dye name:"&7Next Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fNext Page"
+      inactive: "&7Next Page"
     row: 6
   backwards-arrow:
     column: 4
-    item: arrow name:"&fPrevious Page"
+    item: arrow
+    name: "&fPrevious Page"
     row: 6
 
   pages:
