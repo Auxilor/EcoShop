@@ -15,6 +15,8 @@ import wiki.ecohub.modules.menus.addPageChanger
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
+import wiki.ecohub.modules.menus.menu.popPreviousMenu
+import wiki.ecohub.modules.menus.menu.pushPreviousMenu
 import wiki.ecohub.modules.menus.page.PageChanger
 import wiki.ecohub.modules.menus.setMask
 import wiki.ecohub.ui.text.StringUtils
@@ -32,12 +34,12 @@ fun Menu.openWithParentShop(player: Player, from: Menu) {
 fun Menu.openAndStack(player: Player, from: Menu) {
     val parent = from.parentShop[player]
     this.open(player)
-    this.previousMenus[player] += from
+    this.pushPreviousMenu(player, from)
     this.parentShop[player] = parent
 }
 
 fun Menu.kickBack(player: Player) =
-    this.previousMenus[player].popOrNull()?.openWithParentShop(player, this) ?: player.closeInventory()
+    this.popPreviousMenu(player)?.openWithParentShop(player, this) ?: player.closeInventory()
 
 class Shop(
     override val id: String,

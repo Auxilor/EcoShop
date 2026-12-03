@@ -26,14 +26,9 @@ import wiki.ecohub.modules.menus.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.ui.text.StringUtils
 import wiki.ecohub.ui.text.formatEco
-import java.util.Stack
 
 // Menu state keys
-val Menu.previousMenus by menuStateVar<Stack<Menu>>("previous-menu", Stack())
 val Menu.parentShop by menuStateVar<Shop>("parent-shop")
-
-fun <T> Stack<T>.popOrNull(): T? =
-    if (this.empty()) null else this.pop()
 
 class ShopCategory(
     override val id: String,
