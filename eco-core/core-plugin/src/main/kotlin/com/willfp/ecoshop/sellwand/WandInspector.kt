@@ -11,6 +11,7 @@ import wiki.ecohub.provider.hologram.Hologram
 import wiki.ecohub.provider.hologram.HologramManager
 import wiki.ecohub.provider.hologram.HologramOptions
 import wiki.ecohub.ui.text.StringUtils
+import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
@@ -30,7 +31,7 @@ object WandInspector {
 
         val quote = Sells.quoter.quote(WandSeller.requestFor(player, container, WandProfile.of(wand)))
         val totals = SellTotals.of(quote)
-        val amount = "%,d".format(java.util.Locale.ROOT, totals.units)
+        val amount = "%,d".format(Locale.ROOT, totals.units)
         val price = SellValueFormat.format(totals, player)
         val unsold = quote.unsold.map { it.index }.distinct().size.toString()
 
