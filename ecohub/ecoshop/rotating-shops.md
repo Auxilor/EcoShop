@@ -132,7 +132,8 @@ These two keys live at the **top level** of the language file, not under `messag
 Because a category's `lore:` (the lore on its icon inside the parent shop) is rendered with placeholders enabled, you can drop the countdown straight into it:
 
 ```yaml
-item: diamond_sword name:"&fRotating Gear"
+item: diamond_sword
+name: "&fRotating Gear"
 lore:
   - "&aBuy all the best gear here!"
   - "&7Next rotation: &f%ecoshop_rotation_rotating_gear%"

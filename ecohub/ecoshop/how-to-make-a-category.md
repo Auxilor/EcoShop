@@ -42,7 +42,8 @@ Here is a complete category with every part in place:
 
 ```yaml
 # === Category info: icon, lore, access ===
-item: diamond_sword name:"&fExample Category" # The icon shown for this category in a shop.
+item: diamond_sword # The icon shown for this category in a shop.
+name: "&fExample Category" # The name of that icon.
 lore: # Lore lines on that icon.
   - "&aBuy all the best gear here!"
 permission: ecoshop.category.permission1 # Optional; permission required to open the category.
@@ -61,12 +62,14 @@ gui:
   rows: 6 # Height of the menu (1-6).
   title: "Demo Category" # The menu title.
   forwards-arrow:
-    item: arrow name:"&fNext Page"
+    item: arrow
+    name: "&fNext Page"
     row: 6
     column: 6
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
   backwards-arrow:
-    item: arrow name:"&fPrevious Page"
+    item: arrow
+    name: "&fPrevious Page"
     row: 6
     column: 4
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
@@ -94,11 +97,14 @@ items: [] # Each entry is a shop item; see How to make an Item.
 These fields decide how the category looks in its parent shop and who may open it.
 
 ```yaml
-item: diamond_sword name:"&fExample Category" # The icon shown for this category in a shop.
+item: diamond_sword # The icon shown for this category in a shop.
+name: "&fExample Category" # The name of that icon.
 lore: # Lore lines on that icon.
   - "&aBuy all the best gear here!"
 permission: ecoshop.category.permission1 # Optional; without it the category is open to everyone.
 ```
+
+The older form with the name inline in the item (`item: diamond_sword name:"&fExample Category"`) still works.
 
 ### Dynamic pricing
 
@@ -129,12 +135,14 @@ gui:
   rows: 6 # Height of the menu (1-6).
   title: "Demo Category" # The menu title.
   forwards-arrow: # Hidden on the last page.
-    item: arrow name:"&fNext Page"
+    item: arrow
+    name: "&fNext Page"
     row: 6
     column: 6
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
   backwards-arrow: # Hidden on the first page.
-    item: arrow name:"&fPrevious Page"
+    item: arrow
+    name: "&fPrevious Page"
     row: 6
     column: 4
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
@@ -142,6 +150,8 @@ gui:
     - page: 1
       custom-slots: [ ] # Add as many pages as you want by appending to this list.
 ```
+
+The arrows also take `item.active` / `item.inactive` and `name.active` / `name.inactive` to show a different button on the last page. The older inline `name:"..."` and `item-inactive` forms still work.
 
 ### Items
 
