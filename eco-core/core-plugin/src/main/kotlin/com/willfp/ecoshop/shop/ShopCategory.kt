@@ -15,6 +15,7 @@ import wiki.ecohub.modules.menus.addPageChanger
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.getConfigItem
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.menuStateVar
@@ -85,7 +86,7 @@ class ShopCategory(
         }
     }
 
-    private val menu: Menu = menu(config.getInt("gui.rows")) {
+    private val menu: Menu = menu(config.getGUIRows("gui")) {
         val pages = config.getSubsections("gui.pages")
 
         setTitle(StringUtils.format(config.getString("gui.title")))

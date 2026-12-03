@@ -15,6 +15,7 @@ import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.getConfigItem
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -62,7 +63,7 @@ class SellMenu(
         }
     }
 
-    private val menu = menu(plugin.configYml.getInt("sell-menu.rows")) {
+    private val menu = menu(plugin.configYml.getGUIRows("sell-menu")) {
         setTitle(
             plugin.configYml.getFormattedString("sell-menu.title")
                 .replace("%item%", item.displayName)

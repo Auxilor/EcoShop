@@ -12,6 +12,7 @@ import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.addPage
 import wiki.ecohub.modules.menus.addPageChanger
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -70,7 +71,7 @@ class Shop(
         }
     }
 
-    val menu = if (config.has("pages")) menu(config.getInt("rows")) {
+    val menu = if (config.has("pages")) menu(config.getGUIRows()) {
         val pages = config.getSubsections("pages")
 
         setTitle(StringUtils.format(config.getString("title")))

@@ -8,6 +8,7 @@ import org.bukkit.entity.Player
 import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -20,7 +21,7 @@ class MoreMenu(
     private val key: String,
     val slotBuilder: (amount: Int, stacks: Int) -> Slot,
 ) {
-    private val menu = menu(plugin.configYml.getInt("$key-more.rows")) {
+    private val menu = menu(plugin.configYml.getGUIRows("$key-more")) {
         setTitle(
             plugin.configYml.getFormattedString("$key-more.title")
                 .replace("%item%", item.displayName)
