@@ -40,8 +40,8 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 
 ```yaml
 # === Item: the wand item ===
-name: "&6Golden Sell Wand" # The display name used in messages and on the item.
-item: blaze_rod glint # The wand item.
+name: "&6Golden Sell Wand" # The display name used in messages.
+item: blaze_rod glint name:"&6Golden Sell Wand" # The wand item.
 lore: # Lore applied to the wand.
   - "&7Right-click a container to sell its contents."
   - "&7Left-click to preview."
@@ -105,15 +105,13 @@ inspect:
 The wand item players hold, with its name and lore. The lore is updated after every use, so it can show the wand's remaining uses and lifetime stats.
 
 ```yaml
-name: "&6Golden Sell Wand" # The display name used in messages and on the item.
-item: blaze_rod glint # The wand item.
+name: "&6Golden Sell Wand" # The display name used in messages.
+item: blaze_rod glint name:"&6Golden Sell Wand" # The wand item.
 lore: # Lore applied to the wand.
   - "&7Right-click a container to sell its contents."
   - "&7Uses left: &e%uses%"
   - "&7Sold: &a%sold_items%&7 items for &a%sold_value%"
 ```
-
-The older form with the name inline in the item (`item: blaze_rod glint name:"&6Golden Sell Wand"`) still works; an inline name is kept over `name` on the item.
 
 :::info
 A wand only sells items that are sellable in a shop, at that item's shop price. Every sell rule on the shop item still applies, including `limit`, `global-limit`, `conditions`, and the `ecoshop.sell.<id>` permission. Anything the wand can't sell stays in the container.

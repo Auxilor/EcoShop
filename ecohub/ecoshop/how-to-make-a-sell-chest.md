@@ -38,8 +38,8 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 
 ```yaml
 # === Item: the sell chest item ===
-name: "&aSell Chest" # The display name used in messages and on the item.
-item: chest glint # The sell chest item.
+name: "&aSell Chest" # The display name used in messages.
+item: chest glint name:"&aSell Chest" # The sell chest item.
 lore: # Lore applied to the item.
   - "&7Automatically sells its contents."
   - "&7Sold: &a%sold_items%&7 items for &a%sold_value%"
@@ -77,15 +77,13 @@ hologram:
 The sell chest item players place, with its name, lore, and the block it becomes.
 
 ```yaml
-name: "&aSell Chest" # The display name used in messages and on the item.
-item: chest glint # The sell chest item.
+name: "&aSell Chest" # The display name used in messages.
+item: chest glint name:"&aSell Chest" # The sell chest item.
 lore: # Lore applied to the item.
   - "&7Automatically sells its contents."
   - "&7Sold: &a%sold_items%&7 items for &a%sold_value%"
 block: chest # The placed block: chest, trapped_chest, or barrel.
 ```
-
-The older form with the name inline in the item (`item: chest glint name:"&aSell Chest"`) still works; an inline name is kept over `name` on the item.
 
 The item always places as `block`, even if `item` is a different material. When a sell chest is broken, it drops its contents and a sell chest item that keeps its lifetime stats, so placing it again carries on from where it left off.
 
