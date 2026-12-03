@@ -1,0 +1,178 @@
+# Russian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#76b852&lEcoShop&r &8» &r"
+  no-permission: "&cУ тебя нет прав на это!"
+  not-player: "&cЭту команду может выполнить только игрок"
+  invalid-command: "&cНеизвестная подкоманда!"
+  reloaded: "Перезагружено за %time% мс! Загружено магазинов: %shops%, категорий: %categories%."
+
+  must-specify-player: "&cУкажи игрока!"
+  invalid-player: "&cНеверный игрок!"
+  must-specify-item: "&cУкажи предмет!"
+  invalid-item: "&cНеверный предмет!"
+  invalid-history-type: "&cТип должен быть одним из: buy, sell, all!"
+  no-history-found: "&cИстория сделок игрока &r%player%&c не найдена!"
+  history-header: "&fДо &r%amount%&f сделок игрока &r%player%&f:"
+  reset-buys: "&fСброшено число покупок &r%item%&f игроком &r%player%&r&f!"
+  reset-buys-batch: "&fИстория покупок сброшена: игроков &r%players%&f, предметов &r%items%&f (сбросов: &r%resets%&f)."
+  reset-sells: "&fСброшено число продаж &r%item%&f игроком &r%player%&r&f!"
+  reset-sells-batch: "&fИстория продаж сброшена: игроков &r%players%&f, предметов &r%items%&f (сбросов: &r%resets%&f)."
+  reset-dynamic-pricing: "&fДинамические цены для &r%item%&f сброшены!"
+  reset-dynamic-pricing-batch: "&fДинамические цены сброшены для предметов: &r%items%&f."
+  invalid-amount: "&cНеверное количество!"
+  max-purchase-amount-exceeded: "&cНельзя купить больше %maxAmount% шт. предмета за раз!"
+
+  sell-status:
+    cannot-sell: "&cЭтот предмет нельзя продать!"
+    sold-too-many: "&cТы больше не можешь продать этот предмет!"
+    global-sold-too-many: "&cСерверу больше не нужен этот предмет!"
+    no-permission: "&cУ тебя нет прав на продажу этого предмета!"
+    missing-requirements: "&cТы не можешь продать этот предмет!"
+    dont-have-item: "&cУ тебя нет этого предмета!"
+    dont-have-enough: "&cУ тебя недостаточно этого предмета!"
+
+  buy-status:
+    cannot-buy: "&cЭтот предмет нельзя купить!"
+    bought-too-many: "&cТы больше не можешь купить этот предмет!"
+    no-permission: "&cУ тебя нет прав на покупку этого предмета!"
+    missing-requirements: "&cТы не можешь купить этот предмет!"
+    cannot-afford: "&cДля покупки нужно &a%price%&r&c!"
+    global-bought-too-many: "&cНа сервере закончился запас!"
+    inventory-full: "&cТвой инвентарь полон!"
+    too-many-at-once: "&cНельзя купить столько за раз!"
+
+  bought-item: "&fТы купил %item%&r&f за %price%&r&f!"
+  bought-item-multiple: "&fТы купил %amount%x&r %item%&r&f за %price%&r&f!"
+  sold-item: "&fТы продал %amount%x&r %item%&r&f за %price%&r&f!"
+  sold-multiple: "&fТы продал предметы (%amount%) за %price%&r&f!"
+
+  must-specify-sell-type: "&cУкажи тип продажи! (hand/all/handall)"
+  invalid-sell-type: "&cНеверный тип продажи! (hand/all/handall)"
+
+  not-sellable: "&cТы не можешь продать этот предмет!"
+  no-sellable: "&cВ твоём инвентаре нет предметов для продажи!"
+
+  invalid-shop-config: "&cКонфиг магазина %shop% неверный! Проверь, что direct-category указывает на существующую категорию."
+
+  rotate-success: "&fПринудительная ротация категории &r%category%&f!"
+  rotated: "&fМагазин &r%category%&f обновил ассортимент!"
+  invalid-category: "&cНеверная категория: %category%"
+  must-specify-category: "&cУкажи категорию!"
+
+  sellwand:
+    invalid: "&cЭтого жезла продажи больше нет!"
+    no-access: "&cНельзя использовать жезл продажи на этом контейнере!"
+    no-permission: "&cУ тебя нет прав на использование жезлов продажи!"
+    missing-requirements: "&cЗдесь нельзя использовать этот жезл продажи!"
+    no-uses: "&cУ этого жезла продажи закончились использования!"
+    on-cooldown: "&cПодожди &e%time%s&c перед повторным использованием!"
+    period-limit: "&cТы слишком часто использовал этот жезл! Сброс через &e%time%&c."
+    nothing-sold: "&cИз этого контейнера нечего продать!"
+    sold: "&fПродано предметов: &a%amount%&f за &a%price%&f! &7(осталось использований: %uses%)"
+    given: "&fВыдано &a%amount%x %wand%&f игроку &a%player%&f!"
+    invalid-wand: "&cНеверный жезл продажи!"
+    inspect: "&fБудет продано предметов: &a%amount%&f за &a%price%&f. &7(не продаётся стаков: %unsold%; бустеры не учтены)"
+
+  sellchest:
+    limit-reached: "&cТы уже поставил максимум сундуков продажи: &e%limit%&c!"
+    not-owner: "&cЭтот сундук продажи принадлежит &e%owner%&c!"
+    sold: "&fСундук продажи продал предметов: &a%amount%&f за &a%price%"
+    offline-summary: "&fПока тебя не было, твои сундуки продажи заработали &a%price%&f за предметы: &a%amount%&f."
+    given: "&fВыдано &a%amount%x %type%&f игроку &a%player%&f!"
+    invalid-type: "&cНеверный тип сундука продажи!"
+    count: "&fУ &a%player%&f сундуков продажи: &a%count%&f/&a%limit%"
+    count-set: "&fЧисло сундуков продажи игрока &a%player%&f установлено на &a%count%&f."
+
+rotation-countdown: "%hours%ч %minutes%м %seconds%с"
+rotation-ready: "Скоро ротация..."
+infinite: "∞"
+
+lore:
+  missing-requirements:
+    - "&cТы не можешь купить этот предмет!"
+  no-permission:
+    - "&cУ тебя нет прав на покупку этого предмета!"
+
+one-buy-price:
+  - "&fЦена: &a%price%"
+dual-buy-price:
+  - "&fЦена: &a%price%&r&f или &a%alt_price%"
+cant-buy-again:
+  - "&cТы больше не можешь купить этот предмет!"
+
+buy-price:
+  - "&fЦена покупки: &a%price%&r&f за шт."
+sell-price:
+  - "&fЦена продажи: &c%price%&r&f за шт."
+
+confirm-buy-price:
+  - "&fЦена покупки: &a%price%"
+confirm-sell-price:
+  - "&fЦена продажи: &c%price%"
+
+quick-buy:
+  - "&8&oShift + ЛКМ: быстро купить %amount%"
+quick-sell:
+  - "&8&oShift + ПКМ: быстро продать всё"
+
+quick-buy-alt-present:
+  - "&8&oБыстро купить %amount% за %price%&r&8&o: Shift + ЛКМ"
+quick-buy-alt:
+  - "&8&oБыстро купить %amount% за %price%&r&8&o: Shift + ПКМ"
+
+multiple-format:
+  1: "$0"
+  2: "$0&r&f и &r$1"
+  3: "$0&r&f, &r$1&r&f и &r$2"
+  4: "$0&r&f, &r$1&r&f, &r$2&r&f и &r$3"
+  5: "$0&r&f, &r$1&r&f, &r$2&r&f, &r$3&r&f и &r$4"
+
+configs:
+  config:
+    buy-menu:
+      title: "Покупка: %item%"
+      buy-more:
+        item: emerald 64 unbreaking:1 hide_enchants name:"&aКупить больше"
+      cancel:
+        item: barrier name:"&cОтмена"
+      confirm:
+        item: diamond unbreaking:1 hide_enchants name:"&aПодтвердить"
+    buy-more:
+      title: "Купить больше: %item%"
+      item-name: "&fКупить стаков: &a%stacks%&f"
+      back:
+        item: arrow 1 name:"&cНазад"
+    sell-menu:
+      title: "Продажа: %item%"
+      sell-more:
+        item: emerald 64 unbreaking:1 hide_enchants name:"&aПродать больше"
+      cancel:
+        item: barrier name:"&cОтмена"
+      confirm:
+        item: diamond unbreaking:1 hide_enchants name:"&aПодтвердить"
+      sell-all-button:
+        item: hopper name:"&aПродать всё"
+        lore:
+          - "&7Продай все подходящие предметы, что у тебя есть"
+          - "&7Количество: &e%amount%"
+          - "&7Цена: &e%price%"
+    sell-more:
+      title: "Продать больше: %item%"
+      item-name: "&fПродать стаков: &a%stacks%&f"
+      back:
+        item: arrow 1 name:"&cНазад"
+    sell-gui:
+      title: "Продажа предметов"

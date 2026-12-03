@@ -1,0 +1,178 @@
+# Polish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#76b852&lEcoShop&r &8» &r"
+  no-permission: "&cNie masz uprawnień, aby to zrobić!"
+  not-player: "&cTę komendę może wykonać tylko gracz"
+  invalid-command: "&cNieznana podkomenda!"
+  reloaded: "Przeładowano w %time%ms! Załadowano sklepy: %shops% i kategorie: %categories%."
+
+  must-specify-player: "&cMusisz podać gracza!"
+  invalid-player: "&cNieprawidłowy gracz!"
+  must-specify-item: "&cMusisz podać przedmiot!"
+  invalid-item: "&cNieprawidłowy przedmiot!"
+  invalid-history-type: "&cTyp musi być jednym z: buy, sell, all!"
+  no-history-found: "&cNie znaleziono historii transakcji gracza &r%player%&c!"
+  history-header: "&fDo &r%amount%&f transakcji gracza &r%player%&f:"
+  reset-buys: "&fZresetowano liczbę zakupów &r%item%&f przez &r%player%&r&f!"
+  reset-buys-batch: "&fZresetowano historię zakupów dla graczy: &r%players%&f, przedmiotów: &r%items%&f (resetów: &r%resets%&f)."
+  reset-sells: "&fZresetowano liczbę sprzedaży &r%item%&f przez &r%player%&r&f!"
+  reset-sells-batch: "&fZresetowano historię sprzedaży dla graczy: &r%players%&f, przedmiotów: &r%items%&f (resetów: &r%resets%&f)."
+  reset-dynamic-pricing: "&fZresetowano dynamiczne ceny dla &r%item%&f!"
+  reset-dynamic-pricing-batch: "&fZresetowano dynamiczne ceny dla przedmiotów: &r%items%&f."
+  invalid-amount: "&cNieprawidłowa ilość!"
+  max-purchase-amount-exceeded: "&cNie możesz kupić naraz więcej niż %maxAmount% sztuk przedmiotu!"
+
+  sell-status:
+    cannot-sell: "&cTego przedmiotu nie można sprzedać!"
+    sold-too-many: "&cNie możesz ponownie sprzedać tego przedmiotu!"
+    global-sold-too-many: "&cSerwer nie potrzebuje już więcej tego przedmiotu!"
+    no-permission: "&cNie masz uprawnień, aby sprzedać ten przedmiot!"
+    missing-requirements: "&cNie możesz sprzedać tego przedmiotu!"
+    dont-have-item: "&cNie masz tego przedmiotu!"
+    dont-have-enough: "&cMasz za mało tego przedmiotu!"
+
+  buy-status:
+    cannot-buy: "&cTego przedmiotu nie można kupić!"
+    bought-too-many: "&cNie możesz ponownie kupić tego przedmiotu!"
+    no-permission: "&cNie masz uprawnień, aby kupić ten przedmiot!"
+    missing-requirements: "&cNie możesz kupić tego przedmiotu!"
+    cannot-afford: "&cPotrzebujesz &a%price%&r&c, aby to kupić!"
+    global-bought-too-many: "&cSerwer nie ma już zapasów!"
+    inventory-full: "&cTwój ekwipunek jest pełny!"
+    too-many-at-once: "&cNie możesz kupić tylu naraz!"
+
+  bought-item: "&fKupiłeś %item%&r&f za %price%&r&f!"
+  bought-item-multiple: "&fKupiłeś %amount%x&r %item%&r&f za %price%&r&f!"
+  sold-item: "&fSprzedałeś %amount%x&r %item%&r&f za %price%&r&f!"
+  sold-multiple: "&fSprzedałeś przedmioty (%amount%) za %price%&r&f!"
+
+  must-specify-sell-type: "&cMusisz podać typ sprzedaży! (hand/all/handall)"
+  invalid-sell-type: "&cNieprawidłowy typ sprzedaży! (hand/all/handall)"
+
+  not-sellable: "&cNie możesz sprzedać tego przedmiotu!"
+  no-sellable: "&cW twoim ekwipunku nie ma przedmiotów na sprzedaż!"
+
+  invalid-shop-config: "&cTwój config sklepu %shop% jest nieprawidłowy! Sprawdź, czy direct-category wskazuje na istniejącą kategorię."
+
+  rotate-success: "&fWymuszono rotację kategorii &r%category%&f!"
+  rotated: "&fSklep &r%category%&f odnowił asortyment!"
+  invalid-category: "&cNieprawidłowa kategoria: %category%"
+  must-specify-category: "&cMusisz podać kategorię!"
+
+  sellwand:
+    invalid: "&cTa różdżka sprzedaży już nie istnieje!"
+    no-access: "&cNie możesz użyć różdżki sprzedaży na tym pojemniku!"
+    no-permission: "&cNie masz uprawnień do używania różdżek sprzedaży!"
+    missing-requirements: "&cNie możesz tu użyć tej różdżki sprzedaży!"
+    no-uses: "&cTa różdżka sprzedaży nie ma już użyć!"
+    on-cooldown: "&cPoczekaj &e%time%s&c, zanim użyjesz tego ponownie!"
+    period-limit: "&cOstatnio użyłeś tej różdżki zbyt wiele razy! Reset za &e%time%&c."
+    nothing-sold: "&cNic z tego pojemnika nie dało się sprzedać!"
+    sold: "&fSprzedano &a%amount%&f przedmiotów za &a%price%&f! &7(pozostało użyć: %uses%)"
+    given: "&fDano &a%amount%x %wand%&f graczowi &a%player%&f!"
+    invalid-wand: "&cNieprawidłowa różdżka sprzedaży!"
+    inspect: "&fSprzedałoby to &a%amount%&f przedmiotów za &a%price%&f. &7(%unsold% stacków nie do sprzedania; bez boosterów)"
+
+  sellchest:
+    limit-reached: "&cPostawiłeś już maksymalną liczbę &e%limit%&c skrzyń sprzedaży!"
+    not-owner: "&cTa skrzynia sprzedaży należy do &e%owner%&c!"
+    sold: "&fSkrzynia sprzedaży sprzedała &a%amount%&f przedmiotów za &a%price%"
+    offline-summary: "&fPod twoją nieobecność twoje skrzynie sprzedaży zarobiły &a%price%&f za &a%amount%&f przedmiotów."
+    given: "&fDano &a%amount%x %type%&f graczowi &a%player%&f!"
+    invalid-type: "&cNieprawidłowy typ skrzyni sprzedaży!"
+    count: "&a%player%&f ma &a%count%&f/&a%limit%&f skrzyń sprzedaży."
+    count-set: "&fUstawiono liczbę skrzyń sprzedaży gracza &a%player%&f na &a%count%&f."
+
+rotation-countdown: "%hours%h %minutes%m %seconds%s"
+rotation-ready: "Wkrótce rotacja..."
+infinite: "∞"
+
+lore:
+  missing-requirements:
+    - "&cNie możesz kupić tego przedmiotu!"
+  no-permission:
+    - "&cNie masz uprawnień, aby kupić ten przedmiot!"
+
+one-buy-price:
+  - "&fCena: &a%price%"
+dual-buy-price:
+  - "&fCena: &a%price%&r&f lub &a%alt_price%"
+cant-buy-again:
+  - "&cNie możesz ponownie kupić tego przedmiotu!"
+
+buy-price:
+  - "&fCena zakupu: &a%price%&r&f za sztukę"
+sell-price:
+  - "&fCena sprzedaży: &c%price%&r&f za sztukę"
+
+confirm-buy-price:
+  - "&fCena zakupu: &a%price%"
+confirm-sell-price:
+  - "&fCena sprzedaży: &c%price%"
+
+quick-buy:
+  - "&8&oShift + LPM, aby szybko kupić %amount%"
+quick-sell:
+  - "&8&oShift + PPM, aby szybko sprzedać wszystko"
+
+quick-buy-alt-present:
+  - "&8&oSzybki zakup %amount% za %price%&r&8&o: Shift + LPM"
+quick-buy-alt:
+  - "&8&oSzybki zakup %amount% za %price%&r&8&o: Shift + PPM"
+
+multiple-format:
+  1: "$0"
+  2: "$0&r&f i &r$1"
+  3: "$0&r&f, &r$1&r&f i &r$2"
+  4: "$0&r&f, &r$1&r&f, &r$2&r&f i &r$3"
+  5: "$0&r&f, &r$1&r&f, &r$2&r&f, &r$3&r&f i &r$4"
+
+configs:
+  config:
+    buy-menu:
+      title: "Kupujesz: %item%"
+      buy-more:
+        item: emerald 64 unbreaking:1 hide_enchants name:"&aKup więcej"
+      cancel:
+        item: barrier name:"&cAnuluj"
+      confirm:
+        item: diamond unbreaking:1 hide_enchants name:"&aPotwierdź"
+    buy-more:
+      title: "Kupujesz więcej: %item%"
+      item-name: "&fKup stacki: &a%stacks%&f"
+      back:
+        item: arrow 1 name:"&cWróć"
+    sell-menu:
+      title: "Sprzedajesz: %item%"
+      sell-more:
+        item: emerald 64 unbreaking:1 hide_enchants name:"&aSprzedaj więcej"
+      cancel:
+        item: barrier name:"&cAnuluj"
+      confirm:
+        item: diamond unbreaking:1 hide_enchants name:"&aPotwierdź"
+      sell-all-button:
+        item: hopper name:"&aSprzedaj wszystko"
+        lore:
+          - "&7Sprzedaj wszystkie pasujące przedmioty, które masz"
+          - "&7Ilość: &e%amount%"
+          - "&7Cena: &e%price%"
+    sell-more:
+      title: "Sprzedajesz więcej: %item%"
+      item-name: "&fSprzedaj stacki: &a%stacks%&f"
+      back:
+        item: arrow 1 name:"&cWróć"
+    sell-gui:
+      title: "Sprzedaj przedmioty"

@@ -1,0 +1,178 @@
+# Brazilian Portuguese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#76b852&lEcoShop&r &8» &r"
+  no-permission: "&cVocê não tem permissão para fazer isso!"
+  not-player: "&cEste comando só pode ser executado por um jogador"
+  invalid-command: "&cSubcomando desconhecido!"
+  reloaded: "Recarregado em %time%ms! %shops% lojas e %categories% categorias carregadas."
+
+  must-specify-player: "&cVocê precisa especificar um jogador!"
+  invalid-player: "&cJogador inválido!"
+  must-specify-item: "&cVocê precisa especificar um item!"
+  invalid-item: "&cItem inválido!"
+  invalid-history-type: "&cO tipo deve ser um destes: buy, sell, all!"
+  no-history-found: "&cNenhum histórico de transações encontrado para &r%player%&c!"
+  history-header: "&fMostrando até &r%amount%&f transações de &r%player%&f:"
+  reset-buys: "&fQuantidade de compras de &r%item%&f por &r%player%&r&f reiniciada!"
+  reset-buys-batch: "&fHistórico de compras reiniciado para &r%players%&f jogador(es) em &r%items%&f item(ns) (&r%resets%&f reinícios)."
+  reset-sells: "&fQuantidade de vendas de &r%item%&f por &r%player%&r&f reiniciada!"
+  reset-sells-batch: "&fHistórico de vendas reiniciado para &r%players%&f jogador(es) em &r%items%&f item(ns) (&r%resets%&f reinícios)."
+  reset-dynamic-pricing: "&fPreços dinâmicos reiniciados para &r%item%&f!"
+  reset-dynamic-pricing-batch: "&fPreços dinâmicos reiniciados para &r%items%&f item(ns)."
+  invalid-amount: "&cQuantidade inválida!"
+  max-purchase-amount-exceeded: "&cVocê não pode comprar mais de %maxAmount% de um item de uma vez!"
+
+  sell-status:
+    cannot-sell: "&cEste item não pode ser vendido!"
+    sold-too-many: "&cVocê não pode vender este item de novo!"
+    global-sold-too-many: "&cO servidor não precisa mais deste item!"
+    no-permission: "&cVocê não tem permissão para vender este item!"
+    missing-requirements: "&cVocê não pode vender este item!"
+    dont-have-item: "&cVocê não tem nenhum deste item!"
+    dont-have-enough: "&cVocê não tem o suficiente deste item!"
+
+  buy-status:
+    cannot-buy: "&cEste item não pode ser comprado!"
+    bought-too-many: "&cVocê não pode comprar este item de novo!"
+    no-permission: "&cVocê não tem permissão para comprar este item!"
+    missing-requirements: "&cVocê não pode comprar este item!"
+    cannot-afford: "&cVocê precisa de &a%price%&r&c para comprar isso!"
+    global-bought-too-many: "&cO servidor está sem estoque!"
+    inventory-full: "&cSeu inventário está cheio!"
+    too-many-at-once: "&cVocê não pode comprar tantos de uma vez!"
+
+  bought-item: "&fVocê comprou %item%&r&f por %price%&r&f!"
+  bought-item-multiple: "&fVocê comprou %amount%x&r %item%&r&f por %price%&r&f!"
+  sold-item: "&fVocê vendeu %amount%x&r %item%&r&f por %price%&r&f!"
+  sold-multiple: "&fVocê vendeu %amount% itens por %price%&r&f!"
+
+  must-specify-sell-type: "&cVocê precisa especificar o tipo de venda! (hand/all/handall)"
+  invalid-sell-type: "&cTipo de venda inválido! (hand/all/handall)"
+
+  not-sellable: "&cVocê não pode vender este item!"
+  no-sellable: "&cNão há itens vendáveis no seu inventário!"
+
+  invalid-shop-config: "&cSua config da loja %shop% é inválida! Verifique se direct-category aponta para uma categoria que existe."
+
+  rotate-success: "&fRotação forçada para a categoria &r%category%&f!"
+  rotated: "&fA loja &r%category%&f renovou o estoque!"
+  invalid-category: "&cCategoria inválida: %category%"
+  must-specify-category: "&cVocê precisa especificar uma categoria!"
+
+  sellwand:
+    invalid: "&cEsta varinha de venda não existe mais!"
+    no-access: "&cVocê não pode usar uma varinha de venda neste contêiner!"
+    no-permission: "&cVocê não tem permissão para usar varinhas de venda!"
+    missing-requirements: "&cVocê não pode usar esta varinha de venda aqui!"
+    no-uses: "&cEsta varinha de venda não tem mais usos!"
+    on-cooldown: "&cEspere &e%time%s&c antes de usar isso de novo!"
+    period-limit: "&cVocê usou esta varinha vezes demais recentemente! Reinicia em &e%time%&c."
+    nothing-sold: "&cNada neste contêiner pôde ser vendido!"
+    sold: "&fVendidos &a%amount%&f itens por &a%price%&f! &7(%uses% usos restantes)"
+    given: "&f&a%amount%x %wand%&f entregue a &a%player%&f!"
+    invalid-wand: "&cVarinha de venda inválida!"
+    inspect: "&fIsso venderia &a%amount%&f itens por &a%price%&f. &7(%unsold% pilhas não vendáveis; boosters não incluídos)"
+
+  sellchest:
+    limit-reached: "&cVocê já colocou o máximo de &e%limit%&c baús de venda!"
+    not-owner: "&cEste baú de venda pertence a &e%owner%&c!"
+    sold: "&fO baú de venda vendeu &a%amount%&f itens por &a%price%"
+    offline-summary: "&fEnquanto você estava fora, seus baús de venda ganharam &a%price%&f por &a%amount%&f itens."
+    given: "&f&a%amount%x %type%&f entregue a &a%player%&f!"
+    invalid-type: "&cTipo de baú de venda inválido!"
+    count: "&a%player%&f tem &a%count%&f/&a%limit%&f baús de venda."
+    count-set: "&fQuantidade de baús de venda de &a%player%&f definida para &a%count%&f."
+
+rotation-countdown: "%hours%h %minutes%m %seconds%s"
+rotation-ready: "Rotação em breve..."
+infinite: "∞"
+
+lore:
+  missing-requirements:
+    - "&cVocê não pode comprar este item!"
+  no-permission:
+    - "&cVocê não tem permissão para comprar este item!"
+
+one-buy-price:
+  - "&fPreço: &a%price%"
+dual-buy-price:
+  - "&fPreço: &a%price%&r&f ou &a%alt_price%"
+cant-buy-again:
+  - "&cVocê não pode comprar este item de novo!"
+
+buy-price:
+  - "&fPreço de compra: &a%price%&r&f cada"
+sell-price:
+  - "&fPreço de venda: &c%price%&r&f cada"
+
+confirm-buy-price:
+  - "&fPreço de compra: &a%price%"
+confirm-sell-price:
+  - "&fPreço de venda: &c%price%"
+
+quick-buy:
+  - "&8&oCompra rápida de %amount% com Shift + clique esquerdo"
+quick-sell:
+  - "&8&oVenda rápida de tudo com Shift + clique direito"
+
+quick-buy-alt-present:
+  - "&8&oCompra rápida de %amount% por %price%&r&8&o com Shift + clique esquerdo"
+quick-buy-alt:
+  - "&8&oCompra rápida de %amount% por %price%&r&8&o com Shift + clique direito"
+
+multiple-format:
+  1: "$0"
+  2: "$0&r&f e &r$1"
+  3: "$0&r&f, &r$1&r&f e &r$2"
+  4: "$0&r&f, &r$1&r&f, &r$2&r&f e &r$3"
+  5: "$0&r&f, &r$1&r&f, &r$2&r&f, &r$3&r&f e &r$4"
+
+configs:
+  config:
+    buy-menu:
+      title: "Comprando %item%"
+      buy-more:
+        item: emerald 64 unbreaking:1 hide_enchants name:"&aComprar mais"
+      cancel:
+        item: barrier name:"&cCancelar"
+      confirm:
+        item: diamond unbreaking:1 hide_enchants name:"&aConfirmar"
+    buy-more:
+      title: "Comprando mais %item%"
+      item-name: "&fComprar &a%stacks%&f pilhas"
+      back:
+        item: arrow 1 name:"&cVoltar"
+    sell-menu:
+      title: "Vendendo %item%"
+      sell-more:
+        item: emerald 64 unbreaking:1 hide_enchants name:"&aVender mais"
+      cancel:
+        item: barrier name:"&cCancelar"
+      confirm:
+        item: diamond unbreaking:1 hide_enchants name:"&aConfirmar"
+      sell-all-button:
+        item: hopper name:"&aVender tudo"
+        lore:
+          - "&7Venda todos os itens correspondentes que você tem"
+          - "&7Quantidade: &e%amount%"
+          - "&7Preço: &e%price%"
+    sell-more:
+      title: "Vendendo mais %item%"
+      item-name: "&fVender &a%stacks%&f pilhas"
+      back:
+        item: arrow 1 name:"&cVoltar"
+    sell-gui:
+      title: "Vender itens"

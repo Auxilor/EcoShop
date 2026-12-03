@@ -1,0 +1,178 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#76b852&lEcoShop&r &8» &r"
+  no-permission: "&cBunu yapmak için iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %shops% mağaza ve %categories% kategori yüklendi."
+
+  must-specify-player: "&cBir oyuncu belirtmelisin!"
+  invalid-player: "&cGeçersiz oyuncu!"
+  must-specify-item: "&cBir eşya belirtmelisin!"
+  invalid-item: "&cGeçersiz eşya!"
+  invalid-history-type: "&cTür şunlardan biri olmalı: buy, sell, all!"
+  no-history-found: "&c&r%player%&c için işlem geçmişi bulunamadı!"
+  history-header: "&f&r%player%&f oyuncusunun en fazla &r%amount%&f işlemi gösteriliyor:"
+  reset-buys: "&f&r%player%&r&f oyuncusunun &r%item%&f satın alma sayısı sıfırlandı!"
+  reset-buys-batch: "&f&r%players%&f oyuncu ve &r%items%&f eşya için satın alma geçmişi sıfırlandı (&r%resets%&f sıfırlama)."
+  reset-sells: "&f&r%player%&r&f oyuncusunun &r%item%&f satış sayısı sıfırlandı!"
+  reset-sells-batch: "&f&r%players%&f oyuncu ve &r%items%&f eşya için satış geçmişi sıfırlandı (&r%resets%&f sıfırlama)."
+  reset-dynamic-pricing: "&f&r%item%&f için dinamik fiyatlar sıfırlandı!"
+  reset-dynamic-pricing-batch: "&f&r%items%&f eşya için dinamik fiyatlar sıfırlandı."
+  invalid-amount: "&cGeçersiz miktar!"
+  max-purchase-amount-exceeded: "&cBir eşyadan tek seferde %maxAmount% taneden fazla alamazsın!"
+
+  sell-status:
+    cannot-sell: "&cBu eşya satılamaz!"
+    sold-too-many: "&cBu eşyayı tekrar satamazsın!"
+    global-sold-too-many: "&cSunucunun bu eşyaya artık ihtiyacı yok!"
+    no-permission: "&cBu eşyayı satmak için iznin yok!"
+    missing-requirements: "&cBu eşyayı satamazsın!"
+    dont-have-item: "&cBu eşyadan hiç yok!"
+    dont-have-enough: "&cBu eşyadan yeterince yok!"
+
+  buy-status:
+    cannot-buy: "&cBu eşya satın alınamaz!"
+    bought-too-many: "&cBu eşyayı tekrar satın alamazsın!"
+    no-permission: "&cBu eşyayı satın almak için iznin yok!"
+    missing-requirements: "&cBu eşyayı satın alamazsın!"
+    cannot-afford: "&cBunu almak için &a%price%&r&c gerekiyor!"
+    global-bought-too-many: "&cSunucuda stok kalmadı!"
+    inventory-full: "&cEnvanterin dolu!"
+    too-many-at-once: "&cTek seferde bu kadar alamazsın!"
+
+  bought-item: "&f%item%&r&f, %price%&r&f karşılığında satın alındı!"
+  bought-item-multiple: "&f%amount%x&r %item%&r&f, %price%&r&f karşılığında satın alındı!"
+  sold-item: "&f%amount%x&r %item%&r&f, %price%&r&f karşılığında satıldı!"
+  sold-multiple: "&f%amount% eşya %price%&r&f karşılığında satıldı!"
+
+  must-specify-sell-type: "&cSatış türünü belirtmelisin! (hand/all/handall)"
+  invalid-sell-type: "&cGeçersiz satış türü! (hand/all/handall)"
+
+  not-sellable: "&cBu eşyayı satamazsın!"
+  no-sellable: "&cEnvanterinde satılabilir eşya yok!"
+
+  invalid-shop-config: "&c%shop% mağazasının config'i geçersiz! direct-category'nin var olan bir kategoriyi gösterdiğini kontrol et."
+
+  rotate-success: "&f&r%category%&f kategorisi için rotasyon zorlandı!"
+  rotated: "&f&r%category%&f mağazası stoğunu yeniledi!"
+  invalid-category: "&cGeçersiz kategori: %category%"
+  must-specify-category: "&cBir kategori belirtmelisin!"
+
+  sellwand:
+    invalid: "&cBu satış asası artık yok!"
+    no-access: "&cBu sandıkta satış asası kullanamazsın!"
+    no-permission: "&cSatış asalarını kullanmak için iznin yok!"
+    missing-requirements: "&cBu satış asasını burada kullanamazsın!"
+    no-uses: "&cBu satış asasının kullanım hakkı bitti!"
+    on-cooldown: "&cTekrar kullanmadan önce &e%time%s&c bekle!"
+    period-limit: "&cBu asayı son zamanlarda çok fazla kullandın! &e%time%&c sonra sıfırlanır."
+    nothing-sold: "&cBu sandıktaki hiçbir şey satılamadı!"
+    sold: "&f&a%amount%&f eşya &a%price%&f karşılığında satıldı! &7(%uses% kullanım kaldı)"
+    given: "&f&a%player%&f oyuncusuna &a%amount%x %wand%&f verildi!"
+    invalid-wand: "&cGeçersiz satış asası!"
+    inspect: "&fBu, &a%amount%&f eşyayı &a%price%&f karşılığında satar. &7(%unsold% yığın satılamaz; güçlendiriciler dahil değil)"
+
+  sellchest:
+    limit-reached: "&cEn fazla satış sandığı sayısına (&e%limit%&c) ulaştın!"
+    not-owner: "&cBu satış sandığı &e%owner%&c oyuncusuna ait!"
+    sold: "&fSatış sandığı &a%amount%&f eşya sattı, kazanç: &a%price%"
+    offline-summary: "&fSen yokken satış sandıkların &a%amount%&f eşya için &a%price%&f kazandı."
+    given: "&f&a%player%&f oyuncusuna &a%amount%x %type%&f verildi!"
+    invalid-type: "&cGeçersiz satış sandığı türü!"
+    count: "&a%player%&f oyuncusunun &a%count%&f/&a%limit%&f satış sandığı var."
+    count-set: "&f&a%player%&f oyuncusunun satış sandığı sayısı &a%count%&f olarak ayarlandı."
+
+rotation-countdown: "%hours%sa %minutes%dk %seconds%sn"
+rotation-ready: "Yakında yenileniyor..."
+infinite: "∞"
+
+lore:
+  missing-requirements:
+    - "&cBu eşyayı satın alamazsın!"
+  no-permission:
+    - "&cBu eşyayı satın almak için iznin yok!"
+
+one-buy-price:
+  - "&fFiyat: &a%price%"
+dual-buy-price:
+  - "&fFiyat: &a%price%&r&f veya &a%alt_price%"
+cant-buy-again:
+  - "&cBu eşyayı tekrar satın alamazsın!"
+
+buy-price:
+  - "&fAlış fiyatı: &a%price%&r&f / adet"
+sell-price:
+  - "&fSatış fiyatı: &c%price%&r&f / adet"
+
+confirm-buy-price:
+  - "&fAlış fiyatı: &a%price%"
+confirm-sell-price:
+  - "&fSatış fiyatı: &c%price%"
+
+quick-buy:
+  - "&8&oShift + sol tık ile hızlıca %amount% adet al"
+quick-sell:
+  - "&8&oShift + sağ tık ile hepsini hızlıca sat"
+
+quick-buy-alt-present:
+  - "&8&oShift + sol tık ile %amount% adedi %price%&r&8&o karşılığında hızlıca al"
+quick-buy-alt:
+  - "&8&oShift + sağ tık ile %amount% adedi %price%&r&8&o karşılığında hızlıca al"
+
+multiple-format:
+  1: "$0"
+  2: "$0&r&f ve &r$1"
+  3: "$0&r&f, &r$1&r&f ve &r$2"
+  4: "$0&r&f, &r$1&r&f, &r$2&r&f ve &r$3"
+  5: "$0&r&f, &r$1&r&f, &r$2&r&f, &r$3&r&f ve &r$4"
+
+configs:
+  config:
+    buy-menu:
+      title: "Satın alınıyor: %item%"
+      buy-more:
+        item: emerald 64 unbreaking:1 hide_enchants name:"&aDaha Fazla Al"
+      cancel:
+        item: barrier name:"&cİptal"
+      confirm:
+        item: diamond unbreaking:1 hide_enchants name:"&aOnayla"
+    buy-more:
+      title: "Daha fazla satın al: %item%"
+      item-name: "&f&a%stacks%&f yığın al"
+      back:
+        item: arrow 1 name:"&cGeri Dön"
+    sell-menu:
+      title: "Satılıyor: %item%"
+      sell-more:
+        item: emerald 64 unbreaking:1 hide_enchants name:"&aDaha Fazla Sat"
+      cancel:
+        item: barrier name:"&cİptal"
+      confirm:
+        item: diamond unbreaking:1 hide_enchants name:"&aOnayla"
+      sell-all-button:
+        item: hopper name:"&aHepsini Sat"
+        lore:
+          - "&7Sahip olduğun tüm eşleşen eşyaları sat"
+          - "&7Miktar: &e%amount%"
+          - "&7Fiyat: &e%price%"
+    sell-more:
+      title: "Daha fazla sat: %item%"
+      item-name: "&f&a%stacks%&f yığın sat"
+      back:
+        item: arrow 1 name:"&cGeri Dön"
+    sell-gui:
+      title: "Eşya Sat"
