@@ -57,51 +57,60 @@ buy-menu:
     row: 6
     column: 5
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    item: emerald 64 unbreaking:1 hide_enchants name:"&aBuy More"
+    item: emerald 64 unbreaking:1 hide_enchants
+    name: "&aBuy More"
 
   cancel:
     row: 5
     column: 4
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    item: barrier name:"&cCancel"
+    item: barrier
+    name: "&cCancel"
 
   confirm:
     row: 5
     column: 6
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    item: diamond unbreaking:1 hide_enchants name:"&aConfirm"
+    item: diamond unbreaking:1 hide_enchants
+    name: "&aConfirm"
 
   add-buttons:
     - add: 1
       row: 4
       column: 6
-      item: lime_concrete 1 name:"&a+1"
+      item: lime_concrete 1
+      name: "&a+1"
 
     - add: 10
       row: 4
       column: 7
-      item: lime_concrete 10 name:"&a+10"
+      item: lime_concrete 10
+      name: "&a+10"
 
     - add: -1
       row: 4
       column: 4
-      item: red_concrete 1 name:"&c-1"
+      item: red_concrete 1
+      name: "&c-1"
 
     - add: -10
       row: 4
       column: 3
-      item: red_concrete 10 name:"&c-10"
+      item: red_concrete 10
+      name: "&c-10"
 
   set-buttons:
     - set: 1
       row: 4
       column: 2
-      item: red_concrete 1 name:"&cSet to one"
+      item: red_concrete 1
+      name: "&cSet to one"
 
     - set: 64
       row: 4
       column: 8
-      item: lime_concrete 64 name:"&aSet to full stack"
+      item: lime_concrete 64
+      name: "&aSet to full stack"
 
   # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
@@ -161,7 +170,8 @@ buy-more:
     row: 2
     column: 5
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    item: arrow 1 name:"&cGo Back"
+    item: arrow 1
+    name: "&cGo Back"
 
   # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
@@ -192,23 +202,27 @@ sell-menu:
     row: 6
     column: 5
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    item: emerald 64 unbreaking:1 hide_enchants name:"&aSell More"
+    item: emerald 64 unbreaking:1 hide_enchants
+    name: "&aSell More"
 
   cancel:
     row: 5
     column: 4
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    item: barrier name:"&cCancel"
+    item: barrier
+    name: "&cCancel"
 
   confirm:
     row: 5
     column: 6
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    item: diamond unbreaking:1 hide_enchants name:"&aConfirm"
+    item: diamond unbreaking:1 hide_enchants
+    name: "&aConfirm"
 
   sell-all-button:
     enabled: true
-    item: hopper name:"&aSell All"
+    item: hopper
+    name: "&aSell All"
     lore:
       - "&7Sell every matching item you have"
       - "&7Amount: &e%amount%"
@@ -221,33 +235,39 @@ sell-menu:
     - add: 1
       row: 4
       column: 6
-      item: red_concrete 1 name:"&c+1"
+      item: red_concrete 1
+      name: "&c+1"
 
     - add: 10
       row: 4
       column: 7
-      item: red_concrete 10 name:"&c+10"
+      item: red_concrete 10
+      name: "&c+10"
 
     - add: -1
       row: 4
       column: 4
-      item: lime_concrete 1 name:"&a-1"
+      item: lime_concrete 1
+      name: "&a-1"
 
     - add: -10
       row: 4
       column: 3
-      item: lime_concrete 10 name:"&a-10"
+      item: lime_concrete 10
+      name: "&a-10"
 
   set-buttons:
     - set: 1
       row: 4
       column: 2
-      item: lime_concrete 1 name:"&aSet to one"
+      item: lime_concrete 1
+      name: "&aSet to one"
 
     - set: 64
       row: 4
       column: 8
-      item: red_concrete 64 name:"&cSet to full stack"
+      item: red_concrete 64
+      name: "&cSet to full stack"
 
   # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
@@ -307,7 +327,8 @@ sell-more:
     row: 2
     column: 5
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    item: arrow 1 name:"&cGo Back"
+    item: arrow 1
+    name: "&cGo Back"
 
   # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]

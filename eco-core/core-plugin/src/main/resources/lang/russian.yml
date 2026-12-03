@@ -145,26 +145,26 @@ configs:
     buy-menu:
       title: "Покупка: %item%"
       buy-more:
-        item: emerald 64 unbreaking:1 hide_enchants name:"&aКупить больше"
+        name: "&aКупить больше"
       cancel:
-        item: barrier name:"&cОтмена"
+        name: "&cОтмена"
       confirm:
-        item: diamond unbreaking:1 hide_enchants name:"&aПодтвердить"
+        name: "&aПодтвердить"
     buy-more:
       title: "Купить больше: %item%"
       item-name: "&fКупить стаков: &a%stacks%&f"
       back:
-        item: arrow 1 name:"&cНазад"
+        name: "&cНазад"
     sell-menu:
       title: "Продажа: %item%"
       sell-more:
-        item: emerald 64 unbreaking:1 hide_enchants name:"&aПродать больше"
+        name: "&aПродать больше"
       cancel:
-        item: barrier name:"&cОтмена"
+        name: "&cОтмена"
       confirm:
-        item: diamond unbreaking:1 hide_enchants name:"&aПодтвердить"
+        name: "&aПодтвердить"
       sell-all-button:
-        item: hopper name:"&aПродать всё"
+        name: "&aПродать всё"
         lore:
           - "&7Продай все подходящие предметы, что у тебя есть"
           - "&7Количество: &e%amount%"
@@ -173,6 +173,6 @@ configs:
       title: "Продать больше: %item%"
       item-name: "&fПродать стаков: &a%stacks%&f"
       back:
-        item: arrow 1 name:"&cНазад"
+        name: "&cНазад"
     sell-gui:
       title: "Продажа предметов"

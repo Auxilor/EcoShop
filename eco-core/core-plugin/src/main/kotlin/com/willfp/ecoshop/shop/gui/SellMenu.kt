@@ -10,12 +10,11 @@ import com.willfp.ecoshop.shop.kickBack
 import com.willfp.ecoshop.shop.openAndStack
 import com.willfp.ecoshop.shop.parentShop
 import org.bukkit.entity.Player
-import wiki.ecohub.game.item.Items
-import wiki.ecohub.game.item.builder.modify
 import wiki.ecohub.game.item.modify
 import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -157,7 +156,7 @@ class SellMenu(
                 row = location.row,
                 column = location.column,
                 slot = slot({ player, menu ->
-                    Items.lookup(plugin.configYml.getString("sell-menu.confirm.item")).modify {
+                    plugin.configYml.getSubsection("sell-menu.confirm").getConfigItem().modify {
                         addLoreLines(
                             plugin.langYml.getStrings("confirm-sell-price")
                                 .replaceIn("%price%", item.sellPrice.getDisplay(player, menu.amountOfItem[player] * item.getEffectiveSellMultiplier(player)))
@@ -200,16 +199,12 @@ class SellMenu(
                         val maxAmount = item.getAmountInPlayerInventory(player)
                         val priceDisplay = item.sellPrice?.getDisplay(player, maxAmount * item.getEffectiveSellMultiplier(player)) ?: "0"
 
-                        val baseItem = Items.lookup(sellAllConfig.getString("item"))
-
-                        baseItem.modify {
-                            addLoreLines(
-                                sellAllConfig.getStrings("lore").map { line ->
-                                    line.replace("%amount%", maxAmount.toString())
-                                        .replace("%price%", priceDisplay)
-                                }
-                            )
-                        }
+                        sellAllConfig.getConfigItem(
+                            lore = sellAllConfig.getStrings("lore").map { line ->
+                                line.replace("%amount%", maxAmount.toString())
+                                    .replace("%price%", priceDisplay)
+                            }
+                        )
                     }) {
                         onLeftClick { player, _, _, menu ->
                             val maxAmount = item.getAmountInPlayerInventory(player)

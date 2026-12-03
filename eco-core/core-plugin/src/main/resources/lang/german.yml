@@ -145,26 +145,26 @@ configs:
     buy-menu:
       title: "Kaufe %item%"
       buy-more:
-        item: emerald 64 unbreaking:1 hide_enchants name:"&aMehr kaufen"
+        name: "&aMehr kaufen"
       cancel:
-        item: barrier name:"&cAbbrechen"
+        name: "&cAbbrechen"
       confirm:
-        item: diamond unbreaking:1 hide_enchants name:"&aBestätigen"
+        name: "&aBestätigen"
     buy-more:
       title: "Kaufe mehr %item%"
       item-name: "&fKaufe &a%stacks%&f Stapel"
       back:
-        item: arrow 1 name:"&cZurück"
+        name: "&cZurück"
     sell-menu:
       title: "Verkaufe %item%"
       sell-more:
-        item: emerald 64 unbreaking:1 hide_enchants name:"&aMehr verkaufen"
+        name: "&aMehr verkaufen"
       cancel:
-        item: barrier name:"&cAbbrechen"
+        name: "&cAbbrechen"
       confirm:
-        item: diamond unbreaking:1 hide_enchants name:"&aBestätigen"
+        name: "&aBestätigen"
       sell-all-button:
-        item: hopper name:"&aAlles verkaufen"
+        name: "&aAlles verkaufen"
         lore:
           - "&7Verkaufe alle passenden Items, die du hast"
           - "&7Menge: &e%amount%"
@@ -173,6 +173,6 @@ configs:
       title: "Verkaufe mehr %item%"
       item-name: "&fVerkaufe &a%stacks%&f Stapel"
       back:
-        item: arrow 1 name:"&cZurück"
+        name: "&cZurück"
     sell-gui:
       title: "Items verkaufen"

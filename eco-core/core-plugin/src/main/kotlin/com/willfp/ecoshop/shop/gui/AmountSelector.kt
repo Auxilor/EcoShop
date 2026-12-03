@@ -4,8 +4,8 @@ import com.willfp.ecoshop.shop.ShopItem
 import com.willfp.ecoshop.shop.parentShop
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
-import wiki.ecohub.game.item.Items
 import wiki.ecohub.modules.menus.component.GUIComponent
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.menuStateVar
 import wiki.ecohub.modules.menus.onLeftClick
@@ -20,7 +20,7 @@ class AmountAdjustSelector(
     private val adjust: Int,
     config: Config
 ) : GUIComponent {
-    private val slot = slot(Items.lookup(config.getString("item"))) {
+    private val slot = slot(config.getConfigItem()) {
         onLeftClick { player, _, _, menu ->
             menu.parentShop[player]?.clickSound?.playTo(player)
             menu.amountOfItem[player] += adjust
@@ -49,7 +49,7 @@ class AmountSetSelector(
     config: Config,
     private val amount: (Player) -> Int
 ) : GUIComponent {
-    private val slot = slot(Items.lookup(config.getString("item"))) {
+    private val slot = slot(config.getConfigItem()) {
         onLeftClick { player, _, _, menu ->
             menu.parentShop[player]?.clickSound?.playTo(player)
             menu.amountOfItem[player] = amount(player)

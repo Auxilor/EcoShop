@@ -10,12 +10,11 @@ import com.willfp.ecoshop.shop.kickBack
 import com.willfp.ecoshop.shop.openAndStack
 import com.willfp.ecoshop.shop.parentShop
 import org.bukkit.entity.Player
-import wiki.ecohub.game.item.Items
-import wiki.ecohub.game.item.builder.modify
 import wiki.ecohub.game.item.modify
 import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
+import wiki.ecohub.modules.menus.getConfigItem
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -158,7 +157,7 @@ class BuyMenu(
                 row = location.row,
                 column = location.column,
                 slot = slot({ player, menu ->
-                    Items.lookup(plugin.configYml.getString("buy-menu.confirm.item")).modify {
+                    plugin.configYml.getSubsection("buy-menu.confirm").getConfigItem().modify {
                         addLoreLines(
                             plugin.langYml.getStrings("confirm-buy-price")
                                 .replaceIn("%price%", item.getBuyPrice(buyType).getDisplay(player, menu.amountOfItem[player] * item.getEffectiveBuyMultiplier(buyType, player)))

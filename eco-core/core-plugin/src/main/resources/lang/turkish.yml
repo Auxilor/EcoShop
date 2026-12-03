@@ -145,26 +145,26 @@ configs:
     buy-menu:
       title: "Satın alınıyor: %item%"
       buy-more:
-        item: emerald 64 unbreaking:1 hide_enchants name:"&aDaha Fazla Al"
+        name: "&aDaha Fazla Al"
       cancel:
-        item: barrier name:"&cİptal"
+        name: "&cİptal"
       confirm:
-        item: diamond unbreaking:1 hide_enchants name:"&aOnayla"
+        name: "&aOnayla"
     buy-more:
       title: "Daha fazla satın al: %item%"
       item-name: "&f&a%stacks%&f yığın al"
       back:
-        item: arrow 1 name:"&cGeri Dön"
+        name: "&cGeri Dön"
     sell-menu:
       title: "Satılıyor: %item%"
       sell-more:
-        item: emerald 64 unbreaking:1 hide_enchants name:"&aDaha Fazla Sat"
+        name: "&aDaha Fazla Sat"
       cancel:
-        item: barrier name:"&cİptal"
+        name: "&cİptal"
       confirm:
-        item: diamond unbreaking:1 hide_enchants name:"&aOnayla"
+        name: "&aOnayla"
       sell-all-button:
-        item: hopper name:"&aHepsini Sat"
+        name: "&aHepsini Sat"
         lore:
           - "&7Sahip olduğun tüm eşleşen eşyaları sat"
           - "&7Miktar: &e%amount%"
@@ -173,6 +173,6 @@ configs:
       title: "Daha fazla sat: %item%"
       item-name: "&f&a%stacks%&f yığın sat"
       back:
-        item: arrow 1 name:"&cGeri Dön"
+        name: "&cGeri Dön"
     sell-gui:
       title: "Eşya Sat"
