@@ -342,7 +342,8 @@ sell-gui:
   custom-slots:
     - row: 6
       column: 9
-      item: paper 1 unbreaking:1 hide_enchants name:"&aDrop items in here to sell them!"
+      item: paper 1 unbreaking:1 hide_enchants
+      name: "&aDrop items in here to sell them!"
       lore:
         - "&fWhen you close this menu, all"
         - "&fitems inside it will be sold!"
