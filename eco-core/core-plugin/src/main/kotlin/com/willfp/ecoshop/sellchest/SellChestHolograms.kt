@@ -5,12 +5,10 @@ import com.willfp.ecoshop.sell.SellTotals
 import com.willfp.ecoshop.sell.SellValueFormat
 import org.bukkit.Bukkit
 import wiki.ecohub.game.entity.player.PlayerUtils
-import wiki.ecohub.provider.hologram.Hologram
-import wiki.ecohub.provider.hologram.HologramManager
+import wiki.ecohub.provider.hologram.HologramSet
 import wiki.ecohub.ui.text.StringUtils
 import java.util.Locale
 import java.util.UUID
-import java.util.concurrent.ConcurrentHashMap
 
 internal fun renderChestLines(
     template: List<String>,
@@ -27,7 +25,7 @@ internal fun renderChestLines(
 
 /** One hologram per indexed sell chest whose type has holograms enabled. */
 object SellChestHolograms {
-    private val holograms = ConcurrentHashMap<ChestKey, Hologram>()
+    private val holograms = HologramSet<ChestKey>()
 
     private val globallyEnabled: Boolean
         get() = plugin.configYml.getBoolOrNull("sell-chests.holograms") ?: true
@@ -45,21 +43,14 @@ object SellChestHolograms {
             SellValueFormat.format(totals, null)
         ).map { StringUtils.format(it) }
 
-        val existing = holograms[key]
-        if (existing != null) {
-            existing.setContents(lines)
-        } else {
-            holograms[key] = HologramManager.createHologram(block.location.add(0.5, type.hologram.height, 0.5), lines)
-        }
+        holograms.show(key, block.location.add(0.5, type.hologram.height, 0.5), lines)
     }
 
     fun remove(key: ChestKey) {
-        holograms.remove(key)?.remove()
+        holograms.remove(key)
     }
 
     fun clear() {
-        for (key in holograms.keys) {
-            holograms.remove(key)?.remove()
-        }
+        holograms.clear()
     }
 }

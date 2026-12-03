@@ -8,7 +8,6 @@ import com.willfp.ecoshop.sell.SellSource
 import com.willfp.ecoshop.sell.SellTotals
 import com.willfp.ecoshop.sell.Seller
 import com.willfp.ecoshop.sell.Sells
-import com.willfp.ecoshop.util.formatDuration
 import com.willfp.ecoshop.util.infiniteDisplay
 import org.bukkit.block.Block
 import org.bukkit.block.Container
@@ -17,6 +16,7 @@ import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.rules.holder.EmptyProvidedHolder
 import wiki.ecohub.rules.trigger.TriggerData
+import wiki.ecohub.ui.text.formatCompactDuration
 
 /** Runs one wand use: checks, sale, and use/limit bookkeeping. Shared by the listener and the effect. */
 object WandSeller {
@@ -69,7 +69,7 @@ object WandSeller {
                 is LimitCheck.PeriodExhausted -> {
                     player.sendMessage(
                         plugin.langYml.getMessage("sellwand.period-limit")
-                            .replace("%time%", formatDuration(check.resetsInSeconds.toLong()))
+                            .replace("%time%", formatCompactDuration(check.resetsInSeconds.toLong()))
                     )
                     return false
                 }
