@@ -9,10 +9,14 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.modules.menus.addCustomSlots
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.MenuLayer
+import wiki.ecohub.modules.menus.setMask
 import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.slot.SlotArea
+import wiki.ecohub.modules.menus.slot.getSlotArea
 
 object SellGUI {
     @Volatile
@@ -20,15 +24,19 @@ object SellGUI {
 
     @JvmStatic
     fun update() {
-        val rows = plugin.configYml.getInt("sell-gui.rows")
+        val config = plugin.configYml.getSubsection("sell-gui")
+        val rows = config.getGUIRows()
+        val area = if (config.has("sell-area")) config.getSlotArea("sell-area") else SlotArea(1, 1, rows, 9)
 
         menu = menu(rows) {
-            setTitle(plugin.configYml.getFormattedString("sell-gui.title"))
+            setTitle(config.getFormattedString("title"))
 
             allowChangingHeldItem()
 
-            for (i in 1..rows) {
-                for (j in 1..getColumns()) {
+            setMask(config)
+
+            for (i in area.row until area.row + area.rows) {
+                for (j in area.column until area.column + area.columns) {
                     addComponent(
                         layer = MenuLayer.LOWER,
                         row = i,
@@ -58,7 +66,7 @@ object SellGUI {
                 player.giveOrDrop(unsold)
             }
 
-            addCustomSlots(plugin.configYml, "sell-gui")
+            addCustomSlots(config, "")
         }
     }
 

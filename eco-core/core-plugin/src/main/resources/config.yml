@@ -338,6 +338,25 @@ sell-gui:
   rows: 6
   title: Sell Items
 
+  mask: # The background material
+    items:
+      - black_stained_glass_pane
+    pattern: # 1 for the first item, 2 for the second item, etc
+      - "000000000"
+      - "000000000"
+      - "000000000"
+      - "000000000"
+      - "000000000"
+      - "000000000"
+
+  sell-area: # The slots items can be dropped into to sell them
+    top-left:
+      row: 1
+      column: 1
+    bottom-right:
+      row: 6
+      column: 9
+
   # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots:
     - row: 6
