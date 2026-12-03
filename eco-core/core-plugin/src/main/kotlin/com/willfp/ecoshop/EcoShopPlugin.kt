@@ -11,6 +11,7 @@ import com.willfp.ecoshop.libreforge.TriggerBuyItem
 import com.willfp.ecoshop.libreforge.TriggerSellItem
 import com.willfp.ecoshop.libreforge.TriggerUseSellWand
 import com.willfp.ecoshop.logging.ShopLogListener
+import com.willfp.ecoshop.sellchest.SellChestData
 import com.willfp.ecoshop.sellchest.SellChestHolograms
 import com.willfp.ecoshop.sellchest.SellChestIndex
 import com.willfp.ecoshop.sellchest.SellChestListener
@@ -29,6 +30,7 @@ import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.scheduler.EcoTask
+import wiki.ecohub.game.block.guard.guardBlocks
 import wiki.ecohub.provider.ExternalProviderLoader
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.effect.Effects
@@ -55,6 +57,8 @@ class EcoShopPlugin : EcoPlugin() {
     }
 
     override fun handleEnable() {
+        guardBlocks(onExplosion = SellChestListener::explode) { SellChestData.read(it) != null }
+
         SellGUI.update()
 
         Filters.register(FilterShopItem)

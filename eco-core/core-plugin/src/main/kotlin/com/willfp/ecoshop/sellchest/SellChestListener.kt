@@ -15,9 +15,7 @@ import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.block.Action
 import org.bukkit.event.block.BlockBreakEvent
-import org.bukkit.event.block.BlockExplodeEvent
 import org.bukkit.event.block.BlockPlaceEvent
-import org.bukkit.event.entity.EntityExplodeEvent
 import org.bukkit.event.inventory.InventoryCloseEvent
 import org.bukkit.event.inventory.InventoryMoveItemEvent
 import org.bukkit.event.inventory.InventoryOpenEvent
@@ -110,24 +108,22 @@ object SellChestListener : Listener {
         removeChest(event.block, info)
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    fun onEntityExplode(event: EntityExplodeEvent) = handleExplosion(event.blockList())
+    /**
+     * Keep a sell chest an explosion reaches standing, or, when `sell-chests.explosion-proof` is
+     * off, remove it and drop its contents and item.
+     *
+     * @param block The sell chest block.
+     * @return Always true, which takes the block out of the explosion.
+     */
+    fun explode(block: Block): Boolean {
+        val info = SellChestData.read(block) ?: return true
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    fun onBlockExplode(event: BlockExplodeEvent) = handleExplosion(event.blockList())
-
-    private fun handleExplosion(blocks: MutableList<Block>) {
-        val proof = plugin.configYml.getBoolOrNull("sell-chests.explosion-proof") ?: true
-        val iterator = blocks.iterator()
-        while (iterator.hasNext()) {
-            val block = iterator.next()
-            val info = SellChestData.read(block) ?: continue
-            iterator.remove()
-            if (!proof) {
-                removeChest(block, info)
-                block.type = Material.AIR
-            }
+        if (plugin.configYml.getBoolOrNull("sell-chests.explosion-proof") == false) {
+            removeChest(block, info)
+            block.type = Material.AIR
         }
+
+        return true
     }
 
     /** Drops contents and the sell chest item, updates count and index. Caller removes the block. */
