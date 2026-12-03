@@ -4,8 +4,8 @@
 # including in subfolders if you want to organize your sell chest configs
 # _example.yml is not loaded.
 
-name: "&aSell Chest" # The display name used in messages and on the item.
-item: chest glint # The item. Also available as ecoshop:sellchest_<id> in item lookups.
+name: "&aSell Chest" # The display name used in messages.
+item: chest glint name:"&aSell Chest" # The item. Also available as ecoshop:sellchest_<id> in item lookups.
 lore: # Lore applied to the item. Supports %sold_items% and %sold_value%.
   - "&7Automatically sells its contents."
   - "&7Sold: &a%sold_items%&7 items for &a%sold_value%"

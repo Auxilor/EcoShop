@@ -1,5 +1,5 @@
 name: "&aSell Chest"
-item: chest glint
+item: chest glint name:"&aSell Chest"
 lore:
   - "&7Automatically sells its contents."
   - "&7Sold: &a%sold_items%&7 items for &a%sold_value%"
