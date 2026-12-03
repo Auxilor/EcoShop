@@ -73,7 +73,6 @@ sell-sound: # A sound to be played when selling something in this shop
 # direct-category: example_category
 
 # If you want a regular shop that contains multiple categories, use these options here
-rows: 3
 pages: # All the pages in the preview GUI. You can add as many pages as you want.
   - page: 1
     mask: # Filler items for decoration

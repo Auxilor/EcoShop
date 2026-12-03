@@ -25,7 +25,6 @@ dynamic-pricing:
     formula: "%base_price% * (1 + 0.0781 * log(1 + max(%buys% - %sells%, 0)) - 0.0781 * log(1 + max(%sells% - %buys%, 0)))"
 
 gui:
-  rows: 5
   title: "Gear (%page%/%max_page%)"
 
   page-change-sound:

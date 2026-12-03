@@ -46,7 +46,6 @@ sell-sound:
   pitch: 1.5
   volume: 1
 
-rows: 3
 pages:
   - page: 1
     mask:
