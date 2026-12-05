@@ -1,6 +1,6 @@
 package com.willfp.ecoshop.commands
 
-import com.willfp.ecoshop.logging.ShopLogger
+import com.willfp.ecoshop.history.service.ShopLogger
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandBuilder
@@ -17,7 +17,7 @@ private const val TYPE_ARGS = 3
  * `history <player> <amount> [buy|sell|all]`. The logs are read async, newest day and line
  * first; the reply goes back to the sender's region.
  */
-internal fun CommandBuilder<CommandSender>.historyCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.historyCommand(history: ShopLogger) = subcommand(
     name = "history",
     permission = "ecoshop.command.history"
 ) {
@@ -28,7 +28,7 @@ internal fun CommandBuilder<CommandSender>.historyCommand() = subcommand(
         val maxDays = plugin.configYml.getInt("logging.max-history-days")
 
         plugin.scheduler.async().run {
-            val matches = scanHistory(playerName, amount, type, maxDays)
+            val matches = scanHistory(history, playerName, HistoryQuery(amount, type, maxDays))
             val replyContext = (sender as? Player)?.let { plugin.scheduler.on(it) } ?: plugin.scheduler.global()
 
             replyContext.run { sendHistory(playerName, matches) }
@@ -54,18 +54,20 @@ private fun CommandContext<CommandSender>.sendHistory(playerName: String, matche
     }
 }
 
-private fun scanHistory(playerName: String, amount: Int, type: String, maxDays: Int): List<String> {
-    val files = ShopLogger.logDirectory.takeIf { it.exists() }
+private data class HistoryQuery(val amount: Int, val type: String, val maxDays: Int)
+
+private fun scanHistory(history: ShopLogger, playerName: String, query: HistoryQuery): List<String> {
+    val files = history.logDirectory.takeIf { it.exists() }
         ?.run { listFiles { file -> file.extension == "log" } }
         .orEmpty()
         .asSequence()
         .sortedByDescending { it.name }
-        .take(maxDays)
+        .take(query.maxDays)
 
     return files
         .flatMap { readNewestFirst(it) }
-        .filter { matches(it, playerName, type) }
-        .take(amount)
+        .filter { matches(it, playerName, query.type) }
+        .take(query.amount)
         .toList()
 }
 

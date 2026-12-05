@@ -1,24 +1,32 @@
+import wiki.ecohub.gradle.modules.EcoModulesExtension
+
+apply(plugin = "wiki.ecohub.eco-modules")
+
 group = "com.willfp"
 version = rootProject.version
 
-val ecoVersion = rootProject.findProperty("eco-version")
-
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+    api(project(":eco-core:core-api"))
 
-    testImplementation("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
-    testImplementation("wiki.ecohub:eco:$ecoVersion")
+    compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+    compileOnly("com.github.ben-manes.caffeine:caffeine:3.3.1")
+
     testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testImplementation("io.mockk:mockk:1.14.12")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
 }
 
-// Mirror compileOnly onto tests.
+configure<EcoModulesExtension> {
+    use("menus", "recipe", "effects-system")
+}
+
 configurations.testImplementation.get().extendsFrom(configurations.compileOnly.get())
 
-tasks.test {
-    useJUnitPlatform()
-    testLogging {
-        events("passed", "skipped", "failed")
+tasks {
+    test {
+        useJUnitPlatform()
+        testLogging {
+            events("passed", "skipped", "failed")
+        }
     }
 }

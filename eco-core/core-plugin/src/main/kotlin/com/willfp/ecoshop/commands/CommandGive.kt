@@ -1,9 +1,7 @@
 package com.willfp.ecoshop.commands
 
-import com.willfp.ecoshop.sellchest.SellChestItem
-import com.willfp.ecoshop.sellchest.SellChestTypes
-import com.willfp.ecoshop.sellwand.SellWands
-import com.willfp.ecoshop.sellwand.WandItem
+import com.willfp.ecoshop.sellchests.service.SellChestService
+import com.willfp.ecoshop.sellwands.service.SellWandService
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import org.bukkit.inventory.ItemStack
@@ -14,45 +12,45 @@ import wiki.ecohub.game.entity.runOwned
 
 private const val AMOUNT_ARGS = 3
 
-internal fun CommandBuilder<CommandSender>.giveWandCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveWandCommand(wands: SellWandService) = subcommand(
     name = "givewand",
     permission = "ecoshop.command.givewand"
 ) {
     executes {
         val player = Bukkit.getPlayer(argument(0, "must-specify-player")) ?: fail("invalid-player")
-        val wand = SellWands[args.getOrNull(1)] ?: fail("sellwand.invalid-wand")
+        val wand = wands.find(args.getOrNull(1)) ?: fail("sellwand.invalid-wand")
         val amount = giveAmount()
 
         player.runOwned(plugin) {
-            player.giveOrDrop(List(amount) { WandItem.create(wand) })
+            player.giveOrDrop(List(amount) { wands.items.create(wand) })
 
             reply("sellwand.given", "amount" to amount, "wand" to wand.displayName, "player" to player.name)
         }
     }
 
     completes {
-        giveCompletions { SellWands.values().map { it.id } }
+        giveCompletions { wands.all().map { it.id } }
     }
 }
 
-internal fun CommandBuilder<CommandSender>.giveSellChestCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveSellChestCommand(chests: SellChestService) = subcommand(
     name = "givesellchest",
     permission = "ecoshop.command.givesellchest"
 ) {
     executes {
         val player = Bukkit.getPlayer(argument(0, "must-specify-player")) ?: fail("invalid-player")
-        val type = SellChestTypes[args.getOrNull(1)] ?: fail("sellchest.invalid-type")
+        val type = chests.find(args.getOrNull(1)) ?: fail("sellchest.invalid-type")
         val amount = giveAmount()
 
         player.runOwned(plugin) {
-            player.giveOrDrop(stacksOf(amount) { SellChestItem.create(type) })
+            player.giveOrDrop(stacksOf(amount) { chests.items.create(type) })
 
             reply("sellchest.given", "amount" to amount, "type" to type.displayName, "player" to player.name)
         }
     }
 
     completes {
-        giveCompletions { SellChestTypes.values().map { it.id } }
+        giveCompletions { chests.all().map { it.id } }
     }
 }
 

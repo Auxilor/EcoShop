@@ -1,6 +1,7 @@
 package com.willfp.ecoshop.commands
 
-import com.willfp.ecoshop.shop.ShopItem
+import com.willfp.ecoshop.items.service.ShopItem
+import com.willfp.ecoshop.items.service.ShopItemService
 import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
@@ -14,7 +15,7 @@ import java.util.logging.Level
 /**
  * `<resetbuys|resetsells> <player|all> <item|all>`.
  */
-internal fun CommandBuilder<CommandSender>.resetCountsCommand(kind: ResetKind) = subcommand(
+internal fun CommandBuilder<CommandSender>.resetCountsCommand(kind: ResetKind, shopItems: ShopItemService) = subcommand(
     name = kind.command,
     permission = "ecoshop.command.${kind.command}"
 ) {
@@ -22,7 +23,7 @@ internal fun CommandBuilder<CommandSender>.resetCountsCommand(kind: ResetKind) =
         val target = argument(0, "must-specify-player")
         argument(1, "must-specify-item")
         val player = if (target.equals("all", true)) null else knownPlayer(0)
-        val items = shopItems(1)
+        val items = shopItems(shopItems, 1)
 
         if (player == null) {
             resetAllPlayers(kind, items)
@@ -34,14 +35,14 @@ internal fun CommandBuilder<CommandSender>.resetCountsCommand(kind: ResetKind) =
     completes {
         when (args.size) {
             1 -> playerNamesAndAll()
-            2 -> shopItemIdsAndAll()
+            2 -> shopItemIdsAndAll(shopItems)
             else -> emptyList()
         }
     }
 }
 
 private fun CommandContext<CommandSender>.resetPlayer(kind: ResetKind, player: OfflinePlayer, items: List<ShopItem>) {
-    items.forEach { kind.reset(it, player) }
+    items.forEach { kind.counter(it).resetPlayer(player) }
 
     if (items.size == 1) {
         replyWithoutPlaceholders(
@@ -55,14 +56,14 @@ private fun CommandContext<CommandSender>.resetPlayer(kind: ResetKind, player: O
 }
 
 private fun CommandContext<CommandSender>.resetAllPlayers(kind: ResetKind, items: List<ShopItem>) {
-    val resets = items.associateWith { kind.start(it) }
+    val resets = items.associateWith { kind.counter(it).startResetAll() }
     var playerCount = 0
 
     forEachSavedProfile(plugin, onProgress = { _, total -> playerCount = total }) { uuid ->
         val profile = PlayerProfile.load(uuid)
-        resets.forEach { (item, reset) -> kind.resetProfile(item, uuid, profile, reset) }
+        resets.forEach { (item, reset) -> kind.counter(item).resetProfile(uuid, profile, reset) }
     }.whenComplete { _, _ ->
-        resets.forEach { (item, reset) -> kind.finish(item, reset) }
+        resets.forEach { (item, reset) -> kind.counter(item).finishResetAll(reset) }
     }.thenRun {
         plugin.scheduler.global().run {
             if (playerCount == 0) {

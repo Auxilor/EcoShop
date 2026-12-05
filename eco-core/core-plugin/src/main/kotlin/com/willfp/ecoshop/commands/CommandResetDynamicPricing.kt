@@ -1,17 +1,18 @@
 package com.willfp.ecoshop.commands
 
+import com.willfp.ecoshop.items.service.ShopItemService
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 
-internal fun CommandBuilder<CommandSender>.resetDynamicPricingCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.resetDynamicPricingCommand(shopItems: ShopItemService) = subcommand(
     name = "resetdynamicpricing",
     permission = "ecoshop.command.resetdynamicpricing"
 ) {
     executes {
-        val items = shopItems(0)
+        val items = shopItems(shopItems, 0)
 
         for (item in items) {
-            item.resetDynamicPricing()
+            item.dynamicState.reset()
         }
 
         if (items.size == 1) {
@@ -22,6 +23,6 @@ internal fun CommandBuilder<CommandSender>.resetDynamicPricingCommand() = subcom
     }
 
     completes {
-        if (args.size == 1) shopItemIdsAndAll() else emptyList()
+        if (args.size == 1) shopItemIdsAndAll(shopItems) else emptyList()
     }
 }
