@@ -1,0 +1,178 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#76b852&lEcoShop&r &8» &r"
+  no-permission: "&c你没有权限执行此操作！"
+  not-player: "&c此命令只能由玩家执行"
+  invalid-command: "&c未知的子命令！"
+  reloaded: "重载完成，用时 %time%ms！已加载 %shops% 个商店和 %categories% 个分类。"
+
+  must-specify-player: "&c你必须指定一名玩家！"
+  invalid-player: "&c无效的玩家！"
+  must-specify-item: "&c你必须指定一个物品！"
+  invalid-item: "&c无效的物品！"
+  invalid-history-type: "&c类型必须是以下之一：buy、sell、all！"
+  no-history-found: "&c未找到 &r%player%&c 的交易记录！"
+  history-header: "&f显示 &r%player%&f 最多 &r%amount%&f 条交易记录："
+  reset-buys: "&f已重置 &r%player%&r&f 购买 &r%item%&f 的次数！"
+  reset-buys-batch: "&f已重置 &r%players%&f 名玩家在 &r%items%&f 个物品上的购买记录（共 &r%resets%&f 次重置）。"
+  reset-sells: "&f已重置 &r%player%&r&f 出售 &r%item%&f 的次数！"
+  reset-sells-batch: "&f已重置 &r%players%&f 名玩家在 &r%items%&f 个物品上的出售记录（共 &r%resets%&f 次重置）。"
+  reset-dynamic-pricing: "&f已重置 &r%item%&f 的动态价格！"
+  reset-dynamic-pricing-batch: "&f已重置 &r%items%&f 个物品的动态价格。"
+  invalid-amount: "&c无效的数量！"
+  max-purchase-amount-exceeded: "&c一次最多只能购买 %maxAmount% 个同一物品！"
+
+  sell-status:
+    cannot-sell: "&c此物品无法出售！"
+    sold-too-many: "&c你不能再出售此物品了！"
+    global-sold-too-many: "&c服务器不再需要此物品了！"
+    no-permission: "&c你没有权限出售此物品！"
+    missing-requirements: "&c你无法出售此物品！"
+    dont-have-item: "&c你没有这个物品！"
+    dont-have-enough: "&c你的这个物品数量不足！"
+
+  buy-status:
+    cannot-buy: "&c此物品无法购买！"
+    bought-too-many: "&c你不能再购买此物品了！"
+    no-permission: "&c你没有权限购买此物品！"
+    missing-requirements: "&c你无法购买此物品！"
+    cannot-afford: "&c你需要 &a%price%&r&c 才能购买！"
+    global-bought-too-many: "&c服务器已无库存！"
+    inventory-full: "&c你的背包已满！"
+    too-many-at-once: "&c你不能一次购买这么多！"
+
+  bought-item: "&f你以 %price%&r&f 购买了 %item%&r&f！"
+  bought-item-multiple: "&f你以 %price%&r&f 购买了 %amount%x&r %item%&r&f！"
+  sold-item: "&f你以 %price%&r&f 出售了 %amount%x&r %item%&r&f！"
+  sold-multiple: "&f你以 %price%&r&f 出售了 %amount% 个物品！"
+
+  must-specify-sell-type: "&c你必须指定出售类型！(hand/all/handall)"
+  invalid-sell-type: "&c无效的出售类型！(hand/all/handall)"
+
+  not-sellable: "&c你无法出售此物品！"
+  no-sellable: "&c你的背包中没有可出售的物品！"
+
+  invalid-shop-config: "&c商店 %shop% 的配置无效！请检查 direct-category 是否指向一个存在的分类。"
+
+  rotate-success: "&f已强制轮换分类 &r%category%&f！"
+  rotated: "&f商店 &r%category%&f 已轮换商品！"
+  invalid-category: "&c无效的分类：%category%"
+  must-specify-category: "&c你必须指定一个分类！"
+
+  sellwand:
+    invalid: "&c此出售魔杖已不存在！"
+    no-access: "&c你不能对这个容器使用出售魔杖！"
+    no-permission: "&c你没有权限使用出售魔杖！"
+    missing-requirements: "&c你不能在这里使用此出售魔杖！"
+    no-uses: "&c此出售魔杖的使用次数已用完！"
+    on-cooldown: "&c请等待 &e%time%s&c 后再使用！"
+    period-limit: "&c你最近使用此魔杖的次数过多！将在 &e%time%&c 后重置。"
+    nothing-sold: "&c此容器中没有可出售的物品！"
+    sold: "&f已出售 &a%amount%&f 个物品，获得 &a%price%&f！&7（剩余 %uses% 次）"
+    given: "&f已将 &a%amount%x %wand%&f 给予 &a%player%&f！"
+    invalid-wand: "&c无效的出售魔杖！"
+    inspect: "&f这将以 &a%price%&f 出售 &a%amount%&f 个物品。&7（%unsold% 组无法出售；未计入加成）"
+
+  sellchest:
+    limit-reached: "&c你已放置了最多 &e%limit%&c 个出售箱！"
+    not-owner: "&c这个出售箱属于 &e%owner%&c！"
+    sold: "&f出售箱出售了 &a%amount%&f 个物品，获得 &a%price%"
+    offline-summary: "&f你离线期间，你的出售箱出售 &a%amount%&f 个物品，赚取了 &a%price%&f。"
+    given: "&f已将 &a%amount%x %type%&f 给予 &a%player%&f！"
+    invalid-type: "&c无效的出售箱类型！"
+    count: "&a%player%&f 拥有 &a%count%&f/&a%limit%&f 个出售箱。"
+    count-set: "&f已将 &a%player%&f 的出售箱数量设为 &a%count%&f。"
+
+rotation-countdown: "%hours%时 %minutes%分 %seconds%秒"
+rotation-ready: "即将轮换..."
+infinite: "∞"
+
+lore:
+  missing-requirements:
+    - "&c你无法购买此物品！"
+  no-permission:
+    - "&c你没有权限购买此物品！"
+
+one-buy-price:
+  - "&f价格：&a%price%"
+dual-buy-price:
+  - "&f价格：&a%price%&r&f 或 &a%alt_price%"
+cant-buy-again:
+  - "&c你不能再购买此物品了！"
+
+buy-price:
+  - "&f购买价格：每个 &a%price%&r&f"
+sell-price:
+  - "&f出售价格：每个 &c%price%&r&f"
+
+confirm-buy-price:
+  - "&f购买价格：&a%price%"
+confirm-sell-price:
+  - "&f出售价格：&c%price%"
+
+quick-buy:
+  - "&8&oShift + 左键快速购买 %amount% 个"
+quick-sell:
+  - "&8&oShift + 右键快速出售全部"
+
+quick-buy-alt-present:
+  - "&8&oShift + 左键以 %price%&r&8&o 快速购买 %amount% 个"
+quick-buy-alt:
+  - "&8&oShift + 右键以 %price%&r&8&o 快速购买 %amount% 个"
+
+multiple-format:
+  1: "$0"
+  2: "$0&r&f 和 &r$1"
+  3: "$0&r&f、&r$1&r&f 和 &r$2"
+  4: "$0&r&f、&r$1&r&f、&r$2&r&f 和 &r$3"
+  5: "$0&r&f、&r$1&r&f、&r$2&r&f、&r$3&r&f 和 &r$4"
+
+configs:
+  config:
+    buy-menu:
+      title: "购买 %item%"
+      buy-more:
+        name: "&a购买更多"
+      cancel:
+        name: "&c取消"
+      confirm:
+        name: "&a确认"
+    buy-more:
+      title: "购买更多 %item%"
+      item-name: "&f购买 &a%stacks%&f 组"
+      back:
+        name: "&c返回"
+    sell-menu:
+      title: "出售 %item%"
+      sell-more:
+        name: "&a出售更多"
+      cancel:
+        name: "&c取消"
+      confirm:
+        name: "&a确认"
+      sell-all-button:
+        name: "&a全部出售"
+        lore:
+          - "&7出售你拥有的所有匹配物品"
+          - "&7数量：&e%amount%"
+          - "&7价格：&e%price%"
+    sell-more:
+      title: "出售更多 %item%"
+      item-name: "&f出售 &a%stacks%&f 组"
+      back:
+        name: "&c返回"
+    sell-gui:
+      title: "出售物品"

@@ -1,0 +1,36 @@
+package com.willfp.ecoshop.api
+
+import com.willfp.ecoshop.api.buy.BuyingManager
+import com.willfp.ecoshop.api.chest.SellChestsManager
+import com.willfp.ecoshop.api.item.ShopItemsManager
+import com.willfp.ecoshop.api.sell.SellingManager
+import com.willfp.ecoshop.api.shop.ShopsManager
+import com.willfp.ecoshop.api.wand.SellWandsManager
+import org.bukkit.Bukkit
+
+/** EcoShop's public API, registered with Bukkit's services manager while EcoShop is enabled. */
+interface EcoShopApi {
+    /** Every loaded shop item, and how many times players and the server have bought and sold each. */
+    val items: ShopItemsManager
+
+    /** Every loaded shop and category, and opening them: the shop commands and the `open_shop` effect. */
+    val shops: ShopsManager
+
+    /** Buying shop items: the buy menus and the `buy_item` effect. */
+    val buying: BuyingManager
+
+    /** Selling to the shop: the sell menus, `/sell` and the sell GUI. */
+    val selling: SellingManager
+
+    /** Sell wand types and wand items: `/ecoshop givewand`. */
+    val wands: SellWandsManager
+
+    /** Sell chest types, chest items and players' placed chests: `/ecoshop givesellchest`. */
+    val chests: SellChestsManager
+
+    companion object {
+        @JvmStatic
+        fun get(): EcoShopApi =
+            Bukkit.getServicesManager().load(EcoShopApi::class.java) ?: error("EcoShop is not enabled")
+    }
+}

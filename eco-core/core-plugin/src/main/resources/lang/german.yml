@@ -1,0 +1,178 @@
+# German text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#76b852&lEcoShop&r &8» &r"
+  no-permission: "&cDazu hast du keine Berechtigung!"
+  not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden"
+  invalid-command: "&cUnbekannter Unterbefehl!"
+  reloaded: "In %time%ms neu geladen! %shops% Shops und %categories% Kategorien geladen."
+
+  must-specify-player: "&cDu musst einen Spieler angeben!"
+  invalid-player: "&cUngültiger Spieler!"
+  must-specify-item: "&cDu musst ein Item angeben!"
+  invalid-item: "&cUngültiges Item!"
+  invalid-history-type: "&cDer Typ muss einer von diesen sein: buy, sell, all!"
+  no-history-found: "&cKeine Transaktionen für &r%player%&c gefunden!"
+  history-header: "&fBis zu &r%amount%&f Transaktionen von &r%player%&f:"
+  reset-buys: "&fKaufanzahl von &r%player%&r&f für &r%item%&f zurückgesetzt!"
+  reset-buys-batch: "&fKaufverlauf für &r%players%&f Spieler und &r%items%&f Item(s) zurückgesetzt (&r%resets%&f Zurücksetzungen)."
+  reset-sells: "&fVerkaufsanzahl von &r%player%&r&f für &r%item%&f zurückgesetzt!"
+  reset-sells-batch: "&fVerkaufsverlauf für &r%players%&f Spieler und &r%items%&f Item(s) zurückgesetzt (&r%resets%&f Zurücksetzungen)."
+  reset-dynamic-pricing: "&fDynamische Preise für &r%item%&f zurückgesetzt!"
+  reset-dynamic-pricing-batch: "&fDynamische Preise für &r%items%&f Item(s) zurückgesetzt."
+  invalid-amount: "&cUngültige Menge!"
+  max-purchase-amount-exceeded: "&cDu kannst nicht mehr als %maxAmount% eines Items auf einmal kaufen!"
+
+  sell-status:
+    cannot-sell: "&cDieses Item kann nicht verkauft werden!"
+    sold-too-many: "&cDu kannst dieses Item nicht noch einmal verkaufen!"
+    global-sold-too-many: "&cDer Server braucht nichts mehr von diesem Item!"
+    no-permission: "&cDu hast keine Berechtigung, dieses Item zu verkaufen!"
+    missing-requirements: "&cDu kannst dieses Item nicht verkaufen!"
+    dont-have-item: "&cDu hast nichts von diesem Item!"
+    dont-have-enough: "&cDu hast nicht genug von diesem Item!"
+
+  buy-status:
+    cannot-buy: "&cDieses Item kann nicht gekauft werden!"
+    bought-too-many: "&cDu kannst dieses Item nicht noch einmal kaufen!"
+    no-permission: "&cDu hast keine Berechtigung, dieses Item zu kaufen!"
+    missing-requirements: "&cDu kannst dieses Item nicht kaufen!"
+    cannot-afford: "&cDu brauchst &a%price%&r&c, um das zu kaufen!"
+    global-bought-too-many: "&cDer Server hat keinen Vorrat mehr!"
+    inventory-full: "&cDein Inventar ist voll!"
+    too-many-at-once: "&cSo viele kannst du nicht auf einmal kaufen!"
+
+  bought-item: "&fDu hast %item%&r&f für %price%&r&f gekauft!"
+  bought-item-multiple: "&fDu hast %amount%x&r %item%&r&f für %price%&r&f gekauft!"
+  sold-item: "&fDu hast %amount%x&r %item%&r&f für %price%&r&f verkauft!"
+  sold-multiple: "&fDu hast %amount% Items für %price%&r&f verkauft!"
+
+  must-specify-sell-type: "&cDu musst die Verkaufsart angeben! (hand/all/handall)"
+  invalid-sell-type: "&cUngültige Verkaufsart! (hand/all/handall)"
+
+  not-sellable: "&cDu kannst dieses Item nicht verkaufen!"
+  no-sellable: "&cIn deinem Inventar sind keine verkaufbaren Items!"
+
+  invalid-shop-config: "&cDeine Config für den Shop %shop% ist ungültig! Prüfe, ob direct-category auf eine existierende Kategorie zeigt."
+
+  rotate-success: "&fRotation für Kategorie &r%category%&f erzwungen!"
+  rotated: "&fDer Shop &r%category%&f hat sein Sortiment gewechselt!"
+  invalid-category: "&cUngültige Kategorie: %category%"
+  must-specify-category: "&cDu musst eine Kategorie angeben!"
+
+  sellwand:
+    invalid: "&cDiesen Verkaufsstab gibt es nicht mehr!"
+    no-access: "&cDu kannst an diesem Behälter keinen Verkaufsstab benutzen!"
+    no-permission: "&cDu hast keine Berechtigung, Verkaufsstäbe zu benutzen!"
+    missing-requirements: "&cDu kannst diesen Verkaufsstab hier nicht benutzen!"
+    no-uses: "&cDieser Verkaufsstab hat keine Nutzungen mehr!"
+    on-cooldown: "&cWarte &e%time%s&c, bevor du das wieder benutzt!"
+    period-limit: "&cDu hast diesen Stab in letzter Zeit zu oft benutzt! Zurückgesetzt in &e%time%&c."
+    nothing-sold: "&cNichts in diesem Behälter konnte verkauft werden!"
+    sold: "&fVerkauft: &a%amount%&f Items für &a%price%&f! &7(noch %uses% Nutzungen)"
+    given: "&fAn &a%player%&f gegeben: &a%amount%x %wand%&f!"
+    invalid-wand: "&cUngültiger Verkaufsstab!"
+    inspect: "&fDas würde &a%amount%&f Items für &a%price%&f verkaufen. &7(%unsold% Stapel nicht verkaufbar; Booster nicht eingerechnet)"
+
+  sellchest:
+    limit-reached: "&cDu hast bereits das Maximum von &e%limit%&c Verkaufstruhen platziert!"
+    not-owner: "&cDiese Verkaufstruhe gehört &e%owner%&c!"
+    sold: "&fVerkaufstruhe hat &a%amount%&f Items verkauft für &a%price%"
+    offline-summary: "&fWährend du weg warst, haben deine Verkaufstruhen &a%price%&f für &a%amount%&f Items verdient."
+    given: "&fAn &a%player%&f gegeben: &a%amount%x %type%&f!"
+    invalid-type: "&cUngültiger Verkaufstruhen-Typ!"
+    count: "&a%player%&f hat &a%count%&f/&a%limit%&f Verkaufstruhen."
+    count-set: "&fAnzahl der Verkaufstruhen von &a%player%&f auf &a%count%&f gesetzt."
+
+rotation-countdown: "%hours%h %minutes%m %seconds%s"
+rotation-ready: "Wechselt gleich..."
+infinite: "∞"
+
+lore:
+  missing-requirements:
+    - "&cDu kannst dieses Item nicht kaufen!"
+  no-permission:
+    - "&cDu hast keine Berechtigung, dieses Item zu kaufen!"
+
+one-buy-price:
+  - "&fPreis: &a%price%"
+dual-buy-price:
+  - "&fPreis: &a%price%&r&f oder &a%alt_price%"
+cant-buy-again:
+  - "&cDu kannst dieses Item nicht noch einmal kaufen!"
+
+buy-price:
+  - "&fKaufpreis: &a%price%&r&f pro Stück"
+sell-price:
+  - "&fVerkaufspreis: &c%price%&r&f pro Stück"
+
+confirm-buy-price:
+  - "&fKaufpreis: &a%price%"
+confirm-sell-price:
+  - "&fVerkaufspreis: &c%price%"
+
+quick-buy:
+  - "&8&oShift-Linksklick für Schnellkauf von %amount%"
+quick-sell:
+  - "&8&oShift-Rechtsklick, um alles schnell zu verkaufen"
+
+quick-buy-alt-present:
+  - "&8&oSchnellkauf von %amount% für %price%&r&8&o per Shift-Linksklick"
+quick-buy-alt:
+  - "&8&oSchnellkauf von %amount% für %price%&r&8&o per Shift-Rechtsklick"
+
+multiple-format:
+  1: "$0"
+  2: "$0&r&f und &r$1"
+  3: "$0&r&f, &r$1&r&f und &r$2"
+  4: "$0&r&f, &r$1&r&f, &r$2&r&f und &r$3"
+  5: "$0&r&f, &r$1&r&f, &r$2&r&f, &r$3&r&f und &r$4"
+
+configs:
+  config:
+    buy-menu:
+      title: "Kaufe %item%"
+      buy-more:
+        name: "&aMehr kaufen"
+      cancel:
+        name: "&cAbbrechen"
+      confirm:
+        name: "&aBestätigen"
+    buy-more:
+      title: "Kaufe mehr %item%"
+      item-name: "&fKaufe &a%stacks%&f Stapel"
+      back:
+        name: "&cZurück"
+    sell-menu:
+      title: "Verkaufe %item%"
+      sell-more:
+        name: "&aMehr verkaufen"
+      cancel:
+        name: "&cAbbrechen"
+      confirm:
+        name: "&aBestätigen"
+      sell-all-button:
+        name: "&aAlles verkaufen"
+        lore:
+          - "&7Verkaufe alle passenden Items, die du hast"
+          - "&7Menge: &e%amount%"
+          - "&7Preis: &e%price%"
+    sell-more:
+      title: "Verkaufe mehr %item%"
+      item-name: "&fVerkaufe &a%stacks%&f Stapel"
+      back:
+        name: "&cZurück"
+    sell-gui:
+      title: "Items verkaufen"

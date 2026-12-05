@@ -35,7 +35,7 @@ Only one of `rotation-time.interval` or `rotation-time.server-time` should be se
 
 ### The rotation broadcast
 
-By default, every online player is sent the `rotated` message (from `lang.yml`) whenever the category rotates:
+By default, every online player is sent the `rotated` message (from your language file) whenever the category rotates:
 
 ```yaml
 rotated: "&fThe &r%category%&f shop has rotated its stock!"
@@ -120,19 +120,20 @@ Immediately re-rolls the category's rotation slots and restarts its timer from n
 
 ## Tracking the countdown
 
-With PlaceholderAPI installed, `%ecoshop_rotation_<category>%` returns a countdown to that category's next rotation, formatted from the `rotation-countdown` (or `rotation-ready` once the timer hits zero) keys in `lang.yml`:
+With PlaceholderAPI installed, `%ecoshop_rotation_<category>%` returns a countdown to that category's next rotation, formatted from the `rotation-countdown` (or `rotation-ready` once the timer hits zero) keys in your language file:
 
 ```yaml
 rotation-countdown: "%hours%h %minutes%m %seconds%s"
 rotation-ready: "Rotating soon..."
 ```
 
-These two keys live at the **top level** of `lang.yml`, not under `messages:`.
+These two keys live at the **top level** of the language file, not under `messages:`.
 
 Because a category's `lore:` (the lore on its icon inside the parent shop) is rendered with placeholders enabled, you can drop the countdown straight into it:
 
 ```yaml
-item: diamond_sword name:"&fRotating Gear"
+item: diamond_sword
+name: "&fRotating Gear"
 lore:
   - "&aBuy all the best gear here!"
   - "&7Next rotation: &f%ecoshop_rotation_rotating_gear%"

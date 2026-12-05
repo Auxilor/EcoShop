@@ -1,4 +1,5 @@
-item: hopper name:"&aRedstone"
+item: hopper
+name: "&aRedstone"
 lore: [ ]
 
 dynamic-pricing:
@@ -24,7 +25,6 @@ dynamic-pricing:
     formula: "%base_price% * (1 + 0.0781 * log(1 + max(%buys% - %sells%, 0)) - 0.0781 * log(1 + max(%sells% - %buys%, 0)))"
 
 gui:
-  rows: 4
   title: "Redstone (%page%/%max_page%)"
 
   page-change-sound:
@@ -35,12 +35,17 @@ gui:
 
   forwards-arrow:
     column: 6
-    item: arrow name:"&fNext Page"
-    item-inactive: gray_dye name:"&7Next Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fNext Page"
+      inactive: "&7Next Page"
     row: 4
   backwards-arrow:
     column: 4
-    item: arrow name:"&fPrevious Page"
+    item: arrow
+    name: "&fPrevious Page"
     row: 4
 
   pages:

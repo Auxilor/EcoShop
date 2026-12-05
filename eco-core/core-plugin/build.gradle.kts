@@ -1,27 +1,32 @@
+import wiki.ecohub.gradle.modules.EcoModulesExtension
+
+apply(plugin = "wiki.ecohub.eco-modules")
+
 group = "com.willfp"
 version = rootProject.version
 
-val ecoVersion = rootProject.findProperty("eco-version")
-
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+    api(project(":eco-core:core-api"))
 
-    testImplementation("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
-    testImplementation("com.willfp:eco:$ecoVersion")
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
-    testImplementation("io.mockk:mockk:1.14.11")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
+    compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+    compileOnly("com.github.ben-manes.caffeine:caffeine:3.3.1")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
+    testImplementation("io.mockk:mockk:1.14.12")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
 }
 
-// Mirror compileOnly (eco, libreforge injected by the libreforge gradle plugin) onto tests.
+configure<EcoModulesExtension> {
+    use("menus", "recipe", "effects-system")
+}
+
 configurations.testImplementation.get().extendsFrom(configurations.compileOnly.get())
 
-// libreforge metadata declares an unpublished runtime dependency; drop it for tests.
-configurations.testRuntimeClasspath.get().exclude(group = "libreforge.core")
-
-tasks.test {
-    useJUnitPlatform()
-    testLogging {
-        events("passed", "skipped", "failed")
+tasks {
+    test {
+        useJUnitPlatform()
+        testLogging {
+            events("passed", "skipped", "failed")
+        }
     }
 }
