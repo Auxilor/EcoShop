@@ -43,7 +43,7 @@ class ShopItem(
 
     private val effects = ItemEffects(config, context)
 
-    val buyAmount = config.getIntOrNull("buy.amount") ?: 1
+    override val buyAmount = config.getIntOrNull("buy.amount") ?: 1
 
     private val baseDisplayItem = ItemStackBuilder(
         if (config.has("gui.display.item")) {
@@ -91,7 +91,7 @@ class ShopItem(
 
     val alwaysShow: Boolean = config.getBoolOrNull("rotation.always-show") == true
 
-    val isBuyable = config.has("buy")
+    override val isBuyable = config.has("buy")
 
     override val isSellable = config.has("sell")
 
@@ -120,9 +120,9 @@ class ShopItem(
 
     val isShowingQuickBuySell = config.getBoolOrNull("gui.show-quick-buy-sell") != false
 
-    val limit = config.getIntOrNull("buy.limit") ?: Int.MAX_VALUE
+    override val buyLimit = config.getIntOrNull("buy.limit") ?: Int.MAX_VALUE
 
-    val globalLimit = config.getIntOrNull("buy.global-limit") ?: Int.MAX_VALUE
+    override val globalBuyLimit = config.getIntOrNull("buy.global-limit") ?: Int.MAX_VALUE
 
     override val sellLimit = config.getIntOrNull("sell.limit") ?: Int.MAX_VALUE
 
@@ -196,9 +196,9 @@ class ShopItem(
 
     /** Whether this item is out of stock for [player], from their own buy limit or the global one. */
     fun isSoldOut(player: OfflinePlayer): Boolean =
-        isBuyable && (getBuysLeft(player) <= 0 || bought.global() >= globalLimit)
+        isBuyable && (getBuysLeft(player) <= 0 || bought.global() >= globalBuyLimit)
 
-    fun getBuysLeft(player: OfflinePlayer): Int = limit - bought.total(player)
+    fun getBuysLeft(player: OfflinePlayer): Int = buyLimit - bought.total(player)
 
     fun getSellsLeft(player: OfflinePlayer): Int = sellLimit - sold.total(player)
 

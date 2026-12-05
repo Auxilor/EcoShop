@@ -45,16 +45,16 @@ class WandItem(
         val pdc = meta.persistentDataContainer
         pdc.set(ShopKeys.wandId, PersistentDataType.STRING, wand.id)
         pdc.set(ShopKeys.wandUuid, PersistentDataType.STRING, UUID.randomUUID().toString())
-        if (wand.uses >= 0) {
-            pdc.set(ShopKeys.wandUses, PersistentDataType.INTEGER, wand.uses)
+        if (wand.maxUses >= 0) {
+            pdc.set(ShopKeys.wandUses, PersistentDataType.INTEGER, wand.maxUses)
         }
         meta.setMaxStackSize(1)
         stack.itemMeta = meta
         stack.fast().setLore(
             renderWandLore(
                 template = wand.loreTemplate,
-                uses = wand.uses,
-                maxUses = wand.uses,
+                uses = wand.maxUses,
+                maxUses = wand.maxUses,
                 multiplier = wand.multiplier,
                 infinite = text.infinite
             )
@@ -97,7 +97,7 @@ class WandItem(
             renderWandLore(
                 template = wand.loreTemplate,
                 uses = uses,
-                maxUses = wand.uses,
+                maxUses = wand.maxUses,
                 multiplier = wand.multiplier,
                 soldItems = totals.units,
                 soldValue = valueFormat.format(totals, player),

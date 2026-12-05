@@ -1,10 +1,10 @@
 package com.willfp.ecoshop.items.ui
 
+import com.willfp.ecoshop.api.item.SellStatus
 import com.willfp.ecoshop.core.menu.kickBack
 import com.willfp.ecoshop.core.menu.openAndStack
 import com.willfp.ecoshop.core.menu.parentShop
 import com.willfp.ecoshop.core.text.replaceIn
-import com.willfp.ecoshop.items.model.SellStatus
 import com.willfp.ecoshop.items.model.configKey
 import com.willfp.ecoshop.items.service.ShopItem
 import com.willfp.ecoshop.items.service.getDisplay

@@ -1,8 +1,8 @@
 package com.willfp.ecoshop.items.service
 
+import com.willfp.ecoshop.api.item.SellStatus
 import com.willfp.ecoshop.api.sell.SellSource
 import com.willfp.ecoshop.core.menu.ShopVenue
-import com.willfp.ecoshop.items.model.SellStatus
 import com.willfp.ecoshop.selling.service.ListTarget
 import com.willfp.ecoshop.selling.service.SellRequest
 import com.willfp.ecoshop.selling.service.SellResult

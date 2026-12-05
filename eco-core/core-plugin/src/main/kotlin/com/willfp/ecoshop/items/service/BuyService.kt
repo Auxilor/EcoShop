@@ -1,10 +1,10 @@
 package com.willfp.ecoshop.items.service
 
+import com.willfp.ecoshop.api.item.BuyStatus
 import com.willfp.ecoshop.api.item.BuyType
 import com.willfp.ecoshop.core.event.EventDispatcher
 import com.willfp.ecoshop.core.menu.ShopVenue
 import com.willfp.ecoshop.items.integration.ShopItemSettings
-import com.willfp.ecoshop.items.model.BuyStatus
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
@@ -98,8 +98,8 @@ class BuyService(
     }
 
     private fun limitStatus(item: ShopItem, player: Player, amount: Int): BuyStatus? = when {
-        item.bought.total(player) + amount > item.limit -> BuyStatus.BOUGHT_TOO_MANY
-        item.bought.global() + amount > item.globalLimit -> BuyStatus.GLOBAL_BOUGHT_TOO_MANY
+        item.bought.total(player) + amount > item.buyLimit -> BuyStatus.BOUGHT_TOO_MANY
+        item.bought.global() + amount > item.globalBuyLimit -> BuyStatus.GLOBAL_BOUGHT_TOO_MANY
         amount < 1 -> BuyStatus.CANNOT_BUY
         amount > item.maxAtOnce -> BuyStatus.TOO_MANY_AT_ONCE
         else -> null

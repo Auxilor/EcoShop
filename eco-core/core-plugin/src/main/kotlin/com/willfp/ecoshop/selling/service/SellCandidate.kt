@@ -11,14 +11,10 @@ import wiki.ecohub.core.price.ConfiguredPrice
 
 /** Everything the sell core needs from a shop item. Implemented by the shop slice's shop item. */
 interface SellCandidate : ShopItem {
-    val categoryIds: Set<String>
     val sellPrice: ConfiguredPrice?
     val rawSellValueExpression: String?
     val hasSellConditions: Boolean
-    val sellLimit: Int
-    val globalSellLimit: Int
     val sellDynamicConfig: PriceDynamicConfig?
-    val isSellable: Boolean
 
     fun matchesForSale(itemStack: ItemStack): Boolean
     fun totalSells(player: OfflinePlayer): Int

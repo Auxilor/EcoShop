@@ -1,7 +1,7 @@
 package com.willfp.ecoshop.libreforge.effects
 
+import com.willfp.ecoshop.api.item.BuyStatus
 import com.willfp.ecoshop.api.item.BuyType
-import com.willfp.ecoshop.items.model.BuyStatus
 import com.willfp.ecoshop.items.service.BuyOrder
 import com.willfp.ecoshop.items.service.BuyService
 import com.willfp.ecoshop.items.service.ShopItemService

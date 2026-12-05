@@ -1,5 +1,6 @@
 package com.willfp.ecoshop.shops.service
 
+import com.willfp.ecoshop.api.shop.Shop as ApiShop
 import com.willfp.ecoshop.core.menu.ShopVenue
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
@@ -12,10 +13,10 @@ import wiki.ecohub.ui.text.formatEco
 
 /** A shop from `shops/<id>.yml`: its command, sounds and pages of categories. */
 class Shop(
-    val id: String,
+    override val id: String,
     val config: Config,
     private val plugin: EcoPlugin
-) : ShopVenue {
+) : ShopVenue, ApiShop {
     override val clickSound = PlayableSound.create(config.getSubsection("click-sound"))
 
     override val buySound = PlayableSound.create(config.getSubsection("buy-sound"))
@@ -26,13 +27,13 @@ class Shop(
 
     val isBroadcasting = config.getBool("buy-broadcasts.enabled")
 
-    val commandName: String = config.getString("command")
+    override val commandName: String = config.getString("command")
 
     /** The category the shop command opens directly, when the shop has no pages. */
     val directCategoryId: String? = config.getStringOrNull("direct-category")
 
     /** Ids of every category placed in this shop, used by sell filter `shops` scoping. */
-    val categoryIds: Set<String> = buildSet {
+    override val categoryIds: Set<String> = buildSet {
         directCategoryId?.let { add(it) }
         for (page in config.getSubsections("pages")) {
             for (category in page.getSubsections("categories")) {

@@ -1,5 +1,6 @@
 package com.willfp.ecoshop.sellchests.service
 
+import com.willfp.ecoshop.api.chest.SellChestType as ApiSellChestType
 import com.willfp.ecoshop.core.error.LoadContext
 import com.willfp.ecoshop.sellchests.model.ChestHologramConfig
 import com.willfp.ecoshop.sellchests.model.Overflow
@@ -17,14 +18,14 @@ private val CHEST_BLOCKS = setOf(Material.CHEST, Material.TRAPPED_CHEST, Materia
 
 /** A sell chest type from `sellchests/<id>.yml`. */
 class SellChestType(
-    val id: String,
+    override val id: String,
     val config: Config,
     val bypass: SellBypass,
     context: LoadContext
-) {
-    val displayName: String = config.getFormattedStringOrNull("name") ?: id
+) : ApiSellChestType {
+    override val displayName: String = config.getFormattedStringOrNull("name") ?: id
 
-    val block: Material = Material.matchMaterial(config.getStringOrNull("block") ?: "chest")
+    override val block: Material = Material.matchMaterial(config.getStringOrNull("block") ?: "chest")
         ?.takeIf { it in CHEST_BLOCKS }
         ?: run {
             context.violation(

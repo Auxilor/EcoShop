@@ -1,6 +1,5 @@
 package com.willfp.ecoshop.items.service
 
-import com.willfp.ecoshop.api.item.ShopItemsManager
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.data.cache.EcoCache
 import wiki.ecohub.game.item.HashedItem
@@ -11,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap
 private const val STACK_CACHE_SECONDS = 5L
 
 /** Every shop item in every category, by id, with a short-lived lookup from item stacks. */
-class ShopItemService : ShopItemsManager {
+class ShopItemService {
     private val items = ConcurrentHashMap<String, ShopItem>()
 
     private val stackCache = EcoCache.builder<HashedItem, Optional<ShopItem>>()
@@ -37,8 +36,4 @@ class ShopItemService : ShopItemsManager {
     fun byStack(stack: ItemStack): ShopItem? = stackCache.get(HashedItem.of(stack)) {
         Optional.ofNullable(items.values.firstOrNull { item -> item.item?.matches(stack) == true })
     }.orElse(null)
-
-    override fun getItems(): Collection<ShopItem> = items.values.sortedBy { it.id }
-
-    override fun getItem(id: String): ShopItem? = items[id]
 }

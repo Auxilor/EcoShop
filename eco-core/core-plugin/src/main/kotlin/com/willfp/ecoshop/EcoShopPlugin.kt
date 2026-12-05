@@ -3,6 +3,7 @@ package com.willfp.ecoshop
 import com.willfp.ecoshop.api.EcoShopApi
 import com.willfp.ecoshop.categories.integration.CategoryItemPlaceholders
 import com.willfp.ecoshop.categories.integration.CategoryLoader
+import com.willfp.ecoshop.categories.service.CategoryRotations
 import com.willfp.ecoshop.categories.service.ShopCategory
 import com.willfp.ecoshop.categories.ui.CategoryMenus
 import com.willfp.ecoshop.commands.CommandServices
@@ -28,7 +29,11 @@ import com.willfp.ecoshop.items.integration.ShopItemSettings
 import com.willfp.ecoshop.items.service.BuyService
 import com.willfp.ecoshop.items.service.DynamicPricingDecay
 import com.willfp.ecoshop.items.service.ItemSales
+import com.willfp.ecoshop.items.service.SellingParts
+import com.willfp.ecoshop.items.service.ShopBuyingService
+import com.willfp.ecoshop.items.service.ShopItemCatalogueService
 import com.willfp.ecoshop.items.service.ShopItemService
+import com.willfp.ecoshop.items.service.ShopSellingService
 import com.willfp.ecoshop.items.ui.ItemMenuContext
 import com.willfp.ecoshop.items.ui.ShopItemMenus
 import com.willfp.ecoshop.libreforge.LibreforgeRegistrations
@@ -37,6 +42,7 @@ import com.willfp.ecoshop.sellchests.integration.SellChestListener
 import com.willfp.ecoshop.sellchests.integration.SellChestPlaceholders
 import com.willfp.ecoshop.sellchests.integration.SellChestTypeLoader
 import com.willfp.ecoshop.sellchests.service.OfflineEarnings
+import com.willfp.ecoshop.sellchests.service.SellChestCatalogueService
 import com.willfp.ecoshop.sellchests.service.SellChestData
 import com.willfp.ecoshop.sellchests.service.SellChestIndex
 import com.willfp.ecoshop.sellchests.service.SellChestItem
@@ -58,6 +64,7 @@ import com.willfp.ecoshop.sellwands.integration.SellWandLoader
 import com.willfp.ecoshop.sellwands.integration.SellWandPlaceholders
 import com.willfp.ecoshop.sellwands.service.ProfilePeriodStore
 import com.willfp.ecoshop.sellwands.service.SellWand
+import com.willfp.ecoshop.sellwands.service.SellWandCatalogueService
 import com.willfp.ecoshop.sellwands.service.SellWandService
 import com.willfp.ecoshop.sellwands.service.WandItem
 import com.willfp.ecoshop.sellwands.service.WandLimiter
@@ -66,6 +73,7 @@ import com.willfp.ecoshop.sellwands.ui.WandInspector
 import com.willfp.ecoshop.shops.integration.ShopFilterLookup
 import com.willfp.ecoshop.shops.integration.ShopLoader
 import com.willfp.ecoshop.shops.service.Shop
+import com.willfp.ecoshop.shops.service.ShopCatalogueService
 import com.willfp.ecoshop.shops.service.ShopService
 import com.willfp.ecoshop.shops.ui.ShopMenus
 import org.bukkit.event.Listener
@@ -112,7 +120,7 @@ class EcoShopPlugin : EcoPlugin() {
             this,
             ShopItemFactory(settings, pricer, BukkitEventDispatcher),
             items,
-            categoryMenus::onRotated
+            CategoryRotations(BukkitEventDispatcher, categoryMenus::onRotated)::onRotated
         ),
         report = report,
         options = CategoryOptions(onBeforeReload = ::beforeCategoriesReload)
@@ -187,7 +195,15 @@ class EcoShopPlugin : EcoPlugin() {
 
         LibreforgeRegistrations(this, items, buying, shops, wands, parser).register()
 
-        server.servicesManager.register(EcoShopApi::class.java, EcoShopServices(items), this, ServicePriority.Normal)
+        val api = EcoShopServices(
+            items = ShopItemCatalogueService(items),
+            shops = ShopCatalogueService(shops),
+            buying = ShopBuyingService(items, buying),
+            selling = ShopSellingService(items, sales, SellingParts(selling, messages, sellGui::open)),
+            wands = SellWandCatalogueService(wands),
+            chests = SellChestCatalogueService(chests)
+        )
+        server.servicesManager.register(EcoShopApi::class.java, api, this, ServicePriority.Normal)
     }
 
     override fun handleReload() {

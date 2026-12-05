@@ -1,10 +1,10 @@
 package com.willfp.ecoshop.items.ui
 
+import com.willfp.ecoshop.api.item.BuyStatus
 import com.willfp.ecoshop.api.item.BuyType
+import com.willfp.ecoshop.api.item.SellStatus
 import com.willfp.ecoshop.core.menu.parentShop
 import com.willfp.ecoshop.core.text.replaceIn
-import com.willfp.ecoshop.items.model.BuyStatus
-import com.willfp.ecoshop.items.model.SellStatus
 import com.willfp.ecoshop.items.model.configKey
 import com.willfp.ecoshop.items.service.BuyOrder
 import com.willfp.ecoshop.items.service.ShopItem
@@ -223,9 +223,9 @@ class ShopItemSlot(
             @Suppress("DEPRECATION")
             val lore = (meta?.lore ?: emptyList())
                 .replaceIn("%playerbuys%", item.bought.total(player))
-                .replaceIn("%playerlimit%", context.text.limit(item.limit))
+                .replaceIn("%playerlimit%", context.text.limit(item.buyLimit))
                 .replaceIn("%globalbuys%", item.bought.global())
-                .replaceIn("%globallimit%", context.text.limit(item.globalLimit))
+                .replaceIn("%globallimit%", context.text.limit(item.globalBuyLimit))
                 .replaceIn("%playersells%", item.sold.total(player))
                 .replaceIn("%playerselllimit%", context.text.limit(item.sellLimit))
                 .replaceIn("%globalsells%", item.sold.global())

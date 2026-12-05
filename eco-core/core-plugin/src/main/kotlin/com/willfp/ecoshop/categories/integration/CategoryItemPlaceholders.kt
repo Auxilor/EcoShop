@@ -54,10 +54,10 @@ class CategoryItemPlaceholders(
     )
 
     private fun serverValues(item: ShopItem): List<Pair<String, () -> String>> = listOf(
-        "buy_limit" to { limitValue(item.limit) },
-        "buy_global_limit" to { limitValue(item.globalLimit) },
+        "buy_limit" to { limitValue(item.buyLimit) },
+        "buy_global_limit" to { limitValue(item.globalBuyLimit) },
         "buy_global_amount" to { item.bought.global().toString() },
-        "buy_global_remaining" to { remaining(limit = item.globalLimit, used = item.bought.global()) },
+        "buy_global_remaining" to { remaining(limit = item.globalBuyLimit, used = item.bought.global()) },
         "sell_limit" to { limitValue(item.sellLimit) },
         "sell_global_limit" to { limitValue(item.globalSellLimit) },
         "sell_global_amount" to { item.sold.global().toString() },

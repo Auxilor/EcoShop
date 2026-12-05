@@ -17,20 +17,29 @@ class ShopItemServiceTest {
         register(diamond)
     }
 
+    private val catalogue = ShopItemCatalogueService(service)
+
     @Test
     fun `api finds items by id`() {
-        assertSame(diamond, service.getItem("diamond"))
-        assertNull(service.getItem("stone"))
+        assertSame(diamond, catalogue.getItem("diamond"))
+        assertNull(catalogue.getItem("stone"))
     }
 
     @Test
     fun `api lists items sorted by id`() {
-        assertEquals(listOf("diamond", "emerald"), service.getItems().map { it.id })
+        assertEquals(listOf("diamond", "emerald"), catalogue.getItems().map { it.id })
     }
 
     @Test
     fun `clear drops every item`() {
         service.clear()
         assertNull(service.find("diamond"))
+    }
+
+    @Test
+    fun `unloaded item counts zero`() {
+        val unloaded = item("stone")
+        assertEquals(0, catalogue.getTimesBought(mockk(), unloaded))
+        assertEquals(0, catalogue.getGlobalTimesSold(unloaded))
     }
 }

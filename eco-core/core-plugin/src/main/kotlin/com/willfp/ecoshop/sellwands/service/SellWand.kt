@@ -1,5 +1,6 @@
 package com.willfp.ecoshop.sellwands.service
 
+import com.willfp.ecoshop.api.wand.SellWand as ApiSellWand
 import com.willfp.ecoshop.selling.model.SellBypass
 import com.willfp.ecoshop.selling.service.ItemFilter
 import com.willfp.ecoshop.sellwands.model.ContainerTypes
@@ -17,18 +18,18 @@ private const val DEFAULT_INSPECT_HEIGHT = 1.5
 
 /** A wand type from `sellwands/<id>.yml`. */
 class SellWand(
-    val id: String,
+    override val id: String,
     val config: Config,
     val bypass: SellBypass,
     context: ViolationContext
-) {
+) : ApiSellWand {
     val baseItem = Items.lookup(config.getString("item")).getItem()
 
-    val displayName: String = config.getFormattedStringOrNull("name") ?: id
+    override val displayName: String = config.getFormattedStringOrNull("name") ?: id
 
     val loreTemplate: List<String> = config.getFormattedStrings("lore")
 
-    val uses = config.getIntOrNull("uses") ?: -1
+    override val maxUses = config.getIntOrNull("uses") ?: -1
 
     val limits = WandLimits(
         id,
@@ -41,7 +42,7 @@ class SellWand(
 
     val maxValuePerUse = (config.getDoubleOrNull("max-value-per-use") ?: -1.0).let { if (it < 0) Double.MAX_VALUE else it }
 
-    val multiplier = config.getDoubleOrNull("multiplier") ?: 1.0
+    override val multiplier = config.getDoubleOrNull("multiplier") ?: 1.0
 
     val requireSneak = config.getBoolOrNull("require-sneak") == true
 

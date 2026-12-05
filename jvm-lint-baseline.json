@@ -15,11 +15,6 @@
       "code": "U003",
       "path": "eco-core/core-plugin/src/main/kotlin/com/willfp/ecoshop/selling/service/ItemFilter.kt",
       "message": "Unused property `hasMultipliers`"
-    },
-    {
-      "code": "U002",
-      "path": "eco-core/core-plugin/src/main/kotlin/com/willfp/ecoshop/sellwands/service/WandItem.kt",
-      "message": "Unused function `setUses`"
     }
   ]
 }
