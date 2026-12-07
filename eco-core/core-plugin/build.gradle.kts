@@ -4,9 +4,9 @@ version = rootProject.version
 val ecoVersion = rootProject.findProperty("eco-version")
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
 
-    testImplementation("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+    testImplementation("io.papermc.paper:paper-api:26.3.build.273-stable")
     testImplementation("com.willfp:eco:$ecoVersion")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testImplementation("io.mockk:mockk:1.14.11")
