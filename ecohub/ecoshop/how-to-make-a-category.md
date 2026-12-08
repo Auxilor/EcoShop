@@ -59,7 +59,6 @@ dynamic-pricing:
 
 # === GUI: the category menu ===
 gui:
-  rows: 6 # Height of the menu (1-6).
   title: "Demo Category" # The menu title.
   forwards-arrow:
     item: arrow
@@ -132,7 +131,6 @@ Marking a cell in a page's mask `pattern` with `r` turns it into a rotation slot
 
 ```yaml
 gui:
-  rows: 6 # Height of the menu (1-6).
   title: "Demo Category" # The menu title.
   forwards-arrow: # Hidden on the last page.
     item: arrow
@@ -176,7 +174,7 @@ Building items is a topic on its own; see [How to make an Item](how-to-make-an-i
 :::tip Troubleshooting
 - **Category icon missing from the shop?** The shop's `categories` `id` does not match this file's name. Make them match.
 - **Players cannot open the category?** A `permission` is set that they do not have. Grant it or remove the line.
-- **An item does not show up?** Its `gui` row, column, or page is outside the menu, or the `items` list is empty. Check the coordinates against `gui.rows`.
+- **An item does not show up?** Its `gui` row, column, or page is outside the menu, or the `items` list is empty. Check the coordinates against the lines in the page's mask `pattern`.
 :::
 
 <hr/>

@@ -46,7 +46,6 @@ shop-items:
     always: [ ] # Always shown.
 
 buy-menu:
-  rows: 6 # How many rows for the GUI
 
   title: "Buying %item%"
 
@@ -130,7 +129,6 @@ buy-menu:
   custom-slots: [ ]
 
 buy-more:
-  rows: 2
 
   title: "Buying more %item%"
 
@@ -191,7 +189,6 @@ buy-more:
   custom-slots: [ ]
 
 sell-menu:
-  rows: 6 # How many rows for the GUI
 
   title: "Selling %item%"
 
@@ -287,7 +284,6 @@ sell-menu:
   custom-slots: [ ]
 
 sell-more:
-  rows: 2
 
   title: "Selling more %item%"
 
@@ -349,7 +345,6 @@ sell-more:
 
 # Options for the mass-sell gui (/sell)
 sell-gui:
-  rows: 6
   title: Sell Items
 
   # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots

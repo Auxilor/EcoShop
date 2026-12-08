@@ -88,7 +88,6 @@ sell-sound: # Played on a successful sale.
   category: players
 
 # === Categories: what the shop contains ===
-rows: 3 # Height of the category-picker GUI (1-6).
 pages: # Add as many pages as you want.
   - page: 1
     mask: # Decorative filler behind the categories.
@@ -169,7 +168,6 @@ click-sound: # Played when an icon is clicked.
 A shop reaches its categories in one of two ways. Use a **paged** list when the shop is a hub of many categories, e.g. a typical `/shop`:
 
 ```yaml
-rows: 3
 pages:
   - page: 1
     categories: # Place each category icon in the picker.
