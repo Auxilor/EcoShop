@@ -13,11 +13,11 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.game.item.modify
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.onLeftClick
-import wiki.ecohub.modules.menus.onRightClick
-import wiki.ecohub.modules.menus.onShiftLeftClick
-import wiki.ecohub.modules.menus.onShiftRightClick
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.onLeftClick
+import wiki.ecohub.modules.menus.helper.onRightClick
+import wiki.ecohub.modules.menus.helper.onShiftLeftClick
+import wiki.ecohub.modules.menus.helper.onShiftRightClick
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.CustomSlot
 import wiki.ecohub.ui.text.formatEco
 

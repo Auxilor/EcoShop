@@ -5,11 +5,11 @@ import com.willfp.ecoshop.items.service.ShopItem
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.modules.menus.component.GUIComponent
-import wiki.ecohub.modules.menus.getConfigItem
+import wiki.ecohub.modules.menus.helper.getConfigItem
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.menuStateVar
-import wiki.ecohub.modules.menus.onLeftClick
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.onLeftClick
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import kotlin.math.min
 

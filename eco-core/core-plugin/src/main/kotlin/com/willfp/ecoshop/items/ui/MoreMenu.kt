@@ -5,14 +5,14 @@ import com.willfp.ecoshop.core.menu.openAndStack
 import com.willfp.ecoshop.items.service.ShopItem
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.menus.addCustomSlots
+import wiki.ecohub.modules.menus.helper.addCustomSlots
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
-import wiki.ecohub.modules.menus.getGUIRows
-import wiki.ecohub.modules.menus.getSlotLocations
-import wiki.ecohub.modules.menus.menu
+import wiki.ecohub.modules.menus.helper.getGUIRows
+import wiki.ecohub.modules.menus.helper.getSlotLocations
+import wiki.ecohub.modules.menus.helper.menu
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.setMask
+import wiki.ecohub.modules.menus.helper.setMask
 import wiki.ecohub.modules.menus.slot.Slot
 
 /** Key is buy or sell, slot is the actual slot given the amount of stacks. */
