@@ -14,10 +14,11 @@ import org.bukkit.event.Event
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.util.concurrent.CopyOnWriteArrayList
 
 class SellEngineTest {
-    private val events = mutableListOf<Event>()
-    private val logs = mutableListOf<SellLogEntry>()
+    private val events = CopyOnWriteArrayList<Event>()
+    private val logs = CopyOnWriteArrayList<SellLogEntry>()
     private var offlinePayResult = true
 
     private val engine = SellEngine(

@@ -25,7 +25,10 @@ class ChunkedPricingTest {
     }, {})
 
     private fun multiplierFor(chunk: Int, units: Int, startSells: Int = 0): Double {
-        val c = testCandidate("diamond", base = 100.0, dynamic = baseMinusSells, dynamicSells = startSells)
+        val c = testCandidate(
+            "diamond",
+            CandidateSpec(base = 100.0, dynamic = baseMinusSells, dynamicSells = startSells)
+        )
         val s = fakeStack(units)
         val q = SellQuoter(pricer, resolve = { c }, chunkSize = { chunk })
             .quote(SellRequest(seller, SellSource.COMMAND, ListTarget(listOf(s))))
@@ -54,7 +57,7 @@ class ChunkedPricingTest {
 
     @Test
     fun `bypass dynamic pays flat base`() {
-        val c = testCandidate("diamond", base = 100.0, dynamic = baseMinusSells, dynamicSells = 10)
+        val c = testCandidate("diamond", CandidateSpec(base = 100.0, dynamic = baseMinusSells, dynamicSells = 10))
         val s = fakeStack(4)
         val q = SellQuoter(pricer, resolve = { c }, chunkSize = { 1 })
             .quote(SellRequest(

@@ -26,7 +26,7 @@ data class WandProfile(
     val conditions: ConditionList?
 ) {
     companion object {
-        fun of(wand: SellWand) = WandProfile(
+        fun from(wand: SellWand) = WandProfile(
             wand = wand,
             limits = wand.limits,
             multiplier = wand.multiplier,

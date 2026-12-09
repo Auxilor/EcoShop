@@ -90,27 +90,28 @@ class EffectSellContainer(
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val player = data.player ?: return false
-        val location = data.location ?: return false
-        if (!location.isReachable()) return false
-        val block = location.block
-        val container = block.liveState as? Container ?: return false
+        val player = data.player
+        val container = data.location?.takeIf { it.isReachable() }?.run { block.liveState } as? Container
+        val profile = profileFor(config, data)?.takeIf { container != null && it.containers.matches(container.type) }
 
+        return if (player == null || container == null || profile == null) {
+            false
+        } else if (!wands.access.canAccess(player, container.block)) {
+            player.sendMessage(plugin.langYml.getMessage("sellwand.no-access"))
+            false
+        } else {
+            wands.seller.use(player, container.block, container, profile, consumeFromHand = false)
+        }
+    }
+
+    private fun profileFor(config: Config, data: TriggerData): WandProfile? {
         val wandId = config.getStringOrNull("wand")
-        val profile = if (wandId != null) {
-            WandProfile.of(wands.find(wandId) ?: return false)
+
+        return if (wandId != null) {
+            wands.find(wandId)?.let { WandProfile.from(it) }
         } else {
             inlineProfile(config, data)
         }
-
-        if (!profile.containers.matches(block.type)) return false
-
-        if (!wands.access.canAccess(player, block)) {
-            player.sendMessage(plugin.langYml.getMessage("sellwand.no-access"))
-            return false
-        }
-
-        return wands.seller.use(player, block, container, profile, consumeFromHand = false)
     }
 
     private fun inlineProfile(config: Config, data: TriggerData): WandProfile {

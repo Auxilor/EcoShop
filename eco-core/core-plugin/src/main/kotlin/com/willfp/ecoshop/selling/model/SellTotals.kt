@@ -29,8 +29,7 @@ data class SellTotals(
         val EMPTY = SellTotals()
 
         fun decode(raw: String?): SellTotals {
-            if (raw.isNullOrEmpty()) return EMPTY
-            val parts = raw.split(';')
+            val parts = raw.orEmpty().split(';')
             val units = parts[0].toLongOrNull() ?: return EMPTY
             val values = parts.drop(1).mapNotNull { part ->
                 val type = part.substringBefore('=', "")

@@ -8,6 +8,7 @@ import com.willfp.ecoshop.items.integration.ShopItemSettings
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
+import wiki.ecohub.core.price.ConfiguredPrice
 import wiki.ecohub.game.drop.DropQueue
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.holder.EmptyProvidedHolder
@@ -31,34 +32,38 @@ class BuyService(
     /** Whether [player] may buy [amount] of [item] with its [buyType] price. */
     fun status(item: ShopItem, player: Player, amount: Int, buyType: BuyType): BuyStatus {
         val price = item.getBuyPrice(buyType) ?: return BuyStatus.CANNOT_BUY
-        val limitStatus = limitStatus(item, player, amount)
-        if (limitStatus != null) {
-            return limitStatus
-        }
 
-        if (!player.hasPermission("ecoshop.buy.${item.id}")) {
-            return BuyStatus.NO_PERMISSION
+        return limitStatus(item, player, amount) ?: if (player.hasPermission("ecoshop.buy.${item.id}")) {
+            paymentStatus(item, player, amount, buyType, price)
+        } else {
+            BuyStatus.NO_PERMISSION
         }
+    }
 
+    private fun paymentStatus(
+        item: ShopItem,
+        player: Player,
+        amount: Int,
+        buyType: BuyType,
+        price: ConfiguredPrice
+    ): BuyStatus {
         val cost = amount.toDouble() * item.buyMultiplier(buyType, player)
         val conditions = item.buyConditions(buyType)
-        if (!conditions.areMet(player.toDispatcher(), EmptyProvidedHolder)) {
-            if (price.canAfford(player, cost)) {
-                conditions.areMetAndTrigger(TriggerData(player = player).dispatch(player.toDispatcher()))
-            }
-            return BuyStatus.MISSING_REQUIREMENTS
-        }
+        val conditionsMet = conditions.areMet(player.toDispatcher(), EmptyProvidedHolder)
 
-        if (!price.canAfford(player, cost)) {
-            return BuyStatus.CANNOT_AFFORD
+        if (!conditionsMet && price.canAfford(player, cost)) {
+            conditions.areMetAndTrigger(TriggerData(player = player).dispatch(player.toDispatcher()))
         }
 
         val bought = item.item
-        if (bought != null && settings.rejectFullInventory && !hasInventoryRoom(player, bought.getItem(), amount)) {
-            return BuyStatus.INVENTORY_FULL
-        }
 
-        return BuyStatus.ALLOW
+        return when {
+            !conditionsMet -> BuyStatus.MISSING_REQUIREMENTS
+            !price.canAfford(player, cost) -> BuyStatus.CANNOT_AFFORD
+            bought != null && settings.rejectFullInventory && !hasInventoryRoom(player, bought.getItem(), amount) ->
+                BuyStatus.INVENTORY_FULL
+            else -> BuyStatus.ALLOW
+        }
     }
 
     /** Makes [player] pay for and receive [order]. Does nothing if the amount is out of range. */
@@ -70,7 +75,7 @@ class BuyService(
             return
         }
 
-        val basePrice = item.getBuyPrice(order.type)!!
+        val basePrice = checkNotNull(item.getBuyPrice(order.type)) { "${item.id} has no ${order.type} price" }
         val event = ItemBuyEvent(player, item, order.type, amount, basePrice.price) { price ->
             payAmount(order, player, price.getValue(player))
         }

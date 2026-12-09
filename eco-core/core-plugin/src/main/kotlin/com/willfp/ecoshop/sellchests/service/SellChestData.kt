@@ -16,12 +16,11 @@ object SellChestData {
     fun read(block: Block): SellChestInfo? = read(block.liveState)
 
     fun read(state: BlockState): SellChestInfo? {
-        val pdc = (state as? TileState)?.persistentDataContainer ?: return null
-        val type = pdc.get(ShopKeys.chestType, PersistentDataType.STRING) ?: return null
-        val owner = pdc.get(ShopKeys.chestOwner, PersistentDataType.STRING)
+        val pdc = (state as? TileState)?.persistentDataContainer
+        val type = pdc?.get(ShopKeys.chestType, PersistentDataType.STRING)
+        val owner = type?.let { pdc.get(ShopKeys.chestOwner, PersistentDataType.STRING) }
             ?.let { runCatching { UUID.fromString(it) }.getOrNull() }
-            ?: return null
-        return SellChestInfo(type, owner)
+        return if (type != null && owner != null) SellChestInfo(type, owner) else null
     }
 
     fun write(block: Block, typeId: String, owner: UUID) {

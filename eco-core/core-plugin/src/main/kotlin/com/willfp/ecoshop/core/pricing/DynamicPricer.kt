@@ -20,18 +20,21 @@ class DynamicPricer(
                 .replace(oldValue = "%sells%", newValue = sells.toString())
         )
 
-        if (result.isNaN() || result.isInfinite() || (result == 0.0 && baseValue != 0.0)) {
-            if (warned.add("$warnKey:$formula")) {
-                warn("[EcoShop] Dynamic pricing formula failed for item '$warnKey': \"$formula\"")
-            }
-            return baseValue
+        val usable = result.isFinite() && !(result == 0.0 && baseValue != 0.0)
+
+        if (!usable && warned.add("$warnKey:$formula")) {
+            warn("[EcoShop] Dynamic pricing formula failed for item '$warnKey': \"$formula\"")
         }
 
-        val clamped = result.coerceIn(
-            minimumValue = minOf(a = baseValue * config.maxDecrease, b = baseValue * config.maxIncrease),
-            maximumValue = maxOf(a = baseValue * config.maxDecrease, b = baseValue * config.maxIncrease)
-        )
-        return Math.round(clamped * 100) / 100.0
+        return if (usable) {
+            val clamped = result.coerceIn(
+                minimumValue = minOf(a = baseValue * config.maxDecrease, b = baseValue * config.maxIncrease),
+                maximumValue = maxOf(a = baseValue * config.maxDecrease, b = baseValue * config.maxIncrease)
+            )
+            Math.round(clamped * CENTS_PER_UNIT) / CENTS_PER_UNIT
+        } else {
+            baseValue
+        }
     }
 
     /** [value] divided by [baseValue]; 1.0 when the base is not positive. */
@@ -40,5 +43,9 @@ class DynamicPricer(
             return 1.0
         }
         return value(config, baseValue, buys, sells, warnKey) / baseValue
+    }
+
+    private companion object {
+        const val CENTS_PER_UNIT = 100.0
     }
 }

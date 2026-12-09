@@ -19,9 +19,8 @@ object FilterShopItem : Filter<NoCompileData, Collection<String>>("shop_item") {
         "Passes automatically when the trigger is not a shop buy or sell event."
     )
 
-    override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> {
-        return config.getStrings(key)
-    }
+    override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> =
+        config.getStrings(key)
 
     override fun isMet(data: TriggerData, value: Collection<String>, compileData: NoCompileData): Boolean {
         val event = data.event as? ShopEvent ?: return true

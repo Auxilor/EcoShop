@@ -217,23 +217,27 @@ class SellMenu(
                             val maxAmount = context.sales.amountInInventory(item, player)
                             val status = context.sales.currentStatus(item, player)
 
-                            if (status != SellStatus.ALLOW) {
-                                player.sendMessage(context.plugin.langYml.getMessage("sell-status.${status.configKey}"))
-                                return@onLeftClick
-                            }
+                            when {
+                                status != SellStatus.ALLOW -> {
+                                    player.sendMessage(
+                                        context.plugin.langYml.getMessage("sell-status.${status.configKey}")
+                                    )
+                                }
 
-                            if (maxAmount <= 0) {
-                                player.sendMessage(context.plugin.langYml.getMessage("no-sellable"))
-                                return@onLeftClick
-                            }
+                                maxAmount <= 0 -> {
+                                    player.sendMessage(context.plugin.langYml.getMessage("no-sellable"))
+                                }
 
-                            val result = context.sales.sell(item, player, maxAmount, menu.parentShop[player])
+                                else -> {
+                                    val result = context.sales.sell(item, player, maxAmount, menu.parentShop[player])
 
-                            if (result.soldUnits > 0) {
-                                context.messages.soldItem(player, item.displayName, result)
-                                menu.kickBack(player)
-                            } else {
-                                player.sendMessage(context.plugin.langYml.getMessage("not-enough"))
+                                    if (result.soldUnits > 0) {
+                                        context.messages.soldItem(player, item.displayName, result)
+                                        menu.kickBack(player)
+                                    } else {
+                                        player.sendMessage(context.plugin.langYml.getMessage("not-enough"))
+                                    }
+                                }
                             }
                         }
                     }

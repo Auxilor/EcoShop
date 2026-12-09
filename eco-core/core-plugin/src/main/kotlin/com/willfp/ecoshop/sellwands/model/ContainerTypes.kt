@@ -13,5 +13,5 @@ class ContainerTypes(names: List<String>) {
         .toSet()
 
     fun matches(material: Material): Boolean =
-        material in materials || (includeShulkers && Tag.SHULKER_BOXES.isTagged(material))
+        material in materials || includeShulkers && Tag.SHULKER_BOXES.isTagged(material)
 }

@@ -27,6 +27,7 @@ import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.holder.EmptyProvidedHolder
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.text.StringUtils
+import java.util.concurrent.ConcurrentHashMap
 
 /** An item in a category's `items` list: its prices, limits, display and counters. */
 class ShopItem(
@@ -138,7 +139,7 @@ class ShopItem(
     override val sellDynamicConfig: PriceDynamicConfig?
         get() = dynamicPricing?.sell
 
-    private val categories = mutableSetOf<String>()
+    private val categories: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
     override val categoryIds: Set<String>
         get() = categories
@@ -247,18 +248,23 @@ class ShopItem(
     override fun sellConditionsMet(player: Player): Boolean =
         sellConditions.areMet(player.toDispatcher(), EmptyProvidedHolder)
 
-    override fun baseSellValue(player: Player?): Double {
-        if (player != null) {
-            return sellPrice?.getValue(player) ?: 0.0
-        }
-        val expression = rawSellValueExpression ?: return 0.0
-        return NumberUtils.evaluateExpression(expression, PlaceholderContext.EMPTY)
+    override fun baseSellValue(player: Player?): Double = if (player != null) {
+        sellPrice?.getValue(player) ?: 0.0
+    } else {
+        rawSellValueExpression?.let { NumberUtils.evaluateExpression(it, PlaceholderContext.EMPTY) } ?: 0.0
     }
 
     override fun isEconomyPrice(): Boolean = sellPrice?.getIdentifier() == "eco:economy"
 
     override fun fireSellEvent(player: Player, stack: ItemStack, units: Int, source: SellSource): Double {
-        val event = ItemSellEvent(player, this, stack, units, source, sellPrice!!.price)
+        val event = ItemSellEvent(
+            player,
+            this,
+            stack,
+            units,
+            source,
+            checkNotNull(sellPrice) { "$id has no sell price" }.price
+        )
         events.dispatch(event)
         return event.multiplier
     }

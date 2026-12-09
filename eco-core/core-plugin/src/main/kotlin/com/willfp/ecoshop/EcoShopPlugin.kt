@@ -38,6 +38,7 @@ import com.willfp.ecoshop.items.ui.ItemMenuContext
 import com.willfp.ecoshop.items.ui.ShopItemMenus
 import com.willfp.ecoshop.libreforge.LibreforgeRegistrations
 import com.willfp.ecoshop.rotation.integration.RotationPlaceholders
+import com.willfp.ecoshop.sellchests.integration.SellChestAccessListener
 import com.willfp.ecoshop.sellchests.integration.SellChestListener
 import com.willfp.ecoshop.sellchests.integration.SellChestPlaceholders
 import com.willfp.ecoshop.sellchests.integration.SellChestTypeLoader
@@ -252,6 +253,7 @@ class EcoShopPlugin : EcoPlugin() {
     override fun loadListeners(): List<Listener> = listOf(
         ShopLogListener(history, settings),
         SellWandListener(this, wands, inspector),
+        SellChestAccessListener(this, chests),
         chestListener
     )
 

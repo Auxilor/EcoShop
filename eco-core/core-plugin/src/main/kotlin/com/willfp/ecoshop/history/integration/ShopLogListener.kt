@@ -18,9 +18,8 @@ class ShopLogListener(
             return
         }
 
-        logger.log(
+        logger.logBuy(
             player = event.player.name,
-            type = "BUY",
             itemId = event.shopItem.id,
             amount = event.amount,
             price = event.value * event.payAmount

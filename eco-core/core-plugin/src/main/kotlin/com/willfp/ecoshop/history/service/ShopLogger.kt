@@ -2,14 +2,16 @@ package com.willfp.ecoshop.history.service
 
 import com.willfp.ecoshop.selling.service.SellLogEntry
 import wiki.ecohub.core.plugin.EcoPlugin
-import java.io.BufferedWriter
 import java.io.File
-import java.io.FileWriter
+import java.io.IOException
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-/** Writes every buy and sale to a log file per day, under `logs/shop`. */
+/**
+ * Writes every buy and sale to a log file per day, under `logs/shop`. Safe to call from the main thread; the actual
+ * file write happens asynchronously.
+ */
 class ShopLogger(
     private val plugin: EcoPlugin
 ) {
@@ -18,30 +20,19 @@ class ShopLogger(
 
     val logDirectory = File(plugin.dataFolder, "logs/shop")
 
-    @Volatile
-    private var currentDay: LocalDate? = null
-    private var writer: BufferedWriter? = null
-
-    /**
-     * Logs a transaction. Safe to call from the main thread; the actual
-     * file write happens asynchronously.
-     */
-    /** Logs a sale made outside the sell menu, such as by a wand, a chest or `/sell`. */
-    fun logSale(entry: SellLogEntry) {
-        log(
-            player = entry.playerName,
-            type = "SELL",
-            itemId = entry.itemId,
-            amount = entry.units,
-            price = entry.value,
-            source = entry.source.name
-        )
+    /** Logs a purchase. */
+    fun logBuy(player: String, itemId: String, amount: Int, price: Double) {
+        logAsync("$player BUY $itemId x$amount for $price")
     }
 
-    fun log(player: String, type: String, itemId: String, amount: Int, price: Double, source: String? = null) {
+    /** Logs a sale made outside the sell menu, such as by a wand, a chest or `/sell`. */
+    fun logSale(entry: SellLogEntry) {
+        logAsync("${entry.playerName} SELL ${entry.itemId} x${entry.units} for ${entry.value} via ${entry.source.name}")
+    }
+
+    private fun logAsync(details: String) {
         val now = LocalDateTime.now()
-        val line = "[${now.format(timestampFormatter)}] $player $type $itemId x$amount for $price" +
-                (source?.let { " via $it" } ?: "")
+        val line = "[${now.format(timestampFormatter)}] $details"
 
         plugin.scheduler.async().run {
             writeLine(now.toLocalDate(), line)
@@ -51,18 +42,10 @@ class ShopLogger(
     @Synchronized
     private fun writeLine(day: LocalDate, line: String) {
         try {
-            if (currentDay != day || writer == null) {
-                writer?.close()
-                logDirectory.mkdirs()
-                val file = File(logDirectory, "${day.format(dateFormatter)}.log")
-                writer = BufferedWriter(FileWriter(file, true))
-                currentDay = day
-            }
-
-            writer?.appendLine(line)
-            writer?.flush()
-        } catch (e: Exception) {
-            plugin.logger.warning("[EcoShop] Failed to write shop log entry: ${e.message}")
+            logDirectory.mkdirs()
+            File(logDirectory, "${day.format(dateFormatter)}.log").appendText("$line\n")
+        } catch (e: IOException) {
+            plugin.logger.warning("[EcoShop] Failed to write shop log entry: ${e.message.orEmpty()}")
         }
     }
 }

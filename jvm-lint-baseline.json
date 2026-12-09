@@ -5,16 +5,6 @@
       "code": "U003",
       "path": "eco-core/core-api/src/main/kotlin/com/willfp/ecoshop/api/event/EcoShopContainerSellEvent.kt",
       "message": "Unused property `actor`"
-    },
-    {
-      "code": "U002",
-      "path": "eco-core/core-plugin/src/main/kotlin/com/willfp/ecoshop/sellchests/service/SellChestIndex.kt",
-      "message": "Unused function `get`"
-    },
-    {
-      "code": "U003",
-      "path": "eco-core/core-plugin/src/main/kotlin/com/willfp/ecoshop/selling/service/ItemFilter.kt",
-      "message": "Unused property `hasMultipliers`"
     }
   ]
 }

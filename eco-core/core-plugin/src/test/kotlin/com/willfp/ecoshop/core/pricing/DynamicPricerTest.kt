@@ -2,9 +2,10 @@ package com.willfp.ecoshop.core.pricing
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.util.concurrent.CopyOnWriteArrayList
 
 class DynamicPricerTest {
-    private val warnings = mutableListOf<String>()
+    private val warnings = CopyOnWriteArrayList<String>()
 
     private val pricer = DynamicPricer(::evalSimple, warnings::add)
 
@@ -99,9 +100,12 @@ class DynamicPricerTest {
 
     private fun evalSimple(expr: String): Double {
         val e = expr.trim()
-        e.toDoubleOrNull()?.let { return it }
-        if (" * " in e) return e.split(" * ").map { it.toDouble() }.reduce(Double::times)
-        if (" - " in e) return e.split(" - ").map { it.toDouble() }.reduce(Double::minus)
-        return Double.NaN
+
+        return when {
+            e.toDoubleOrNull() != null -> e.toDouble()
+            " * " in e -> e.split(" * ").map { it.toDouble() }.reduce(Double::times)
+            " - " in e -> e.split(" - ").map { it.toDouble() }.reduce(Double::minus)
+            else -> Double.NaN
+        }
     }
 }

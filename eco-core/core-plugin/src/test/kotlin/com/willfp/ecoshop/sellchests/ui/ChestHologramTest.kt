@@ -8,7 +8,7 @@ class ChestHologramTest {
     fun `placeholders render`() {
         val lines = renderChestLines(
             listOf("%type% (%owner%)", "Sold %sold_items%", "Earned %sold_value%"),
-            typeName = "Sell Chest", ownerName = "Steve", soldItems = 1234567, soldValue = "$5"
+            typeName = "Sell Chest", ownerName = "Steve", soldItems = 1_234_567, soldValue = "$5"
         )
         assertEquals(listOf("Sell Chest (Steve)", "Sold 1,234,567", "Earned $5"), lines)
     }

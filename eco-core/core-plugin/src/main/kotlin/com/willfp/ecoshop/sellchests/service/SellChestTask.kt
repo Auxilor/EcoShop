@@ -15,6 +15,7 @@ import com.willfp.ecoshop.selling.service.Seller
 import com.willfp.ecoshop.selling.ui.SellMessages
 import org.bukkit.Bukkit
 import org.bukkit.block.Container
+import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.player.asAudience
 import wiki.ecohub.game.world.isReachable
@@ -52,38 +53,62 @@ class SellChestTask(
         var budget = plugin.configYml.getIntOrNull("sell-chests.max-chests-per-sweep") ?: DEFAULT_CHESTS_PER_SWEEP
 
         for (chest in chests.index.dirty()) {
-            if (budget <= 0) break
+            if (budget <= 0) {
+                break
+            }
 
-            val type = chests.find(chest.typeId)
-            if (type == null) {
+            budget -= sweepChest(chest, nowTick)
+        }
+    }
+
+    private fun sweepChest(chest: IndexedChest, nowTick: Long): Int {
+        val type = chests.find(chest.typeId)
+
+        return when {
+            type == null -> {
                 if (warnedTypes.add(chest.typeId)) {
                     plugin.logger.warning(
                         "Sell chest type '${chest.typeId}' no longer exists; those chests will not sell."
                     )
                 }
                 chest.dirty = false
-                continue
+                0
             }
 
-            if (nowTick - chest.lastSoldTick < type.sellInterval) continue
+            nowTick - chest.lastSoldTick < type.sellInterval -> {
+                0
+            }
 
-            val location = chest.key.location()
-            if (location == null) {
+            else -> {
+                sellOrQueue(chest, type, nowTick)
+            }
+        }
+    }
+
+    private fun sellOrQueue(chest: IndexedChest, type: SellChestType, nowTick: Long): Int {
+        val location = chest.key.location()
+
+        return when {
+            location == null -> {
                 chests.index.remove(chest.key)
-                continue
+                0
             }
 
-            if (location.isReachable()) {
-                if (sellChest(chest, type, nowTick)) budget--
-                continue
+            location.isReachable() -> {
+                if (sellChest(chest, type, nowTick)) 1 else 0
             }
 
-            if (chest.queued) continue
-            chest.queued = true
-            budget--
-            plugin.scheduler.at(location).run {
-                chest.queued = false
-                if (chest.dirty) sellChest(chest, type, nowTick)
+            chest.queued -> {
+                0
+            }
+
+            else -> {
+                chest.queued = true
+                plugin.scheduler.at(location).run {
+                    chest.queued = false
+                    if (chest.dirty) sellChest(chest, type, nowTick)
+                }
+                1
             }
         }
     }
@@ -96,8 +121,22 @@ class SellChestTask(
             return false
         }
 
-        val seller = sellerFor(chest) ?: return false
+        val seller = sellerFor(chest)
 
+        if (seller != null) {
+            sellFrom(chest, type, seller, container, nowTick)
+        }
+
+        return seller != null
+    }
+
+    private fun sellFrom(
+        chest: IndexedChest,
+        type: SellChestType,
+        seller: Seller,
+        container: Container,
+        nowTick: Long
+    ) {
         val result = selling.sell(
             SellRequest(
                 seller = seller,
@@ -108,7 +147,7 @@ class SellChestTask(
                 applyEventMultiplier = false,
                 bypass = type.bypass
             ),
-            location = block.location
+            location = container.location
         )
 
         chest.lastSoldTick = nowTick
@@ -116,20 +155,26 @@ class SellChestTask(
         chest.blockedByUnsellable = type.overflow == Overflow.STOP && result.unsold.isNotEmpty()
 
         afterSale(chest, type, seller, result)
-        return true
     }
 
-    /** The seller for this chest right now, or null to leave it dirty and try later. */
     private fun sellerFor(chest: IndexedChest): Seller? {
-        Bukkit.getPlayer(chest.owner)?.let { return Seller.Online(it) }
+        val online = Bukkit.getPlayer(chest.owner)
 
-        if (plugin.configYml.getBoolOrNull("sell-chests.offline-selling.enabled") != true) {
-            return null
+        return when {
+            online != null -> {
+                Seller.Online(online)
+            }
+
+            plugin.configYml.getBoolOrNull("sell-chests.offline-selling.enabled") != true -> {
+                null
+            }
+
+            else -> {
+                val owner = Bukkit.getOfflinePlayer(chest.owner)
+                val allowed = chests.earnings.isAllowed(owner)
+                Seller.Offline(owner) { OfflineEligibility.isEligible(it, allowed) }
+            }
         }
-
-        val owner = Bukkit.getOfflinePlayer(chest.owner)
-        val allowed = chests.earnings.isAllowed(owner)
-        return Seller.Offline(owner) { OfflineEligibility.isEligible(it, allowed) }
     }
 
     private fun recordStats(chest: IndexedChest, type: SellChestType, result: SellResult) {
@@ -145,34 +190,39 @@ class SellChestTask(
         }
 
         if (seller is Seller.Offline) {
-            if (result.soldUnits > 0) {
-                chests.earnings.add(seller.owner, result.economyTotal, result.soldUnits)
-            }
-            if (result.failed.isNotEmpty() && warnedOwners.add(chest.owner)) {
-                plugin.logger.warning(
-                    "Offline payout failed for ${seller.owner.name ?: chest.owner}; " +
-                        "your economy plugin may not support offline deposits."
-                )
-            }
-            return
+            afterOfflineSale(chest, seller, result)
+        } else if (seller is Seller.Online && result.soldUnits > 0 && type.notify) {
+            notifySale(chest, seller.player, result)
+        }
+    }
+
+    private fun afterOfflineSale(chest: IndexedChest, seller: Seller.Offline, result: SellResult) {
+        if (result.soldUnits > 0) {
+            chests.earnings.add(seller.owner, result.economyTotal, result.soldUnits)
         }
 
-        if (result.soldUnits == 0) return
+        if (result.failed.isNotEmpty() && warnedOwners.add(chest.owner)) {
+            plugin.logger.warning(
+                "Offline payout failed for ${seller.owner.name ?: chest.owner}; " +
+                    "your economy plugin may not support offline deposits."
+            )
+        }
+    }
 
-        val player = (seller as Seller.Online).player
-        if (!type.notify) return
-
+    private fun notifySale(chest: IndexedChest, player: Player, result: SellResult) {
         chest.sellsSinceNotify++
         val every = plugin.configYml.getIntOrNull("sell-chests.notify-every") ?: DEFAULT_NOTIFY_EVERY
-        if (chest.sellsSinceNotify < every) return
-        chest.sellsSinceNotify = 0
 
-        player.asAudience().sendActionBar(
-            StringUtils.toComponent(
-                plugin.langYml.getFormattedString("messages.sellchest.sold")
-                    .replace(oldValue = "%amount%", newValue = result.soldUnits.toString())
-                    .replace(oldValue = "%price%", newValue = messages.display(result, player))
+        if (chest.sellsSinceNotify >= every) {
+            chest.sellsSinceNotify = 0
+
+            player.asAudience().sendActionBar(
+                StringUtils.toComponent(
+                    plugin.langYml.getFormattedString("messages.sellchest.sold")
+                        .replace(oldValue = "%amount%", newValue = result.soldUnits.toString())
+                        .replace(oldValue = "%price%", newValue = messages.display(result, player))
+                )
             )
-        )
+        }
     }
 }

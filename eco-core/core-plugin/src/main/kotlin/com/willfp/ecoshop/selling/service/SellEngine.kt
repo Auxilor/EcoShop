@@ -5,6 +5,7 @@ import com.willfp.ecoshop.api.sell.ContainerSaleLine
 import com.willfp.ecoshop.api.sell.SellSource
 import org.bukkit.Location
 import org.bukkit.OfflinePlayer
+import org.bukkit.entity.Player
 import org.bukkit.event.Event
 
 data class SellLogEntry(
@@ -21,99 +22,119 @@ class SellEngine(
     private val payOffline: (OfflinePlayer, Double) -> Boolean,
     private val log: (SellLogEntry) -> Unit
 ) {
-    fun commit(quote: SellQuote, location: Location? = null): SellResult {
-        val request = quote.request
-        if (quote.isEmpty) {
-            return SellResult(emptyList(), emptyList(), quote.unsold)
+    fun commit(quote: SellQuote, location: Location? = null): SellResult =
+        if (quote.isEmpty || containerSaleCancelled(quote, location)) {
+            SellResult(emptyList(), emptyList(), quote.unsold)
+        } else {
+            pay(quote)
         }
 
+    private fun containerSaleCancelled(quote: SellQuote, location: Location?): Boolean {
+        val request = quote.request
         val seller = request.seller
 
-        if (location != null && (request.source == SellSource.WAND || request.source == SellSource.CHEST)) {
-            val event = EcoShopContainerSellEvent(
-                seller.owner,
-                (seller as? Seller.Online)?.player,
-                request.source,
-                location,
-                quote.lines.map { ContainerSaleLine(it.candidate, it.units, it.baseValue * it.priceMultiplier) }
-            )
-            callEvent(event)
-            if (event.isCancelled) {
-                return SellResult(emptyList(), emptyList(), quote.unsold)
-            }
+        if (location == null || request.source !in CONTAINER_SOURCES) {
+            return false
         }
 
+        val event = EcoShopContainerSellEvent(
+            seller.owner,
+            (seller as? Seller.Online)?.player,
+            request.source,
+            location,
+            quote.lines.map { ContainerSaleLine(it.candidate, it.units, it.baseValue * it.priceMultiplier) }
+        )
+        callEvent(event)
+        return event.isCancelled
+    }
+
+    private fun pay(quote: SellQuote): SellResult {
+        val request = quote.request
         val paid = mutableListOf<PaidLine>()
         val failed = mutableListOf<QuoteLine>()
 
         for (line in quote.lines) {
-            val candidate = line.candidate
+            val paidLine = if (isIntact(request, line)) payLine(request, line) else null
 
-            val intact = line.takes.all { take ->
-                val stack = request.target.get(take.index)
-                stack != null && stack.amount >= take.amount && candidate.matchesForSale(stack)
-            }
-            if (!intact) {
+            if (paidLine == null) {
                 failed += line
-                continue
+            } else {
+                complete(request, line, paidLine)
+                paid += paidLine
             }
+        }
 
-            val paidLine = when (seller) {
-                is Seller.Online -> {
-                    val player = seller.player
-                    val first = request.target.get(line.takes.first().index)!!
-                    val eventMultiplier = candidate.fireSellEvent(player, first, line.units, request.source)
-                    val applied = if (request.applyEventMultiplier) eventMultiplier else 1.0
-                    val multiplier = line.priceMultiplier * applied
-                    candidate.giveSellPayout(player, multiplier)
-                    PaidLine(
-                        candidate = candidate,
-                        units = line.units,
-                        multiplier = multiplier,
-                        economyValue = line.economyValue?.times(applied),
-                        value = line.baseValue * multiplier
-                    )
-                }
+        return SellResult(paid, failed, quote.unsold)
+    }
 
-                is Seller.Offline -> {
-                    val value = line.economyValue
-                    if (value == null || !payOffline(seller.owner, value)) {
-                        failed += line
-                        continue
-                    }
+    private fun isIntact(request: SellRequest, line: QuoteLine): Boolean = line.takes.all { take ->
+        val stack = request.target.get(take.index)
+        stack != null && stack.amount >= take.amount && line.candidate.matchesForSale(stack)
+    }
+
+    private fun payLine(request: SellRequest, line: QuoteLine): PaidLine? = when (val seller = request.seller) {
+        is Seller.Online -> {
+            payOnline(request, line, seller.player)
+        }
+
+        is Seller.Offline -> {
+            line.economyValue
+                ?.takeIf { payOffline(seller.owner, it) }
+                ?.let { value ->
                     PaidLine(
-                        candidate = candidate,
+                        candidate = line.candidate,
                         units = line.units,
                         multiplier = line.priceMultiplier,
                         economyValue = value,
                         value = value
                     )
                 }
-            }
+        }
+    }
 
-            for (take in line.takes) {
-                request.target.remove(index = take.index, amount = take.amount)
-            }
+    private fun payOnline(request: SellRequest, line: QuoteLine, player: Player): PaidLine {
+        val candidate = line.candidate
+        val first = checkNotNull(request.target.get(line.takes.first().index)) { "Sold slot is empty" }
+        val eventMultiplier = candidate.fireSellEvent(player, first, line.units, request.source)
+        val applied = if (request.applyEventMultiplier) eventMultiplier else 1.0
+        val multiplier = line.priceMultiplier * applied
+        candidate.giveSellPayout(player, multiplier)
 
-            candidate.recordSell(seller.owner, line.units, request.bypass)
+        return PaidLine(
+            candidate = candidate,
+            units = line.units,
+            multiplier = multiplier,
+            economyValue = line.economyValue?.times(applied),
+            value = line.baseValue * multiplier
+        )
+    }
 
-            if (seller is Seller.Online) {
-                candidate.triggerSellEffects(seller.player, line.units)
-            }
+    private fun complete(request: SellRequest, line: QuoteLine, paidLine: PaidLine) {
+        val seller = request.seller
+        val candidate = line.candidate
 
-            log(
-                SellLogEntry(
-                    playerName = seller.owner.name ?: seller.owner.uniqueId.toString(),
-                    itemId = candidate.id,
-                    units = line.units,
-                    value = paidLine.value,
-                    source = request.source
-                )
-            )
-
-            paid += paidLine
+        for (take in line.takes) {
+            request.target.remove(index = take.index, amount = take.amount)
         }
 
-        return SellResult(paid, failed, quote.unsold)
+        candidate.recordSell(seller.owner, line.units, request.bypass)
+
+        if (seller is Seller.Online) {
+            candidate.triggerSellEffects(seller.player, line.units)
+        }
+
+        log(
+            SellLogEntry(
+                playerName = seller.owner.name ?: seller.owner.uniqueId.toString(),
+                itemId = candidate.id,
+                units = line.units,
+                value = paidLine.value,
+                source = request.source
+            )
+        )
+    }
+
+    private companion object {
+        val CONTAINER_SOURCES = setOf(SellSource.WAND, SellSource.CHEST)
     }
 }

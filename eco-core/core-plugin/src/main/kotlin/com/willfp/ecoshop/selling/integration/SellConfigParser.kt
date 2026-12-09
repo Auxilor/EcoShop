@@ -35,9 +35,8 @@ class SellConfigParser(
 
         val multipliers = if (allowMultipliers) {
             multiplierConfigs.mapNotNull { section ->
-                val rule = validRule(raw = section.getString("rule"), key = "multipliers", warn = warn)
-                    ?: return@mapNotNull null
-                MultiplierRule(rule, section.getDoubleOrNull("multiplier") ?: 1.0)
+                validRule(raw = section.getString("rule"), key = "multipliers", warn = warn)
+                    ?.let { rule -> MultiplierRule(rule, section.getDoubleOrNull("multiplier") ?: 1.0) }
             }
         } else {
             emptyList()
@@ -54,18 +53,19 @@ class SellConfigParser(
 
     private fun validRule(raw: String, key: String, warn: (String) -> Unit): FilterRule? {
         val rule = ItemFilter.parseRule(raw)
+        val exists = rule != null && exists(rule)
+
         if (rule == null) {
             warn("Invalid filter rule '$raw' in $key")
-            return null
-        }
-        val exists = when (rule) {
-            is ShopItemRule -> lookup.shopItemExists(rule.id)
-            is CategoryRule -> lookup.categoryExists(rule.id)
-        }
-        if (!exists) {
+        } else if (!exists) {
             warn("Unknown ${rule.label} '${rule.id}' in $key")
-            return null
         }
-        return rule
+
+        return rule?.takeIf { exists }
+    }
+
+    private fun exists(rule: FilterRule): Boolean = when (rule) {
+        is ShopItemRule -> lookup.shopItemExists(rule.id)
+        is CategoryRule -> lookup.categoryExists(rule.id)
     }
 }

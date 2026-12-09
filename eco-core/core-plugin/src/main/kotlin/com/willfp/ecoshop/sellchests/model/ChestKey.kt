@@ -10,11 +10,9 @@ private const val CHUNK_SHIFT = 4
 /** The position of a sell chest block. */
 data class ChestKey(val world: UUID, val x: Int, val y: Int, val z: Int) {
     /** The block, or null if its world or chunk is not loaded. */
-    fun block(): Block? {
-        val world = Bukkit.getWorld(world) ?: return null
-        if (!world.isChunkLoaded(x shr CHUNK_SHIFT, z shr CHUNK_SHIFT)) return null
-        return world.getBlockAt(x, y, z)
-    }
+    fun block(): Block? = Bukkit.getWorld(world)
+        ?.takeIf { it.isChunkLoaded(x shr CHUNK_SHIFT, z shr CHUNK_SHIFT) }
+        ?.getBlockAt(x, y, z)
 
     fun location(): Location? {
         val world = Bukkit.getWorld(world) ?: return null
@@ -25,7 +23,7 @@ data class ChestKey(val world: UUID, val x: Int, val y: Int, val z: Int) {
         this.world == world && x shr CHUNK_SHIFT == chunkX && z shr CHUNK_SHIFT == chunkZ
 
     companion object {
-        fun of(block: Block) = ChestKey(world = block.world.uid, x = block.x, y = block.y, z = block.z)
+        fun from(block: Block) = ChestKey(world = block.world.uid, x = block.x, y = block.y, z = block.z)
     }
 }
 

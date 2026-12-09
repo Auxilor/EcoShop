@@ -39,11 +39,15 @@ class WandInspector(
             return
         }
 
-        val quote = selling.quote(WandSeller.requestFor(player, container, WandProfile.of(wand)))
+        val quote = selling.quote(WandSeller.requestFor(player, container, WandProfile.from(wand)))
         val totals = quote.totals()
         val amount = "%,d".format(Locale.ROOT, totals.units)
         val price = valueFormat.format(totals, player)
-        val unsold = quote.unsold.map { it.index }.distinct().size.toString()
+        val unsold = quote.unsold
+            .map { it.index }
+            .distinct()
+            .size
+            .toString()
 
         fun fill(text: String) = text
             .replace(oldValue = "%amount%", newValue = amount)

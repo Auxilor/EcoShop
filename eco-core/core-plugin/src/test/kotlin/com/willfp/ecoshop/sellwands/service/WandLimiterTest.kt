@@ -7,10 +7,11 @@ import org.bukkit.OfflinePlayer
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 
 class WandLimiterTest {
     private var now = 1_000_000_000L
-    private val states = HashMap<String, PeriodState>()
+    private val states = ConcurrentHashMap<String, PeriodState>()
     private val store = object : PeriodStore {
         override fun read(player: OfflinePlayer, wandId: String) = states[wandId] ?: PeriodState(0, 0)
         override fun write(player: OfflinePlayer, wandId: String, state: PeriodState) {

@@ -15,6 +15,7 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.concurrent.TimeUnit
 
 /** Draws a category's rotating items into its `r` slots and redraws them on schedule. */
 class RotationScheduler(
@@ -50,9 +51,11 @@ class RotationScheduler(
         }
     }
 
-    fun forceRotate() = Bukkit.getServer().runGlobal(plugin) {
-        task?.cancel()
-        rotate()
+    fun forceRotate() {
+        Bukkit.getServer().runGlobal(plugin) {
+            task?.cancel()
+            rotate()
+        }
     }
 
     fun persist() {
@@ -87,29 +90,21 @@ class RotationScheduler(
 
     private fun computeNextRotationMs(): Long {
         return when {
-            rotationConfig.has("rotation-time.interval") ->
+            rotationConfig.has("rotation-time.interval") -> {
                 System.currentTimeMillis() + parseIntervalMs(rotationConfig.getString("rotation-time.interval"))
-            rotationConfig.has("rotation-time.server-time") ->
+            }
+
+            rotationConfig.has("rotation-time.server-time") -> {
                 computeNextServerTimeMs(rotationConfig.getString("rotation-time.server-time"))
+            }
+
             else -> {
                 plugin.logger.warning(
                     "Rotation: category '$categoryId' has no rotation-time.interval or " +
                         "rotation-time.server-time; defaulting to 1h."
                 )
-                System.currentTimeMillis() + 3_600_000L
+                System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)
             }
-        }
-    }
-
-    private fun parseIntervalMs(interval: String): Long {
-        val value = interval.dropLast(1).toLongOrNull()
-            ?: throw IllegalArgumentException("Invalid interval value: $interval")
-        return when (interval.last()) {
-            's' -> value * 1_000L
-            'm' -> value * 60_000L
-            'h' -> value * 3_600_000L
-            'd' -> value * 86_400_000L
-            else -> throw IllegalArgumentException("Unknown interval unit in: $interval")
         }
     }
 
@@ -168,5 +163,17 @@ class RotationScheduler(
                 item.sold.resetPlayer(player)
             }
         }
+    }
+}
+
+private fun parseIntervalMs(interval: String): Long {
+    val value = interval.dropLast(1).toLongOrNull()
+        ?: throw IllegalArgumentException("Invalid interval value: $interval")
+    return when (interval.last()) {
+        's' -> TimeUnit.SECONDS.toMillis(value)
+        'm' -> TimeUnit.MINUTES.toMillis(value)
+        'h' -> TimeUnit.HOURS.toMillis(value)
+        'd' -> TimeUnit.DAYS.toMillis(value)
+        else -> throw IllegalArgumentException("Unknown interval unit in: $interval")
     }
 }

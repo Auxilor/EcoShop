@@ -45,7 +45,7 @@ class SellQuoterTest {
 
     @Test
     fun `player limit spans stacks`() {
-        val diamond = testCandidate("diamond", sellLimit = 12, playerSells = 4)
+        val diamond = testCandidate("diamond", CandidateSpec(sellLimit = 12, playerSells = 4))
         val a = fakeStack(5); val b = fakeStack(5)
         val quote = quoter(mapOf(a to diamond, b to diamond)).quote(request(a, b))
 
@@ -56,7 +56,7 @@ class SellQuoterTest {
 
     @Test
     fun `global limit enforced`() {
-        val diamond = testCandidate("diamond", globalSellLimit = 3)
+        val diamond = testCandidate("diamond", CandidateSpec(globalSellLimit = 3))
         val a = fakeStack(5)
         val quote = quoter(mapOf(a to diamond)).quote(request(a))
 
@@ -71,8 +71,8 @@ class SellQuoterTest {
         val noPerm = fakeStack(1)
         val noCond = fakeStack(1)
         val cFiltered = testCandidate("cobblestone")
-        val cNoPerm = testCandidate("gold", permitted = false)
-        val cNoCond = testCandidate("iron", conditionsMet = false)
+        val cNoPerm = testCandidate("gold", CandidateSpec(permitted = false))
+        val cNoCond = testCandidate("iron", CandidateSpec(conditionsMet = false))
         val filter = ItemFilter(
             whitelist = emptyList(),
             blacklist = listOf(ShopItemRule("cobblestone")),
@@ -96,7 +96,7 @@ class SellQuoterTest {
 
     @Test
     fun `checks can be disabled`() {
-        val c = testCandidate("gold", permitted = false, conditionsMet = false)
+        val c = testCandidate("gold", CandidateSpec(permitted = false, conditionsMet = false))
         val s = fakeStack(2)
         val quote = quoter(mapOf(s to c)).quote(request(s) { copy(checkPermissions = false, checkConditions = false) })
         assertEquals(2, quote.lines.single().units)
@@ -104,7 +104,7 @@ class SellQuoterTest {
 
     @Test
     fun `offline seller checks eligible`() {
-        val eligible = testCandidate("diamond", permitted = false)
+        val eligible = testCandidate("diamond", CandidateSpec(permitted = false))
         val ineligible = testCandidate("xp_item")
         val a = fakeStack(2); val b = fakeStack(2)
         val offline = Seller.Offline(mockk<OfflinePlayer>(relaxed = true)) { it.id == "diamond" }
@@ -127,8 +127,8 @@ class SellQuoterTest {
 
     @Test
     fun `max value caps economy only`() {
-        val d = testCandidate("diamond", base = 10.0)
-        val xp = testCandidate("xp", base = 10.0, economy = false)
+        val d = testCandidate("diamond", CandidateSpec(base = 10.0))
+        val xp = testCandidate("xp", CandidateSpec(base = 10.0, economy = false))
         val a = fakeStack(10); val b = fakeStack(10)
         val quote = quoter(mapOf(a to d, b to xp)).quote(request(a, b) { copy(maxValue = 35.0) })
 
@@ -141,7 +141,7 @@ class SellQuoterTest {
 
     @Test
     fun `multipliers stack`() {
-        val d = testCandidate("diamond", base = 10.0)
+        val d = testCandidate("diamond", CandidateSpec(base = 10.0))
         val s = fakeStack(2)
         val filter = ItemFilter(emptyList(), emptyList(), listOf(MultiplierRule(ShopItemRule("diamond"), 2.0)))
         val quote = quoter(mapOf(s to d)).quote(request(s) { copy(filter = filter, extraMultiplier = 1.5) })
@@ -152,7 +152,10 @@ class SellQuoterTest {
 
     @Test
     fun `bypass skips limits`() {
-        val d = testCandidate("diamond", sellLimit = 2, globalSellLimit = 3, playerSells = 2, globalSells = 3)
+        val d = testCandidate(
+            "diamond",
+            CandidateSpec(sellLimit = 2, globalSellLimit = 3, playerSells = 2, globalSells = 3)
+        )
         val s = fakeStack(10)
 
         val blocked = quoter(mapOf(s to d)).quote(request(s) { copy(bypass = SellBypass(playerLimits = true)) })

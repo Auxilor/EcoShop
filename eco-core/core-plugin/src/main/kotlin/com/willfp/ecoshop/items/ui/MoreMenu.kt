@@ -18,7 +18,7 @@ import wiki.ecohub.modules.menus.slot.Slot
 /** Key is buy or sell, slot is the actual slot given the amount of stacks. */
 class MoreMenu(
     val item: ShopItem,
-    private val key: String,
+    key: String,
     plugin: EcoPlugin,
     val slotBuilder: (amount: Int, stacks: Int) -> Slot,
 ) {

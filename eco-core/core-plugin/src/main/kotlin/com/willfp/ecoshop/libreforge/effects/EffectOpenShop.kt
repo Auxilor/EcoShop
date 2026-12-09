@@ -36,12 +36,12 @@ class EffectOpenShop(
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val player = data.player ?: return false
+        val player = data.player
+        val shop = shops.find(config.getString("shop"))
+        val categoryId = config.getStringOrNull("category")
+        val category = categoryId?.let { shops.categories.find(it) }
 
-        val shop = shops.find(config.getString("shop")) ?: return false
-
-        val category = config.getStringOrNull("category")?.let { shops.categories.find(it) ?: return false }
-
-        return shops.open(player, shop, category)
+        return player != null && shop != null && (categoryId == null || category != null) &&
+            shops.open(player, shop, category)
     }
 }

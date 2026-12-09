@@ -25,6 +25,8 @@ internal fun renderChestLines(
         .replace(oldValue = "%sold_value%", newValue = soldValue)
 }
 
+private const val BLOCK_CENTRE = 0.5
+
 /** One hologram per indexed sell chest whose type has holograms enabled. */
 class SellChestHolograms(
     private val plugin: EcoPlugin,
@@ -48,7 +50,7 @@ class SellChestHolograms(
             soldValue = valueFormat.format(totals, null)
         ).map { StringUtils.format(it) }
 
-        holograms.show(key, block.location.add(0.5, type.hologram.height, 0.5), lines)
+        holograms.show(key, block.location.add(BLOCK_CENTRE, type.hologram.height, BLOCK_CENTRE), lines)
     }
 
     fun remove(key: ChestKey) {

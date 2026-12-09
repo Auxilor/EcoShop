@@ -21,6 +21,9 @@ sealed interface LimitCheck {
     data class PeriodExhausted(val resetsInSeconds: Int) : LimitCheck
 }
 
+private const val MILLIS_PER_SECOND = 1000L
+private const val SECONDS_PER_MINUTE = 60
+
 /** Cooldowns (in memory) and period limits (persistent) per player per wand type. */
 class WandLimiter(
     private val store: PeriodStore,
@@ -31,23 +34,24 @@ class WandLimiter(
     fun check(player: OfflinePlayer, limits: WandLimits): LimitCheck {
         val now = clock()
 
-        if (limits.cooldownSeconds > 0) {
-            val last = lastUse[player.uniqueId]?.get(limits.id)
-            val cooldownMillis = limits.cooldownSeconds * 1000L
-            if (last != null && now - last < cooldownMillis) {
-                return LimitCheck.OnCooldown(cooldownMillis - (now - last))
+        val last = lastUse[player.uniqueId]?.get(limits.id)
+        val cooldownMillis = limits.cooldownSeconds * MILLIS_PER_SECOND
+        val state = if (limits.periodUses >= 0) currentPeriod(player, limits, now) else null
+
+        return when {
+            limits.cooldownSeconds > 0 && last != null && now - last < cooldownMillis -> {
+                LimitCheck.OnCooldown(cooldownMillis - (now - last))
+            }
+
+            state != null && state.uses >= limits.periodUses -> {
+                val nowSeconds = (now / MILLIS_PER_SECOND).toInt()
+                LimitCheck.PeriodExhausted(state.startSeconds + limits.periodMinutes * SECONDS_PER_MINUTE - nowSeconds)
+            }
+
+            else -> {
+                LimitCheck.Allowed
             }
         }
-
-        if (limits.periodUses >= 0) {
-            val state = currentPeriod(player, limits, now)
-            if (state.uses >= limits.periodUses) {
-                val nowSeconds = (now / 1000L).toInt()
-                return LimitCheck.PeriodExhausted(state.startSeconds + limits.periodMinutes * 60 - nowSeconds)
-            }
-        }
-
-        return LimitCheck.Allowed
     }
 
     fun recordUse(player: OfflinePlayer, limits: WandLimits) {
@@ -56,7 +60,7 @@ class WandLimiter(
 
         if (limits.periodUses >= 0) {
             val state = currentPeriod(player, limits, now)
-            val nowSeconds = (now / 1000L).toInt()
+            val nowSeconds = (now / MILLIS_PER_SECOND).toInt()
             val start = if (state.uses == 0) nowSeconds else state.startSeconds
             store.write(player, limits.id, PeriodState(uses = state.uses + 1, startSeconds = start))
         }
@@ -65,13 +69,12 @@ class WandLimiter(
     fun periodUses(player: OfflinePlayer, limits: WandLimits): Int =
         currentPeriod(player, limits, clock()).uses
 
-    /** The stored period, or an empty one if it never started or has expired. */
     private fun currentPeriod(player: OfflinePlayer, limits: WandLimits, now: Long): PeriodState {
         val state = store.read(player, limits.id)
-        val nowSeconds = (now / 1000L).toInt()
-        if (state.startSeconds == 0 || nowSeconds - state.startSeconds >= limits.periodMinutes * 60) {
-            return PeriodState(0, 0)
-        }
-        return state
+        val nowSeconds = (now / MILLIS_PER_SECOND).toInt()
+        val expired = state.startSeconds == 0 ||
+            nowSeconds - state.startSeconds >= limits.periodMinutes * SECONDS_PER_MINUTE
+
+        return if (expired) PeriodState(0, 0) else state
     }
 }
