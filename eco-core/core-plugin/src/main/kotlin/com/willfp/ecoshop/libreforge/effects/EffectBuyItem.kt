@@ -4,8 +4,10 @@ import com.willfp.ecoshop.api.item.BuyStatus
 import com.willfp.ecoshop.api.item.BuyType
 import com.willfp.ecoshop.items.service.BuyOrder
 import com.willfp.ecoshop.items.service.BuyService
+import com.willfp.ecoshop.items.service.ShopItem
 import com.willfp.ecoshop.items.service.ShopItemService
 import com.willfp.ecoshop.shops.service.ShopService
+import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
@@ -25,7 +27,7 @@ class EffectBuyItem(
     override val categories = setOf("economy")
 
     override val additionalInfo = listOf(
-        "Fails silently if the player cannot afford the item or has reached its purchase limits, unless bypass-limits is true."
+        "Fails silently if the player can't afford the item or is at its purchase limits, unless bypass-limits is true."
     )
 
     override val parameters = setOf(
@@ -34,14 +36,14 @@ class EffectBuyItem(
 
     override val arguments = arguments {
         require(
-            "item",
-            "You must specify the shop item ID!",
+            name = "item",
+            message = "You must specify the shop item ID!",
             description = "The ID of the shop item to buy.",
             type = ArgType.STRING
         )
         require(
-            "type",
-            "You must specify the buy type (buy or alt_buy)!",
+            name = "type",
+            message = "You must specify the buy type (buy or alt_buy)!",
             description = "Which price to buy the item with.",
             type = ArgType.STRING,
             choices = listOf("buy", "alt_buy")
@@ -66,53 +68,57 @@ class EffectBuyItem(
         )
         optional(
             "bypass-limits",
-            description = "If true, ignores purchase limits and affordability checks, only requiring that the buy type has a price configured.",
+            description =
+                "If true, ignores purchase limits and affordability, only requiring a price for the buy type.",
             type = ArgType.BOOLEAN,
             default = "false"
         )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val player = data.player ?: return false
-
-        val shopItem = items.find(config.getString("item")) ?: return false
-
-        if (config.has("category")) {
-            val category = shops.categories.find(config.getString("category")) ?: return false
-            if (!category.items.contains(shopItem)) return false
-        }
-
+        val player = data.player
+        val shopItem = items.find(config.getString("item"))?.takeIf { inCategory(config, it) }
         val buyType = when (config.getString("type").lowercase()) {
             "buy" -> BuyType.NORMAL
             "alt_buy" -> BuyType.ALT
-            else -> return false
+            else -> null
         }
 
+        return player != null && shopItem != null && buyType != null && tryBuy(player, shopItem, buyType, config, data)
+    }
+
+    private fun tryBuy(
+        player: Player,
+        shopItem: ShopItem,
+        buyType: BuyType,
+        config: Config,
+        data: TriggerData
+    ): Boolean {
         val amount = if (config.has("amount")) {
             config.getDoubleFromExpression("amount", data).toInt().coerceAtLeast(1)
         } else {
             1
         }
-
-        val priceOverride = if (config.has("price")) {
-            config.getDoubleFromExpression("price", data)
-        } else {
-            null
-        }
-
         val bypassLimits = config.getBoolOrNull("bypass-limits") == true
-
-        if (!bypassLimits) {
-            if (buying.status(shopItem, player, amount, buyType) != BuyStatus.ALLOW) return false
+        val canBuy = if (bypassLimits) {
+            shopItem.getBuyPrice(buyType) != null
         } else {
-            if (shopItem.getBuyPrice(buyType) == null) return false
+            buying.status(shopItem, player, amount, buyType) == BuyStatus.ALLOW
         }
 
-        buying.buy(
-            player,
-            BuyOrder(shopItem, buyType, amount, bypassLimits = bypassLimits, priceOverride = priceOverride)
-        )
+        if (canBuy) {
+            val priceOverride = if (config.has("price")) config.getDoubleFromExpression("price", data) else null
 
-        return true
+            buying.buy(
+                player,
+                BuyOrder(shopItem, buyType, amount, bypassLimits = bypassLimits, priceOverride = priceOverride)
+            )
+        }
+
+        return canBuy
     }
+
+    private fun inCategory(config: Config, shopItem: ShopItem): Boolean =
+        !config.has("category") ||
+            shops.categories.find(config.getString("category"))?.run { shopItem in items } == true
 }

@@ -106,13 +106,11 @@ class CategoryMenus(
             )
         }) {
             onLeftClick { player, _, _, previousMenu ->
-                if (!mayOpen(player, category)) {
-                    return@onLeftClick
+                if (mayOpen(player, category)) {
+                    previousMenu.parentShop[player]?.clickSound?.playTo(player)
+
+                    menu(category).openAndStack(player, previousMenu)
                 }
-
-                previousMenu.parentShop[player]?.clickSound?.playTo(player)
-
-                menu(category).openAndStack(player, previousMenu)
             }
         }
     }

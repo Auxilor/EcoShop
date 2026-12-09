@@ -50,9 +50,9 @@ class Shop(
         @Suppress("DEPRECATION")
         Bukkit.broadcastMessage(
             config.getString("buy-broadcasts.message")
-                .replace("%player%", PlayerUtils.getSavedDisplayName(player))
-                .replace("%item%", itemName)
-                .replace("%amount%", amount.toString())
+                .replace(oldValue = "%player%", newValue = PlayerUtils.getSavedDisplayName(player))
+                .replace(oldValue = "%item%", newValue = itemName)
+                .replace(oldValue = "%amount%", newValue = amount.toString())
                 .formatEco(player)
         )
 

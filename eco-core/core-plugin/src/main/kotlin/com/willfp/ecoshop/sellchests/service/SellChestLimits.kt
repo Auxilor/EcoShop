@@ -14,9 +14,11 @@ private const val LIMIT_PREFIX = "ecoshop.sellchest.limit"
 internal fun resolveChestLimit(grantedPermissions: Collection<String>, default: Int): Int {
     val limits = NumericalPermissions.values(grantedPermissions, LIMIT_PREFIX).map { it.toInt() }
 
-    if (limits.isEmpty()) return default
-    if (limits.any { it < 0 }) return -1
-    return limits.max()
+    return when {
+        limits.isEmpty() -> default
+        limits.any { it < 0 } -> -1
+        else -> limits.max()
+    }
 }
 
 internal fun canPlaceChest(count: Int, limit: Int): Boolean = limit < 0 || count < limit
@@ -40,9 +42,15 @@ class SellChestLimits(
 
     fun count(player: OfflinePlayer): Int = player.profile.read(countKey)
 
-    fun setCount(player: OfflinePlayer, count: Int) = player.profile.write(countKey, count.coerceAtLeast(0))
+    fun setCount(player: OfflinePlayer, count: Int) {
+        player.profile.write(countKey, count.coerceAtLeast(0))
+    }
 
-    fun increment(player: OfflinePlayer) = setCount(player, count(player) + 1)
+    fun increment(player: OfflinePlayer) {
+        setCount(player, count(player) + 1)
+    }
 
-    fun decrement(player: OfflinePlayer) = setCount(player, count(player) - 1)
+    fun decrement(player: OfflinePlayer) {
+        setCount(player, count(player) - 1)
+    }
 }

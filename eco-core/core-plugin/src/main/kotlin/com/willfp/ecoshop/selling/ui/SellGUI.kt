@@ -49,9 +49,7 @@ class SellGUI(
                             setCaptive(true)
 
                             setCaptiveFilter { _, _, itemStack ->
-                                if (itemStack == null) return@setCaptiveFilter true
-
-                                items.all().any { shopItem ->
+                                itemStack == null || items.all().any { shopItem ->
                                     shopItem.matchesForSale(itemStack) && shopItem.isSellable
                                 }
                             }

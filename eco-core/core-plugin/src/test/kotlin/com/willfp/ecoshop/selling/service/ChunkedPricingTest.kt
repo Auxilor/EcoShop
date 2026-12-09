@@ -11,7 +11,12 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class ChunkedPricingTest {
-    private val baseMinusSells = PriceDynamicConfig(true, 2.0, 0.0, "%base_price% - %sells%")
+    private val baseMinusSells = PriceDynamicConfig(
+        enabled = true,
+        maxIncrease = 2.0,
+        maxDecrease = 0.0,
+        formula = "%base_price% - %sells%"
+    )
     private val seller = Seller.Online(mockk<Player>(relaxed = true))
 
     private val pricer = DynamicPricer({ expr ->
@@ -20,7 +25,10 @@ class ChunkedPricingTest {
     }, {})
 
     private fun multiplierFor(chunk: Int, units: Int, startSells: Int = 0): Double {
-        val c = testCandidate("diamond", base = 100.0, dynamic = baseMinusSells, dynamicSells = startSells)
+        val c = testCandidate(
+            "diamond",
+            CandidateSpec(base = 100.0, dynamic = baseMinusSells, dynamicSells = startSells)
+        )
         val s = fakeStack(units)
         val q = SellQuoter(pricer, resolve = { c }, chunkSize = { chunk })
             .quote(SellRequest(seller, SellSource.COMMAND, ListTarget(listOf(s))))
@@ -49,10 +57,15 @@ class ChunkedPricingTest {
 
     @Test
     fun `bypass dynamic pays flat base`() {
-        val c = testCandidate("diamond", base = 100.0, dynamic = baseMinusSells, dynamicSells = 10)
+        val c = testCandidate("diamond", CandidateSpec(base = 100.0, dynamic = baseMinusSells, dynamicSells = 10))
         val s = fakeStack(4)
         val q = SellQuoter(pricer, resolve = { c }, chunkSize = { 1 })
-            .quote(SellRequest(seller, SellSource.COMMAND, ListTarget(listOf(s)), bypass = SellBypass(dynamicPricing = true)))
+            .quote(SellRequest(
+                seller,
+                SellSource.COMMAND,
+                ListTarget(listOf(s)),
+                bypass = SellBypass(dynamicPricing = true)
+            ))
         assertEquals(4.0, q.lines.single().priceMultiplier, 1e-9)
     }
 

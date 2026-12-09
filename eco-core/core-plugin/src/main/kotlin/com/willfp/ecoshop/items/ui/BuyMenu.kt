@@ -37,12 +37,18 @@ class BuyMenu(
                     setAmount(stacks)
                     setDisplayName(
                         context.plugin.configYml.getString("buy-more.item-name")
-                            .replace("%stacks%", stacks.toString())
+                            .replace(oldValue = "%stacks%", newValue = stacks.toString())
                     )
                     addLoreLines(
                         context.plugin.langYml.getStrings("confirm-buy-price")
-                            .replaceIn("%price%", item.getBuyPrice(buyType).getDisplay(player, amount * item.buyMultiplier(buyType, player)))
-                            .replaceIn("%amount%", amount.toString())
+                            .replaceIn(
+                                token = "%price%",
+                                replacement = item.getBuyPrice(buyType).getDisplay(
+                                    player,
+                                    amount * item.buyMultiplier(buyType, player)
+                                )
+                            )
+                            .replaceIn(token = "%amount%", replacement = amount.toString())
                     )
                 }
         }) {
@@ -55,14 +61,20 @@ class BuyMenu(
 
                     player.sendMessage(
                         context.plugin.langYml.getMessage("bought-item-multiple")
-                            .replace("%amount%", amount.toString())
-                            .replace("%item%", item.displayName)
-                            .replace("%price%", item.getBuyPrice(buyType).getDisplay(player, amount * buyDisplayMultiplier))
+                            .replace(oldValue = "%amount%", newValue = amount.toString())
+                            .replace(oldValue = "%item%", newValue = item.displayName)
+                            .replace(
+                                oldValue = "%price%",
+                                newValue = item.getBuyPrice(buyType).getDisplay(player, amount * buyDisplayMultiplier)
+                            )
                     )
                 } else {
                     player.sendMessage(
                         context.plugin.langYml.getMessage("buy-status.${status.configKey}")
-                            .replace("%price%", item.getBuyPrice(buyType).getDisplay(player, amount * buyDisplayMultiplier))
+                            .replace(
+                                oldValue = "%price%",
+                                newValue = item.getBuyPrice(buyType).getDisplay(player, amount * buyDisplayMultiplier)
+                            )
                     )
                 }
             }
@@ -72,7 +84,7 @@ class BuyMenu(
     private val menu = menu(context.plugin.configYml.getGUIRows("buy-menu")) {
         setTitle(
             context.plugin.configYml.getFormattedString("buy-menu.title")
-                .replace("%item%", item.displayName)
+                .replace(oldValue = "%item%", newValue = item.displayName)
         )
 
         allowChangingHeldItem()
@@ -93,8 +105,14 @@ class BuyMenu(
 
                         addLoreLines(
                             context.plugin.langYml.getStrings("confirm-buy-price")
-                                .replaceIn("%price%", item.getBuyPrice(buyType).getDisplay(player, amount * item.buyMultiplier(buyType, player)))
-                                .replaceIn("%amount%", amount.toString())
+                                .replaceIn(
+                                    token = "%price%",
+                                    replacement = item.getBuyPrice(buyType).getDisplay(
+                                        player,
+                                        amount * item.buyMultiplier(buyType, player)
+                                    )
+                                )
+                                .replaceIn(token = "%amount%", replacement = amount.toString())
                         )
                     }
                 }
@@ -131,12 +149,12 @@ class BuyMenu(
                         config
                     ) { player ->
                         min(
-                            item.getMaxBuysAtOnce(player),
-                            item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
+                            a = item.getMaxBuysAtOnce(player),
+                            b = item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
                         ).coerceAtMost(
                             min(
-                                64,
-                                config.getInt("set")
+                                a = 64,
+                                b = config.getInt("set")
                             )
                         )
                     }
@@ -162,8 +180,8 @@ class BuyMenu(
                     confirm.getConfigItem().modify {
                         addLoreLines(
                             context.plugin.langYml.getStrings("confirm-buy-price")
-                                .replaceIn("%price%", price)
-                                .replaceIn("%amount%", amount.toString())
+                                .replaceIn(token = "%price%", replacement = price)
+                                .replaceIn(token = "%amount%", replacement = amount.toString())
                         )
                     }
                 }) {
@@ -178,16 +196,28 @@ class BuyMenu(
 
                             player.sendMessage(
                                 context.plugin.langYml.getMessage("bought-item-multiple")
-                                    .replace("%amount%", amount.toString())
-                                    .replace("%item%", item.displayName)
-                                    .replace("%price%", item.getBuyPrice(buyType).getDisplay(player, amount * buyDisplayMultiplier))
+                                    .replace(oldValue = "%amount%", newValue = amount.toString())
+                                    .replace(oldValue = "%item%", newValue = item.displayName)
+                                    .replace(
+                                        oldValue = "%price%",
+                                        newValue = item.getBuyPrice(buyType).getDisplay(
+                                            player,
+                                            amount * buyDisplayMultiplier
+                                        )
+                                    )
                             )
 
                             menu.kickBack(player)
                         } else {
                             player.sendMessage(
                                 context.plugin.langYml.getMessage("buy-status.${status.configKey}")
-                                    .replace("%price%", item.getBuyPrice(buyType).getDisplay(player, amount * buyDisplayMultiplier))
+                                    .replace(
+                                        oldValue = "%price%",
+                                        newValue = item.getBuyPrice(buyType).getDisplay(
+                                            player,
+                                            amount * buyDisplayMultiplier
+                                        )
+                                    )
                             )
                         }
                     }

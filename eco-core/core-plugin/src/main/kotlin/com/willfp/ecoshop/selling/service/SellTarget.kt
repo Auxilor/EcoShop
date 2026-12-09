@@ -43,6 +43,8 @@ class ListTarget(private val stacks: List<ItemStack>) : SellTarget {
     }
 }
 
+private const val PLAYER_STORAGE_SLOTS = 36
+
 /** The player's main storage slots (hotbar and inventory, 0 to 35). */
 fun playerStorageTarget(player: Player): InventoryTarget =
-    InventoryTarget(player.inventory, (0..35).toList())
+    InventoryTarget(player.inventory, (0 until PLAYER_STORAGE_SLOTS).toList())

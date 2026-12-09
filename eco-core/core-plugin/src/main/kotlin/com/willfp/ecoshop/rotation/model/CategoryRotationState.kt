@@ -19,8 +19,8 @@ data class CategoryRotationState(
         dir.mkdirs()
         val file = File(dir, "$categoryId.yml")
         val yaml = YamlConfiguration()
-        yaml.set("active-items", activeItems)
-        yaml.set("next-rotation", nextRotation)
+        yaml["active-items"] = activeItems
+        yaml["next-rotation"] = nextRotation
         yaml.save(file)
     }
 

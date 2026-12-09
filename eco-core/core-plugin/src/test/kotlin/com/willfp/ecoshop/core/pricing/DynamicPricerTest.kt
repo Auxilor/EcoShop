@@ -2,16 +2,22 @@ package com.willfp.ecoshop.core.pricing
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import java.util.concurrent.CopyOnWriteArrayList
 
 class DynamicPricerTest {
-    private val warnings = mutableListOf<String>()
+    private val warnings = CopyOnWriteArrayList<String>()
 
     private val pricer = DynamicPricer(::evalSimple, warnings::add)
 
     @Test
     fun `disabled config returns base`() {
-        val cfg = PriceDynamicConfig(false, 2.0, 0.5, "%base_price% * 2")
-        assertEquals(10.0, pricer.value(cfg, 10.0, 0, 100, "x"))
+        val cfg = PriceDynamicConfig(
+            enabled = false,
+            maxIncrease = 2.0,
+            maxDecrease = 0.5,
+            formula = "%base_price% * 2"
+        )
+        assertEquals(10.0, pricer.value(config = cfg, baseValue = 10.0, buys = 0, sells = 100, warnKey = "x"))
     }
 
     @Test
@@ -22,25 +28,40 @@ class DynamicPricerTest {
 
     @Test
     fun `formula substitutes counters`() {
-        val cfg = PriceDynamicConfig(true, 2.0, 0.1, "%base_price% - %sells%")
-        assertEquals(7.0, pricer.value(cfg, 10.0, 0, 3, "x"))
+        val cfg = PriceDynamicConfig(
+            enabled = true,
+            maxIncrease = 2.0,
+            maxDecrease = 0.1,
+            formula = "%base_price% - %sells%"
+        )
+        assertEquals(7.0, pricer.value(config = cfg, baseValue = 10.0, buys = 0, sells = 3, warnKey = "x"))
     }
 
     @Test
     fun `result clamps to max decrease`() {
-        val cfg = PriceDynamicConfig(true, 2.0, 0.5, "%base_price% - %sells%")
-        assertEquals(5.0, pricer.value(cfg, 10.0, 0, 9, "x"))
+        val cfg = PriceDynamicConfig(
+            enabled = true,
+            maxIncrease = 2.0,
+            maxDecrease = 0.5,
+            formula = "%base_price% - %sells%"
+        )
+        assertEquals(5.0, pricer.value(config = cfg, baseValue = 10.0, buys = 0, sells = 9, warnKey = "x"))
     }
 
     @Test
     fun `result rounds to two decimals`() {
-        val cfg = PriceDynamicConfig(true, 2.0, 0.0, "%base_price% * 0.33333")
+        val cfg = PriceDynamicConfig(
+            enabled = true,
+            maxIncrease = 2.0,
+            maxDecrease = 0.0,
+            formula = "%base_price% * 0.33333"
+        )
         assertEquals(3.33, pricer.value(cfg, 10.0, 0, 0, "x"))
     }
 
     @Test
     fun `zero result warns once`() {
-        val cfg = PriceDynamicConfig(true, 2.0, 0.0, "%base_price% * 0")
+        val cfg = PriceDynamicConfig(enabled = true, maxIncrease = 2.0, maxDecrease = 0.0, formula = "%base_price% * 0")
         assertEquals(10.0, pricer.value(cfg, 10.0, 0, 0, "item"))
         assertEquals(10.0, pricer.value(cfg, 10.0, 0, 0, "item"))
         assertEquals(1, warnings.size)
@@ -48,9 +69,14 @@ class DynamicPricerTest {
 
     @Test
     fun `factor is value over base`() {
-        val cfg = PriceDynamicConfig(true, 2.0, 0.1, "%base_price% - %sells%")
-        assertEquals(0.8, pricer.factor(cfg, 10.0, 0, 2, "x"), 1e-9)
-        assertEquals(1.0, pricer.factor(cfg, 0.0, 0, 2, "x"))
+        val cfg = PriceDynamicConfig(
+            enabled = true,
+            maxIncrease = 2.0,
+            maxDecrease = 0.1,
+            formula = "%base_price% - %sells%"
+        )
+        assertEquals(0.8, pricer.factor(config = cfg, baseValue = 10.0, buys = 0, sells = 2, warnKey = "x"), 1e-9)
+        assertEquals(1.0, pricer.factor(config = cfg, baseValue = 0.0, buys = 0, sells = 2, warnKey = "x"))
     }
 
     @Test
@@ -74,9 +100,12 @@ class DynamicPricerTest {
 
     private fun evalSimple(expr: String): Double {
         val e = expr.trim()
-        e.toDoubleOrNull()?.let { return it }
-        if (" * " in e) return e.split(" * ").map { it.toDouble() }.reduce(Double::times)
-        if (" - " in e) return e.split(" - ").map { it.toDouble() }.reduce(Double::minus)
-        return Double.NaN
+
+        return when {
+            e.toDoubleOrNull() != null -> e.toDouble()
+            " * " in e -> e.split(" * ").map { it.toDouble() }.reduce(Double::times)
+            " - " in e -> e.split(" - ").map { it.toDouble() }.reduce(Double::minus)
+            else -> Double.NaN
+        }
     }
 }

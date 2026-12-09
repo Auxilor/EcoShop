@@ -23,7 +23,11 @@ class SellQuoterTest {
     private fun quoter(map: Map<ItemStack, SellCandidate?>, chunk: Int = 64) =
         SellQuoter(pricer, resolve = { map[it] }, chunkSize = { chunk })
 
-    private fun request(vararg stacks: ItemStack, seller: Seller = online, block: SellRequest.() -> SellRequest = { this }) =
+    private fun request(
+        vararg stacks: ItemStack,
+        seller: Seller = online,
+        block: SellRequest.() -> SellRequest = { this }
+    ) =
         SellRequest(seller, SellSource.COMMAND, ListTarget(stacks.toList())).block()
 
     @Test
@@ -34,25 +38,25 @@ class SellQuoterTest {
 
         assertEquals(1, quote.lines.size)
         assertEquals(15, quote.lines[0].units)
-        assertEquals(listOf(SlotTake(0, 10), SlotTake(1, 5)), quote.lines[0].takes)
+        assertEquals(listOf(SlotTake(index = 0, amount = 10), SlotTake(index = 1, amount = 5)), quote.lines[0].takes)
         assertEquals(15.0, quote.lines[0].priceMultiplier, 1e-9)
         assertEquals(150.0, quote.lines[0].economyValue!!, 1e-9)
     }
 
     @Test
     fun `player limit spans stacks`() {
-        val diamond = testCandidate("diamond", sellLimit = 12, playerSells = 4)
+        val diamond = testCandidate("diamond", CandidateSpec(sellLimit = 12, playerSells = 4))
         val a = fakeStack(5); val b = fakeStack(5)
         val quote = quoter(mapOf(a to diamond, b to diamond)).quote(request(a, b))
 
         assertEquals(8, quote.lines[0].units)
-        assertEquals(listOf(SlotTake(0, 5), SlotTake(1, 3)), quote.lines[0].takes)
+        assertEquals(listOf(SlotTake(index = 0, amount = 5), SlotTake(index = 1, amount = 3)), quote.lines[0].takes)
         assertEquals(listOf(UnsoldSlot(1, UnsoldReason.PLAYER_LIMIT)), quote.unsold)
     }
 
     @Test
     fun `global limit enforced`() {
-        val diamond = testCandidate("diamond", globalSellLimit = 3)
+        val diamond = testCandidate("diamond", CandidateSpec(globalSellLimit = 3))
         val a = fakeStack(5)
         val quote = quoter(mapOf(a to diamond)).quote(request(a))
 
@@ -67,23 +71,32 @@ class SellQuoterTest {
         val noPerm = fakeStack(1)
         val noCond = fakeStack(1)
         val cFiltered = testCandidate("cobblestone")
-        val cNoPerm = testCandidate("gold", permitted = false)
-        val cNoCond = testCandidate("iron", conditionsMet = false)
-        val filter = ItemFilter(emptyList(), listOf(ShopItemRule("cobblestone")), emptyList())
+        val cNoPerm = testCandidate("gold", CandidateSpec(permitted = false))
+        val cNoCond = testCandidate("iron", CandidateSpec(conditionsMet = false))
+        val filter = ItemFilter(
+            whitelist = emptyList(),
+            blacklist = listOf(ShopItemRule("cobblestone")),
+            multipliers = emptyList()
+        )
 
         val quote = quoter(mapOf(notInShop to null, filtered to cFiltered, noPerm to cNoPerm, noCond to cNoCond))
             .quote(request(notInShop, filtered, noPerm, noCond) { copy(filter = filter) })
 
         assertTrue(quote.isEmpty)
         assertEquals(
-            listOf(UnsoldReason.NOT_IN_SHOP, UnsoldReason.FILTERED, UnsoldReason.NO_PERMISSION, UnsoldReason.MISSING_REQUIREMENTS),
+            listOf(
+                UnsoldReason.NOT_IN_SHOP,
+                UnsoldReason.FILTERED,
+                UnsoldReason.NO_PERMISSION,
+                UnsoldReason.MISSING_REQUIREMENTS
+            ),
             quote.unsold.map { it.reason }
         )
     }
 
     @Test
     fun `checks can be disabled`() {
-        val c = testCandidate("gold", permitted = false, conditionsMet = false)
+        val c = testCandidate("gold", CandidateSpec(permitted = false, conditionsMet = false))
         val s = fakeStack(2)
         val quote = quoter(mapOf(s to c)).quote(request(s) { copy(checkPermissions = false, checkConditions = false) })
         assertEquals(2, quote.lines.single().units)
@@ -91,7 +104,7 @@ class SellQuoterTest {
 
     @Test
     fun `offline seller checks eligible`() {
-        val eligible = testCandidate("diamond", permitted = false)
+        val eligible = testCandidate("diamond", CandidateSpec(permitted = false))
         val ineligible = testCandidate("xp_item")
         val a = fakeStack(2); val b = fakeStack(2)
         val offline = Seller.Offline(mockk<OfflinePlayer>(relaxed = true)) { it.id == "diamond" }
@@ -114,8 +127,8 @@ class SellQuoterTest {
 
     @Test
     fun `max value caps economy only`() {
-        val d = testCandidate("diamond", base = 10.0)
-        val xp = testCandidate("xp", base = 10.0, economy = false)
+        val d = testCandidate("diamond", CandidateSpec(base = 10.0))
+        val xp = testCandidate("xp", CandidateSpec(base = 10.0, economy = false))
         val a = fakeStack(10); val b = fakeStack(10)
         val quote = quoter(mapOf(a to d, b to xp)).quote(request(a, b) { copy(maxValue = 35.0) })
 
@@ -128,7 +141,7 @@ class SellQuoterTest {
 
     @Test
     fun `multipliers stack`() {
-        val d = testCandidate("diamond", base = 10.0)
+        val d = testCandidate("diamond", CandidateSpec(base = 10.0))
         val s = fakeStack(2)
         val filter = ItemFilter(emptyList(), emptyList(), listOf(MultiplierRule(ShopItemRule("diamond"), 2.0)))
         val quote = quoter(mapOf(s to d)).quote(request(s) { copy(filter = filter, extraMultiplier = 1.5) })
@@ -139,13 +152,19 @@ class SellQuoterTest {
 
     @Test
     fun `bypass skips limits`() {
-        val d = testCandidate("diamond", sellLimit = 2, globalSellLimit = 3, playerSells = 2, globalSells = 3)
+        val d = testCandidate(
+            "diamond",
+            CandidateSpec(sellLimit = 2, globalSellLimit = 3, playerSells = 2, globalSells = 3)
+        )
         val s = fakeStack(10)
 
         val blocked = quoter(mapOf(s to d)).quote(request(s) { copy(bypass = SellBypass(playerLimits = true)) })
         assertEquals(UnsoldReason.GLOBAL_LIMIT, blocked.unsold.single().reason)
 
-        val quote = quoter(mapOf(s to d)).quote(request(s) { copy(bypass = SellBypass(playerLimits = true, globalLimits = true)) })
+        val quote = quoter(mapOf(s to d)).quote(request(s) { copy(bypass = SellBypass(
+            playerLimits = true,
+            globalLimits = true
+        )) })
         assertEquals(10, quote.lines.single().units)
         assertTrue(quote.unsold.isEmpty())
     }

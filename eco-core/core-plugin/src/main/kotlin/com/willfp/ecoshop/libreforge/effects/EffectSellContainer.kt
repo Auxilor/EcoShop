@@ -30,7 +30,7 @@ class EffectSellContainer(
 
     override val additionalInfo = listOf(
         "Per-item wand uses don't apply; use the effect's own cooldown and limit arguments instead.",
-        "When wand is set, that wand's settings, conditions, cooldown and period limit are used, and every other argument is ignored."
+        "If wand is set, the wand's settings, conditions, cooldown and period limit apply; other arguments are ignored."
     )
 
     override val parameters = setOf(
@@ -41,7 +41,8 @@ class EffectSellContainer(
     override val arguments = arguments {
         optional(
             "wand",
-            description = "The ID of a sell wand to copy the filters, multiplier, caps, containers, cooldown and period limit from.",
+            description =
+                "The ID of a sell wand to copy filters, multiplier, caps, containers, cooldown and period limit from.",
             type = ArgType.STRING,
             example = "golden"
         )
@@ -62,8 +63,8 @@ class EffectSellContainer(
         )
         inherit("filters") { SellFilterArguments }
         describeInherit(
-            "filters",
-            "Which items to sell: shops, whitelist, blacklist, and extra multipliers for matching items."
+            subsection = "filters",
+            description = "Which items to sell: shops, whitelist, blacklist, and extra multipliers for matching items."
         )
         optional(
             "max-items",
@@ -74,40 +75,43 @@ class EffectSellContainer(
         )
         optional(
             "max-value",
-            description = "The max money earned per use, or -1 for no limit. Only counts eco:economy prices. Supports expressions.",
+            description =
+                "Max money earned per use, or -1 for no limit. Only counts eco:economy prices. Supports expressions.",
             type = ArgType.EXPRESSION,
             default = "-1",
             example = "50000"
         )
         inherit("bypass") { SellBypassArguments }
         describeInherit(
-            "bypass",
-            "Shop checks to skip: dynamic-pricing, player-limits and global-limits. A bypassed check is ignored, and the sale doesn't count towards it."
+            subsection = "bypass",
+            description =
+                "Checks to skip: dynamic-pricing, player-limits, global-limits. Skipped ones are not applied or counted."
         )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val player = data.player ?: return false
-        val location = data.location ?: return false
-        if (!location.isReachable()) return false
-        val block = location.block
-        val container = block.liveState as? Container ?: return false
+        val player = data.player
+        val container = data.location?.takeIf { it.isReachable() }?.run { block.liveState } as? Container
+        val profile = profileFor(config, data)?.takeIf { container != null && it.containers.matches(container.type) }
 
+        return if (player == null || container == null || profile == null) {
+            false
+        } else if (!wands.access.canAccess(player, container.block)) {
+            player.sendMessage(plugin.langYml.getMessage("sellwand.no-access"))
+            false
+        } else {
+            wands.seller.use(player, container.block, container, profile, consumeFromHand = false)
+        }
+    }
+
+    private fun profileFor(config: Config, data: TriggerData): WandProfile? {
         val wandId = config.getStringOrNull("wand")
-        val profile = if (wandId != null) {
-            WandProfile.of(wands.find(wandId) ?: return false)
+
+        return if (wandId != null) {
+            wands.find(wandId)?.let { WandProfile.from(it) }
         } else {
             inlineProfile(config, data)
         }
-
-        if (!profile.containers.matches(block.type)) return false
-
-        if (!wands.access.canAccess(player, block)) {
-            player.sendMessage(plugin.langYml.getMessage("sellwand.no-access"))
-            return false
-        }
-
-        return wands.seller.use(player, block, container, profile, consumeFromHand = false)
     }
 
     private fun inlineProfile(config: Config, data: TriggerData): WandProfile {

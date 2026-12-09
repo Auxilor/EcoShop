@@ -1,6 +1,5 @@
 package com.willfp.ecoshop.selling.service
 
-import com.willfp.ecoshop.fakeStack
 import com.willfp.ecoshop.selling.integration.SellConfigParser
 import io.mockk.every
 import io.mockk.mockk
@@ -12,8 +11,8 @@ import org.junit.jupiter.api.Test
 import wiki.ecohub.config.Config
 
 class ItemFilterTest {
-    private fun candidate(id: String, vararg categories: String): SellCandidate = mockk {
-        every { this@mockk.id } returns id
+    private fun candidate(candidateId: String, vararg categories: String): SellCandidate = mockk {
+        every { id } returns candidateId
         every { categoryIds } returns categories.toSet()
     }
 
@@ -27,50 +26,56 @@ class ItemFilterTest {
     private val diamond = candidate("diamond", "minerals")
     private val cobble = candidate("cobblestone", "blocks")
     private val wheat = candidate("wheat", "crops")
-    private val stack = fakeStack(1)
 
     @Test
     fun `none allows everything`() {
-        assertTrue(ItemFilter.NONE.allows(diamond, stack))
-        assertEquals(1.0, ItemFilter.NONE.multiplierFor(diamond, stack))
+        assertTrue(ItemFilter.NONE.allows(diamond))
+        assertEquals(1.0, ItemFilter.NONE.multiplierFor(diamond))
     }
 
     @Test
     fun `whitelist restricts to matches`() {
-        val filter = ItemFilter(listOf(CategoryRule("minerals")), emptyList(), emptyList())
-        assertTrue(filter.allows(diamond, stack))
-        assertFalse(filter.allows(cobble, stack))
+        val filter = ItemFilter(
+            whitelist = listOf(CategoryRule("minerals")),
+            blacklist = emptyList(),
+            multipliers = emptyList()
+        )
+        assertTrue(filter.allows(diamond))
+        assertFalse(filter.allows(cobble))
     }
 
     @Test
     fun `blacklist wins over whitelist`() {
         val filter = ItemFilter(listOf(CategoryRule("minerals")), listOf(ShopItemRule("diamond")), emptyList())
-        assertFalse(filter.allows(diamond, stack))
+        assertFalse(filter.allows(diamond))
     }
 
     @Test
     fun `shops restrict categories`() {
         val filter = ItemFilter(emptyList(), emptyList(), emptyList(), shops = setOf("main"), lookup = lookup)
-        assertTrue(filter.allows(diamond, stack))
-        assertFalse(filter.allows(cobble, stack))
+        assertTrue(filter.allows(diamond))
+        assertFalse(filter.allows(cobble))
     }
 
     @Test
     fun `shops and with whitelist`() {
         val filter = ItemFilter(
-            listOf(ShopItemRule("wheat"), ShopItemRule("diamond")), emptyList(), emptyList(),
+            whitelist = listOf(
+                ShopItemRule("wheat"),
+                ShopItemRule("diamond")
+            ), blacklist = emptyList(), multipliers = emptyList(),
             shops = setOf("main"), lookup = lookup
         )
-        assertTrue(filter.allows(diamond, stack))
-        assertFalse(filter.allows(wheat, stack))
+        assertTrue(filter.allows(diamond))
+        assertFalse(filter.allows(wheat))
     }
 
     @Test
     fun `shops union their categories`() {
         val filter = ItemFilter(emptyList(), emptyList(), emptyList(), shops = setOf("main", "farm"), lookup = lookup)
-        assertTrue(filter.allows(diamond, stack))
-        assertTrue(filter.allows(wheat, stack))
-        assertFalse(filter.allows(cobble, stack))
+        assertTrue(filter.allows(diamond))
+        assertTrue(filter.allows(wheat))
+        assertFalse(filter.allows(cobble))
     }
 
     @Test
@@ -82,7 +87,7 @@ class ItemFilterTest {
                 MultiplierRule(ShopItemRule("diamond"), 0.5)
             )
         )
-        assertEquals(0.5, filter.multiplierFor(diamond, stack))
+        assertEquals(0.5, filter.multiplierFor(diamond))
     }
 
     @Test
@@ -98,7 +103,12 @@ class ItemFilterTest {
     fun `parse drops unknown ids`() {
         val config = mockk<Config> {
             every { getStrings("shops") } returns listOf("main", "missing_shop")
-            every { getStrings("whitelist") } returns listOf("diamond", "missing_item", "category:missing_cat", "item:stone")
+            every { getStrings("whitelist") } returns listOf(
+                "diamond",
+                "missing_item",
+                "category:missing_cat",
+                "item:stone"
+            )
             every { getStrings("blacklist") } returns emptyList()
             every { getSubsections("multipliers") } returns emptyList()
         }
@@ -106,7 +116,7 @@ class ItemFilterTest {
         val filter = SellConfigParser(lookup).filter(config, allowMultipliers = false) { warnings += it }
 
         assertEquals(4, warnings.size)
-        assertTrue(filter.allows(diamond, stack))
-        assertFalse(filter.allows(cobble, stack))
+        assertTrue(filter.allows(diamond))
+        assertFalse(filter.allows(cobble))
     }
 }

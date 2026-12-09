@@ -2,8 +2,10 @@ package com.willfp.ecoshop.sellwands.integration
 
 import com.willfp.ecoshop.core.world.liveState
 import com.willfp.ecoshop.sellwands.model.WandProfile
+import com.willfp.ecoshop.sellwands.service.SellWand
 import com.willfp.ecoshop.sellwands.service.SellWandService
 import com.willfp.ecoshop.sellwands.ui.WandInspector
+import org.bukkit.block.Block
 import org.bukkit.block.Container
 import org.bukkit.event.Event
 import org.bukkit.event.EventHandler
@@ -23,45 +25,20 @@ class SellWandListener(
 ) : Listener {
     @EventHandler(priority = EventPriority.HIGH)
     fun onInteract(event: PlayerInteractEvent) {
-        if (wands.access.isFiringSynthetic) return
-        if (event.hand != EquipmentSlot.HAND) return
-        val inspecting = event.action == Action.LEFT_CLICK_BLOCK
-        if (!inspecting && event.action != Action.RIGHT_CLICK_BLOCK) return
+        val stack = event.player.inventory.itemInMainHand
+        val block = event.clickedBlock?.takeIf { isWandClick(event) && wands.items.isWand(stack) }
+        val container = block?.liveState as? Container
 
-        val player = event.player
-        val stack = player.inventory.itemInMainHand
-        if (!wands.items.isWand(stack)) return
+        if (block != null && container != null) {
+            val wand = wands.wandOf(stack)
 
-        val block = event.clickedBlock ?: return
-        val container = block.liveState as? Container ?: return
-
-        val wand = wands.wandOf(stack)
-        if (wand == null) {
-            event.setUseInteractedBlock(Event.Result.DENY)
-            player.sendMessage(plugin.langYml.getMessage("sellwand.invalid"))
-            return
+            if (wand == null) {
+                event.setUseInteractedBlock(Event.Result.DENY)
+                event.player.sendMessage(plugin.langYml.getMessage("sellwand.invalid"))
+            } else if (wand.containers.matches(block.type)) {
+                useOrInspect(event, block, container, wand)
+            }
         }
-
-        if (!wand.containers.matches(block.type)) return
-
-        if (inspecting) {
-            if (!wand.inspect.enabled) return
-            event.isCancelled = true
-            inspector.inspect(player, block, container, wand)
-            return
-        }
-
-        if (wand.requireSneak && !player.isSneaking) return
-
-        if (event.useInteractedBlock() == Event.Result.DENY) {
-            player.sendMessage(plugin.langYml.getMessage("sellwand.no-access"))
-            return
-        }
-
-        event.setUseInteractedBlock(Event.Result.DENY)
-        event.setUseItemInHand(Event.Result.DENY)
-
-        wands.seller.use(player, block, container, WandProfile.of(wand), consumeFromHand = true)
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -69,6 +46,37 @@ class SellWandListener(
         val wand = wands.wandOf(event.player.inventory.itemInMainHand) ?: return
         if (wand.inspect.enabled && wand.containers.matches(event.block.type)) {
             event.isCancelled = true
+        }
+    }
+
+    private fun isWandClick(event: PlayerInteractEvent): Boolean {
+        val blockClick = event.action == Action.LEFT_CLICK_BLOCK || event.action == Action.RIGHT_CLICK_BLOCK
+        return !wands.access.isFiringSynthetic && event.hand == EquipmentSlot.HAND && blockClick
+    }
+
+    private fun useOrInspect(event: PlayerInteractEvent, block: Block, container: Container, wand: SellWand) {
+        val player = event.player
+
+        if (event.action == Action.LEFT_CLICK_BLOCK) {
+            if (wand.inspect.enabled) {
+                event.isCancelled = true
+                inspector.inspect(player, block, container, wand)
+            }
+        } else if (!wand.requireSneak || player.isSneaking) {
+            useWand(event, block, container, wand)
+        }
+    }
+
+    private fun useWand(event: PlayerInteractEvent, block: Block, container: Container, wand: SellWand) {
+        val player = event.player
+
+        if (event.useInteractedBlock() == Event.Result.DENY) {
+            player.sendMessage(plugin.langYml.getMessage("sellwand.no-access"))
+        } else {
+            event.setUseInteractedBlock(Event.Result.DENY)
+            event.setUseItemInHand(Event.Result.DENY)
+
+            wands.seller.use(player, block, container, WandProfile.from(wand), consumeFromHand = true)
         }
     }
 }

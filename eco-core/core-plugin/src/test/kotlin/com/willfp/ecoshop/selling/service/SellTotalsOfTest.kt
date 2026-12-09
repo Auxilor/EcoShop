@@ -19,9 +19,9 @@ class SellTotalsOfTest {
         val gems = candidate("eco:item-7")
         val result = SellResult(
             listOf(
-                PaidLine(money, 5, 5.0, 50.0, 50.0),
+                PaidLine(candidate = money, units = 5, multiplier = 5.0, economyValue = 50.0, value = 50.0),
                 PaidLine(gems, 2, 2.0, null, 6.0),
-                PaidLine(money, 1, 1.0, 10.0, 10.0)
+                PaidLine(candidate = money, units = 1, multiplier = 1.0, economyValue = 10.0, value = 10.0)
             ),
             emptyList(), emptyList()
         )
@@ -32,7 +32,18 @@ class SellTotalsOfTest {
     fun `quote is base times multiplier`() {
         val money = candidate("eco:economy")
         val request = mockk<SellRequest>()
-        val quote = SellQuote(request, listOf(QuoteLine(money, emptyList(), 4, 10.0, 4.0, 40.0)), emptyList())
+        val quote = SellQuote(
+            request,
+            listOf(QuoteLine(
+                candidate = money,
+                takes = emptyList(),
+                units = 4,
+                baseValue = 10.0,
+                priceMultiplier = 4.0,
+                economyValue = 40.0
+            )),
+            emptyList()
+        )
         assertEquals(SellTotals(4, mapOf("eco:economy" to 40.0)), quote.totals())
     }
 }

@@ -12,38 +12,34 @@ private val PRICE_KEYS = listOf("buy", "alt-buy", "sell")
 
 /** Reads a category's `dynamic-pricing` section. */
 fun parseCategoryDynamicPricing(config: Config, parent: DynamicPricingConfig? = null): DynamicPricingConfig {
-    val globalEnabled = config.getBoolOrNull("enabled") == true
-    val globalMaxIncrease = config.getDoubleOrNull("max-increase")
-    val globalMaxDecrease = config.getDoubleOrNull("max-decrease")
-
-    fun parseType(key: String, parentType: PriceDynamicConfig?): PriceDynamicConfig {
-        val enabled = globalEnabled && config.getBoolOrNull("$key.enabled") != false
-        val maxIncrease = config.getDoubleOrNull("$key.max-increase")
-            ?: globalMaxIncrease
-            ?: parentType?.maxIncrease
-            ?: DEFAULT_MAX_INCREASE
-        val maxDecrease = config.getDoubleOrNull("$key.max-decrease")
-            ?: globalMaxDecrease
-            ?: parentType?.maxDecrease
-            ?: 0.0
-        val formula = if (enabled) {
-            config.getStringOrNull("$key.formula", false, StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
-                ?: parentType?.formula
-        } else {
-            null
-        }
-        return PriceDynamicConfig(enabled, maxIncrease, maxDecrease, formula)
-    }
-
     val decayEnabled = config.getBoolOrNull("decay.enabled") ?: parent?.decayEnabled
     return DynamicPricingConfig(
-        buy = parseType("buy", parent?.buy),
-        altBuy = parseType("alt-buy", parent?.altBuy),
-        sell = parseType("sell", parent?.sell),
+        buy = parseCategoryType(config, "buy", parent?.buy),
+        altBuy = parseCategoryType(config, "alt-buy", parent?.altBuy),
+        sell = parseCategoryType(config, "sell", parent?.sell),
         decayEnabled = decayEnabled == true,
         decayRate = config.getDoubleOrNull("decay.rate") ?: parent?.decayRate ?: 0.0,
         decayPeriodMinutes = config.getIntOrNull("decay.period") ?: parent?.decayPeriodMinutes ?: DEFAULT_DECAY_PERIOD
     )
+}
+
+private fun parseCategoryType(config: Config, key: String, parentType: PriceDynamicConfig?): PriceDynamicConfig {
+    val enabled = config.getBoolOrNull("enabled") == true && config.getBoolOrNull("$key.enabled") != false
+    val maxIncrease = config.getDoubleOrNull("$key.max-increase")
+        ?: config.getDoubleOrNull("max-increase")
+        ?: parentType?.maxIncrease
+        ?: DEFAULT_MAX_INCREASE
+    val maxDecrease = config.getDoubleOrNull("$key.max-decrease")
+        ?: config.getDoubleOrNull("max-decrease")
+        ?: parentType?.maxDecrease
+        ?: 0.0
+    val formula = if (enabled) {
+        config.getStringOrNull("$key.formula", false, StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
+            ?: parentType?.formula
+    } else {
+        null
+    }
+    return PriceDynamicConfig(enabled, maxIncrease, maxDecrease, formula)
 }
 
 /**
@@ -73,15 +69,12 @@ private fun parseItemType(config: Config, priceKey: String, parentType: PriceDyn
         maxDecrease = 0.0,
         formula = null
     )
-    if (!config.has(priceKey)) {
-        return fallback
-    }
-    val section = config.getSubsection(priceKey)
-    if (!section.has("dynamic-pricing")) {
-        return fallback
-    }
+    val dynamic = config.takeIf { it.has(priceKey) }
+        ?.getSubsection(priceKey)
+        ?.takeIf { it.has("dynamic-pricing") }
+        ?.getSubsection("dynamic-pricing")
+        ?: return fallback
 
-    val dynamic = section.getSubsection("dynamic-pricing")
     val configuredEnabled = dynamic.getBoolOrNull("enabled") ?: parentType?.enabled
     val enabled = configuredEnabled == true
     val formula = if (enabled) {

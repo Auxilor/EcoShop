@@ -18,12 +18,14 @@ internal fun renderChestLines(
     ownerName: String,
     soldItems: Long,
     soldValue: String
-): List<String> = template.map {
-    it.replace("%type%", typeName)
-        .replace("%owner%", ownerName)
-        .replace("%sold_items%", "%,d".format(Locale.ROOT, soldItems))
-        .replace("%sold_value%", soldValue)
+): List<String> = template.map { line ->
+    line.replace(oldValue = "%type%", newValue = typeName)
+        .replace(oldValue = "%owner%", newValue = ownerName)
+        .replace(oldValue = "%sold_items%", newValue = "%,d".format(Locale.ROOT, soldItems))
+        .replace(oldValue = "%sold_value%", newValue = soldValue)
 }
+
+private const val BLOCK_CENTRE = 0.5
 
 /** One hologram per indexed sell chest whose type has holograms enabled. */
 class SellChestHolograms(
@@ -41,14 +43,14 @@ class SellChestHolograms(
         val block = key.block() ?: return
 
         val lines = renderChestLines(
-            type.hologram.lines,
-            type.displayName,
-            PlayerUtils.getSavedDisplayName(Bukkit.getOfflinePlayer(owner)),
-            totals.units,
-            valueFormat.format(totals, null)
+            template = type.hologram.lines,
+            typeName = type.displayName,
+            ownerName = PlayerUtils.getSavedDisplayName(Bukkit.getOfflinePlayer(owner)),
+            soldItems = totals.units,
+            soldValue = valueFormat.format(totals, null)
         ).map { StringUtils.format(it) }
 
-        holograms.show(key, block.location.add(0.5, type.hologram.height, 0.5), lines)
+        holograms.show(key, block.location.add(BLOCK_CENTRE, type.hologram.height, BLOCK_CENTRE), lines)
     }
 
     fun remove(key: ChestKey) {

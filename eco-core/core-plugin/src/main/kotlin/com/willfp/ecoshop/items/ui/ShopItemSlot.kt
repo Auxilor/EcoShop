@@ -34,7 +34,10 @@ class ShopItemSlot(
             if (status != BuyStatus.ALLOW) {
                 player.sendMessage(
                     context.plugin.langYml.getMessage("buy-status.${status.configKey}")
-                        .replace("%price%", item.getBuyPrice(buyType).getDisplay(player, buyDisplayMultiplier))
+                        .replace(
+                            oldValue = "%price%",
+                            newValue = item.getBuyPrice(buyType).getDisplay(player, buyDisplayMultiplier)
+                        )
                 )
             } else {
                 if (item.getMaxBuysAtOnce(player) == 1) {
@@ -42,8 +45,11 @@ class ShopItemSlot(
 
                     player.sendMessage(
                         context.plugin.langYml.getMessage("bought-item")
-                            .replace("%item%", item.displayName)
-                            .replace("%price%", item.getBuyPrice(buyType)?.getDisplay(player, buyDisplayMultiplier).orEmpty())
+                            .replace(oldValue = "%item%", newValue = item.displayName)
+                            .replace(
+                                oldValue = "%price%",
+                                newValue = item.getBuyPrice(buyType)?.getDisplay(player, buyDisplayMultiplier).orEmpty()
+                            )
                     )
                 } else {
                     menu.parentShop[player]?.clickSound?.playTo(player)
@@ -59,16 +65,28 @@ class ShopItemSlot(
             if (status != BuyStatus.ALLOW) {
                 player.sendMessage(
                     context.plugin.langYml.getMessage("buy-status.${status.configKey}")
-                        .replace("%price%", item.getBuyPrice(buyType).getDisplay(player, item.buyAmount * quickBuyDisplayMultiplier))
+                        .replace(
+                            oldValue = "%price%",
+                            newValue = item.getBuyPrice(buyType).getDisplay(
+                                player,
+                                item.buyAmount * quickBuyDisplayMultiplier
+                            )
+                        )
                 )
             } else {
                 context.buying.buy(player, BuyOrder(item, buyType, item.buyAmount, menu.parentShop[player]))
 
                 player.sendMessage(
                     context.plugin.langYml.getMessage("bought-item-multiple")
-                        .replace("%amount%", item.buyAmount.toString())
-                        .replace("%item%", item.displayName)
-                        .replace("%price%", item.getBuyPrice(buyType).getDisplay(player, item.buyAmount * quickBuyDisplayMultiplier))
+                        .replace(oldValue = "%amount%", newValue = item.buyAmount.toString())
+                        .replace(oldValue = "%item%", newValue = item.displayName)
+                        .replace(
+                            oldValue = "%price%",
+                            newValue = item.getBuyPrice(buyType).getDisplay(
+                                player,
+                                item.buyAmount * quickBuyDisplayMultiplier
+                            )
+                        )
                 )
             }
         }
@@ -114,133 +132,144 @@ class ShopItemSlot(
                         player.sendMessage(
                             context.plugin.langYml.getMessage("sell-status.${SellStatus.SOLD_TOO_MANY.configKey}")
                         )
-                        return@onShiftRightClick
+                    } else {
+                        val result = context.sales.sell(item, player, cappedAmount)
+                        context.messages.soldItem(player, item.displayName, result)
                     }
-
-                    val result = context.sales.sell(item, player, cappedAmount)
-                    context.messages.soldItem(player, item.displayName, result)
                 }
             }
         }
     }
 
-    private fun extractItemStack(item: ShopItem): (Player, Menu) -> ItemStack {
-        return { player: Player, _: Menu ->
-            val playerBuysLeft = item.getBuysLeft(player)
-            val zeroBuysLeftMessage = context.plugin.langYml.getStrings("cant-buy-again")
-            val fallbackPriceMessage = if (playerBuysLeft == 1) {
-                "one-buy-price"
-            } else {
-                "buy-price"
-            }
-            val buyPriceDisplay = item.buyPrice.getDisplay(player, item.buyMultiplier(BuyType.NORMAL, player))
-            val altBuyPriceDisplay = item.altBuyPrice.getDisplay(player, item.buyMultiplier(BuyType.ALT, player))
-            val altBuyMessage = context.plugin.langYml.getStrings("dual-buy-price")
-                .replaceIn("%price%", buyPriceDisplay)
-                .replaceIn("%alt_price%", altBuyPriceDisplay)
-            val status = context.buying.status(item, player, 1, BuyType.NORMAL)
-            val itemStack = item.getDisplayItem(player).modify {
-                if (item.isBuyable) {
-                    addLoreLines(
-                        if (status == BuyStatus.MISSING_REQUIREMENTS || status == BuyStatus.NO_PERMISSION) {
-                            context.plugin.langYml.getStrings("lore.${status.configKey}")
-                        } else {
-                            if (playerBuysLeft == 0) {
-                                zeroBuysLeftMessage
-                            } else {
-                                if (item.hasAltBuy) {
-                                    altBuyMessage
-                                } else {
-                                    context.plugin.langYml.getStrings(fallbackPriceMessage)
-                                        .replaceIn("%price%", buyPriceDisplay)
-                                }
-                            }
-                        }
-                    )
-                }
-
-                if (item.isSellable) {
-                    addLoreLines(
-                        context.plugin.langYml.getStrings("sell-price")
-                            .replaceIn("%price%", item.sellPrice.getDisplay(player, item.sellMultiplier(player)))
-                    )
-                }
-
-                if (item.isShowingQuickBuySell) {
-                    if (item.isBuyable && item.getMaxBuysAtOnce(player) > item.buyAmount) {
-                        if (item.hasAltBuy) {
-                            addLoreLines(
-                                context.plugin.langYml.getStrings("quick-buy-alt-present")
-                                    .replaceIn("%price%", item.buyPrice.getDisplay(player, item.buyAmount * item.buyMultiplier(BuyType.NORMAL, player)))
-                                    .replaceIn("%amount%", item.buyAmount.toString())
-                            )
-                            addLoreLines(
-                                context.plugin.langYml.getStrings("quick-buy-alt")
-                                    .replaceIn("%price%", item.altBuyPrice.getDisplay(player, item.buyAmount * item.buyMultiplier(BuyType.ALT, player)))
-                                    .replaceIn("%amount%", item.buyAmount.toString())
-                            )
-                        } else {
-                            addLoreLines(
-                                context.plugin.langYml.getStrings("quick-buy")
-                                    .replaceIn("%amount%", item.buyAmount.toString())
-                            )
-                        }
-                    }
-
-                    if (item.isSellable) {
-                        addLoreLines(
-                            context.plugin.langYml.getStrings("quick-sell")
-                        )
-
-                        addLoreLines(
-                            context.plugin.configYml.getStrings("shop-items.global-bottom-lore.sell").formatEco(player)
-                        )
-                    }
-                }
-
-                addLoreLines(
-                    item.bottomLore.formatEco(player)
-                )
-
-                val globalBottomLore = context.plugin.configYml.getSubsection("shop-items.global-bottom-lore")
-
-                if (item.isBuyable) {
-                    addLoreLines(globalBottomLore.getStrings("buy").formatEco(player))
-                }
-
-                if (item.isSellable) {
-                    addLoreLines(globalBottomLore.getStrings("sell").formatEco(player))
-                }
-
-                addLoreLines(globalBottomLore.getStrings("always").formatEco(player))
-            }
-
-            val meta = itemStack.itemMeta
-
-            @Suppress("DEPRECATION")
-            meta?.setDisplayName(item.displayName.formatEco(player))
-
-            @Suppress("DEPRECATION")
-            val lore = (meta?.lore ?: emptyList())
-                .replaceIn("%playerbuys%", item.bought.total(player))
-                .replaceIn("%playerlimit%", context.text.limit(item.buyLimit))
-                .replaceIn("%globalbuys%", item.bought.global())
-                .replaceIn("%globallimit%", context.text.limit(item.globalBuyLimit))
-                .replaceIn("%playersells%", item.sold.total(player))
-                .replaceIn("%playerselllimit%", context.text.limit(item.sellLimit))
-                .replaceIn("%globalsells%", item.sold.global())
-                .replaceIn("%globalselllimit%", context.text.limit(item.globalSellLimit))
-
-
-            @Suppress("DEPRECATION")
-            meta?.lore = lore
-            itemStack.itemMeta = meta
-            itemStack
+    private fun extractItemStack(item: ShopItem): (Player, Menu) -> ItemStack = { player: Player, _: Menu ->
+        val itemStack = item.getDisplayItem(player).modify {
+            addLoreLines(shopLore(item, player))
         }
+
+        applyPlaceholders(item, player, itemStack)
+    }
+
+    private fun shopLore(item: ShopItem, player: Player): List<String> {
+        val globalBottomLore = context.plugin.configYml.getSubsection("shop-items.global-bottom-lore")
+
+        return buildList {
+            if (item.isBuyable) {
+                addAll(buyLore(item, player))
+            }
+
+            if (item.isSellable) {
+                addAll(
+                    context.plugin.langYml.getStrings("sell-price")
+                        .replaceIn(
+                            token = "%price%",
+                            replacement = item.sellPrice.getDisplay(player, item.sellMultiplier(player))
+                        )
+                )
+            }
+
+            if (item.isShowingQuickBuySell) {
+                addAll(quickLore(item, player))
+            }
+
+            addAll(item.bottomLore.formatEco(player))
+
+            if (item.isBuyable) {
+                addAll(globalBottomLore.getStrings("buy").formatEco(player))
+            }
+
+            if (item.isSellable) {
+                addAll(globalBottomLore.getStrings("sell").formatEco(player))
+            }
+
+            addAll(globalBottomLore.getStrings("always").formatEco(player))
+        }
+    }
+
+    private fun buyLore(item: ShopItem, player: Player): List<String> {
+        val playerBuysLeft = item.getBuysLeft(player)
+        val status = context.buying.status(item, player, 1, BuyType.NORMAL)
+        val buyPriceDisplay = item.buyPrice.getDisplay(player, item.buyMultiplier(BuyType.NORMAL, player))
+        val lang = context.plugin.langYml
+
+        return when {
+            status == BuyStatus.MISSING_REQUIREMENTS || status == BuyStatus.NO_PERMISSION -> {
+                lang.getStrings("lore.${status.configKey}")
+            }
+
+            playerBuysLeft == 0 -> {
+                lang.getStrings("cant-buy-again")
+            }
+
+            item.hasAltBuy -> {
+                lang.getStrings("dual-buy-price")
+                    .replaceIn(token = "%price%", replacement = buyPriceDisplay)
+                    .replaceIn(
+                        token = "%alt_price%",
+                        replacement = item.altBuyPrice.getDisplay(player, item.buyMultiplier(BuyType.ALT, player))
+                    )
+            }
+
+            else -> {
+                lang.getStrings(if (playerBuysLeft == 1) "one-buy-price" else "buy-price")
+                    .replaceIn(token = "%price%", replacement = buyPriceDisplay)
+            }
+        }
+    }
+
+    private fun quickLore(item: ShopItem, player: Player): List<String> = buildList {
+        if (item.isBuyable && item.getMaxBuysAtOnce(player) > item.buyAmount) {
+            addAll(quickBuyLore(item, player))
+        }
+
+        if (item.isSellable) {
+            addAll(context.plugin.langYml.getStrings("quick-sell"))
+            addAll(context.plugin.configYml.getStrings("shop-items.global-bottom-lore.sell").formatEco(player))
+        }
+    }
+
+    private fun quickBuyLore(item: ShopItem, player: Player): List<String> {
+        val lang = context.plugin.langYml
+        val amount = item.buyAmount.toString()
+
+        return if (item.hasAltBuy) {
+            val price = item.buyPrice.getDisplay(player, item.buyAmount * item.buyMultiplier(BuyType.NORMAL, player))
+            val altPrice = item.altBuyPrice.getDisplay(player, item.buyAmount * item.buyMultiplier(BuyType.ALT, player))
+
+            lang.getStrings("quick-buy-alt-present")
+                .replaceIn(token = "%price%", replacement = price)
+                .replaceIn(token = "%amount%", replacement = amount) +
+                lang.getStrings("quick-buy-alt")
+                    .replaceIn(token = "%price%", replacement = altPrice)
+                    .replaceIn(token = "%amount%", replacement = amount)
+        } else {
+            lang.getStrings("quick-buy").replaceIn(token = "%amount%", replacement = amount)
+        }
+    }
+
+    private fun applyPlaceholders(item: ShopItem, player: Player, itemStack: ItemStack): ItemStack {
+        val meta = itemStack.itemMeta
+
+        @Suppress("DEPRECATION")
+        meta?.setDisplayName(item.displayName.formatEco(player))
+
+        @Suppress("DEPRECATION")
+        val lore = meta?.lore.orEmpty()
+            .replaceIn("%playerbuys%", item.bought.total(player))
+            .replaceIn(token = "%playerlimit%", replacement = context.text.limit(item.buyLimit))
+            .replaceIn("%globalbuys%", item.bought.global())
+            .replaceIn(token = "%globallimit%", replacement = context.text.limit(item.globalBuyLimit))
+            .replaceIn("%playersells%", item.sold.total(player))
+            .replaceIn(token = "%playerselllimit%", replacement = context.text.limit(item.sellLimit))
+            .replaceIn("%globalsells%", item.sold.global())
+            .replaceIn(token = "%globalselllimit%", replacement = context.text.limit(item.globalSellLimit))
+
+        @Suppress("DEPRECATION")
+        meta?.lore = lore
+        itemStack.itemMeta = meta
+        return itemStack
     }
 
     init {
         init(slot)
     }
-
 }

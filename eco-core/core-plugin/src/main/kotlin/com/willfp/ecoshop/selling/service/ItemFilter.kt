@@ -1,6 +1,5 @@
 package com.willfp.ecoshop.selling.service
 
-import org.bukkit.inventory.ItemStack
 
 /** A single filter rule. Higher [specificity] wins when several multiplier rules match. */
 sealed interface FilterRule {
@@ -39,24 +38,19 @@ class ItemFilter(
     private val shops: Set<String> = emptySet(),
     private val lookup: FilterLookup = FilterLookup.None
 ) {
-    val hasMultipliers: Boolean
-        get() = multipliers.isNotEmpty()
+    fun allows(candidate: SellCandidate): Boolean {
+        val inAllowedShop = shops.isEmpty() || shops.any { inShop(candidate, it) }
+        val whitelisted = whitelist.isEmpty() || whitelist.any { it.matches(candidate) }
 
-    fun allows(candidate: SellCandidate, stack: ItemStack): Boolean {
-        if (shops.isNotEmpty() && shops.none { inShop(candidate, it) }) {
-            return false
-        }
-        if (blacklist.any { it.matches(candidate) }) {
-            return false
-        }
-        return whitelist.isEmpty() || whitelist.any { it.matches(candidate) }
+        return inAllowedShop && blacklist.none { it.matches(candidate) } && whitelisted
     }
 
-    fun multiplierFor(candidate: SellCandidate, stack: ItemStack): Double {
+    fun multiplierFor(candidate: SellCandidate): Double {
         return multipliers
             .filter { it.rule.matches(candidate) }
             .maxByOrNull { it.rule.specificity }
-            ?.multiplier ?: 1.0
+            ?.multiplier
+            ?: 1.0
     }
 
     private fun inShop(candidate: SellCandidate, shopId: String): Boolean {
@@ -69,12 +63,18 @@ class ItemFilter(
 
         val NONE = ItemFilter(emptyList(), emptyList(), emptyList())
 
-        fun parseRule(raw: String): FilterRule? {
-            if (raw.startsWith(CATEGORY_PREFIX)) {
-                return raw.removePrefix(CATEGORY_PREFIX).takeIf { it.isNotEmpty() }?.let { CategoryRule(it) }
+        fun parseRule(raw: String): FilterRule? = when {
+            raw.startsWith(CATEGORY_PREFIX) -> {
+                raw.removePrefix(CATEGORY_PREFIX).takeIf { it.isNotEmpty() }?.let { CategoryRule(it) }
             }
-            if (raw.isEmpty() || ':' in raw) return null
-            return ShopItemRule(raw)
+
+            raw.isEmpty() || ':' in raw -> {
+                null
+            }
+
+            else -> {
+                ShopItemRule(raw)
+            }
         }
     }
 }

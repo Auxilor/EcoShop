@@ -15,17 +15,17 @@ class SellMessages(
     fun soldMultiple(player: Player, result: SellResult) {
         player.sendMessage(
             plugin.langYml.getMessage("sold-multiple")
-                .replace("%amount%", result.soldUnits.toString())
-                .replace("%price%", display(result, player))
+                .replace(oldValue = "%amount%", newValue = result.soldUnits.toString())
+                .replace(oldValue = "%price%", newValue = display(result, player))
         )
     }
 
     fun soldItem(player: Player, displayName: String, result: SellResult) {
         player.sendMessage(
             plugin.langYml.getMessage("sold-item")
-                .replace("%amount%", result.soldUnits.toString())
-                .replace("%item%", displayName)
-                .replace("%price%", display(result, player))
+                .replace(oldValue = "%amount%", newValue = result.soldUnits.toString())
+                .replace(oldValue = "%item%", newValue = displayName)
+                .replace(oldValue = "%price%", newValue = display(result, player))
         )
     }
 

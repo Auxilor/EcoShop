@@ -84,33 +84,25 @@ class ItemSales(
     }
 
     fun unitSellValue(stack: ItemStack, player: Player): ConfiguredPrice {
-        val item = items.byStack(stack) ?: return ConfiguredPrice.FREE
-        if (currentStatus(item, player, stack.amount) != SellStatus.ALLOW) {
-            return ConfiguredPrice.FREE
-        }
-        return item.sellPrice ?: ConfiguredPrice.FREE
+        val item = items.byStack(stack)?.takeIf { currentStatus(it, player, stack.amount) == SellStatus.ALLOW }
+        return item?.sellPrice ?: ConfiguredPrice.FREE
     }
 
     /** Sells [stack] as [player] and tells them. Returns whether anything sold. */
     fun sellStack(stack: ItemStack, player: Player, venue: ShopVenue? = null): Boolean {
-        val item = items.byStack(stack) ?: return false
-        if (status(item, player, stack.amount) != SellStatus.ALLOW) {
-            return false
-        }
-
+        val item = items.byStack(stack)?.takeIf { status(it, player, stack.amount) == SellStatus.ALLOW } ?: return false
         val result = selling.sell(SellRequest(Seller.Online(player), SellSource.ADAPTER, ListTarget(listOf(stack))))
-        if (result.soldUnits == 0) {
-            return false
+
+        if (result.soldUnits > 0) {
+            messages.soldItem(player, item.displayName, result)
+            venue?.sellSound?.playTo(player)
+
+            if (stack.amount <= 0) {
+                stack.type = Material.AIR
+            }
         }
 
-        messages.soldItem(player, item.displayName, result)
-        venue?.sellSound?.playTo(player)
-
-        if (stack.amount <= 0) {
-            stack.type = Material.AIR
-        }
-
-        return true
+        return result.soldUnits > 0
     }
 
     /** Sells every stack in [stacks] it can as [player] and returns the unsold ones. */

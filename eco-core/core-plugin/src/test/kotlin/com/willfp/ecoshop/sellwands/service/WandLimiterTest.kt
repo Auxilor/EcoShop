@@ -7,10 +7,11 @@ import org.bukkit.OfflinePlayer
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 
 class WandLimiterTest {
     private var now = 1_000_000_000L
-    private val states = HashMap<String, PeriodState>()
+    private val states = ConcurrentHashMap<String, PeriodState>()
     private val store = object : PeriodStore {
         override fun read(player: OfflinePlayer, wandId: String) = states[wandId] ?: PeriodState(0, 0)
         override fun write(player: OfflinePlayer, wandId: String, state: PeriodState) {
@@ -22,14 +23,14 @@ class WandLimiterTest {
 
     @Test
     fun `no limits always allowed`() {
-        val limits = WandLimits("w", 0, -1, 1440)
+        val limits = WandLimits(id = "w", cooldownSeconds = 0, periodUses = -1, periodMinutes = 1440)
         limiter.recordUse(player, limits)
         assertEquals(LimitCheck.Allowed, limiter.check(player, limits))
     }
 
     @Test
     fun `cooldown blocks until elapsed`() {
-        val limits = WandLimits("w", 5, -1, 1440)
+        val limits = WandLimits(id = "w", cooldownSeconds = 5, periodUses = -1, periodMinutes = 1440)
         limiter.recordUse(player, limits)
         now += 2_000
         assertEquals(LimitCheck.OnCooldown(3_000), limiter.check(player, limits))
@@ -39,13 +40,16 @@ class WandLimiterTest {
 
     @Test
     fun `cooldown is per wand id`() {
-        limiter.recordUse(player, WandLimits("a", 5, -1, 1440))
-        assertEquals(LimitCheck.Allowed, limiter.check(player, WandLimits("b", 5, -1, 1440)))
+        limiter.recordUse(player, WandLimits(id = "a", cooldownSeconds = 5, periodUses = -1, periodMinutes = 1440))
+        assertEquals(
+            LimitCheck.Allowed,
+            limiter.check(player, WandLimits(id = "b", cooldownSeconds = 5, periodUses = -1, periodMinutes = 1440))
+        )
     }
 
     @Test
     fun `period limit resets`() {
-        val limits = WandLimits("w", 0, 2, 60)
+        val limits = WandLimits(id = "w", cooldownSeconds = 0, periodUses = 2, periodMinutes = 60)
         limiter.recordUse(player, limits)
         limiter.recordUse(player, limits)
         now += 10 * 60_000L

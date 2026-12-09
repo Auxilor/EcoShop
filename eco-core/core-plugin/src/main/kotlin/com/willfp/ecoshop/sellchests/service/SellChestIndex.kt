@@ -8,7 +8,6 @@ import com.willfp.ecoshop.sellchests.ui.SellChestHolograms
 import org.bukkit.Chunk
 import org.bukkit.block.Block
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.core.plugin.startup.Prerequisite
 import wiki.ecohub.game.world.forEachLoadedChunk
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -19,11 +18,10 @@ class SellChestIndex(
     private val holograms: SellChestHolograms,
     private val types: (String?) -> SellChestType?
 ) {
-    private val chests: MutableMap<ChestKey, IndexedChest> =
-        if (Prerequisite.HAS_FOLIA.isMet) ConcurrentHashMap() else LinkedHashMap()
+    private val chests: MutableMap<ChestKey, IndexedChest> = ConcurrentHashMap()
 
     fun add(block: Block, info: SellChestInfo): IndexedChest {
-        val key = ChestKey.of(block)
+        val key = ChestKey.from(block)
         return chests.computeIfAbsent(key) {
             types(info.typeId)?.let { type ->
                 holograms.show(key, type, info.owner, SellChestData.readTotals(block))
@@ -37,9 +35,7 @@ class SellChestIndex(
         holograms.remove(key)
     }
 
-    fun get(key: ChestKey): IndexedChest? = chests[key]
-
-    fun get(block: Block): IndexedChest? = chests[ChestKey.of(block)]
+    fun get(block: Block): IndexedChest? = chests[ChestKey.from(block)]
 
     fun markDirty(key: ChestKey) {
         chests[key]?.dirty = true

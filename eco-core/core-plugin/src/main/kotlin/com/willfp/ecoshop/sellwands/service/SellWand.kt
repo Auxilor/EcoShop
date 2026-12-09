@@ -32,15 +32,16 @@ class SellWand(
     override val maxUses = config.getIntOrNull("uses") ?: -1
 
     val limits = WandLimits(
-        id,
-        config.getIntOrNull("cooldown") ?: 0,
-        config.getIntOrNull("period-limit.uses") ?: -1,
-        config.getIntOrNull("period-limit.period") ?: DEFAULT_PERIOD_MINUTES
+        id = id,
+        cooldownSeconds = config.getIntOrNull("cooldown") ?: 0,
+        periodUses = config.getIntOrNull("period-limit.uses") ?: -1,
+        periodMinutes = config.getIntOrNull("period-limit.period") ?: DEFAULT_PERIOD_MINUTES
     )
 
     val maxItemsPerUse = (config.getIntOrNull("max-items-per-use") ?: -1).let { if (it < 0) Int.MAX_VALUE else it }
 
-    val maxValuePerUse = (config.getDoubleOrNull("max-value-per-use") ?: -1.0).let { if (it < 0) Double.MAX_VALUE else it }
+    val maxValuePerUse = (config.getDoubleOrNull("max-value-per-use") ?: -1.0)
+        .let { if (it < 0) Double.MAX_VALUE else it }
 
     override val multiplier = config.getDoubleOrNull("multiplier") ?: 1.0
 

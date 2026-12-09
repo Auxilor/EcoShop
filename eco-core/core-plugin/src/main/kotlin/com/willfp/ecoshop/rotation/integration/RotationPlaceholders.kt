@@ -22,8 +22,9 @@ class RotationPlaceholders(
 ) : PlaceholderSource {
     override fun externalPlaceholders(plugin: EcoPlugin): List<Placeholder> = listOf(
         DynamicPlaceholder(plugin, ROTATION_PATTERN) { args ->
-            val scheduler = schedulerFor(args.removePrefix("rotation_")) ?: return@DynamicPlaceholder ""
-            formatCountdown(plugin, scheduler.state.nextRotation)
+            schedulerFor(args.removePrefix("rotation_"))
+                ?.let { scheduler -> formatCountdown(plugin, scheduler.state.nextRotation) }
+                .orEmpty()
         }
     )
 
@@ -39,8 +40,8 @@ class RotationPlaceholders(
         val seconds = totalSeconds % SECONDS_PER_MINUTE
 
         return plugin.langYml.getString("rotation-countdown")
-            .replace("%hours%", hours.toString())
-            .replace("%minutes%", minutes.toString().padStart(2, '0'))
-            .replace("%seconds%", seconds.toString().padStart(2, '0'))
+            .replace(oldValue = "%hours%", newValue = hours.toString())
+            .replace(oldValue = "%minutes%", newValue = minutes.toString().padStart(2, '0'))
+            .replace(oldValue = "%seconds%", newValue = seconds.toString().padStart(2, '0'))
     }
 }
