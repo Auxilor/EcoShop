@@ -12,8 +12,8 @@ class SellTargetTest {
         val target = ListTarget(listOf(a, b))
 
         assertEquals(listOf(0, 1), target.indices)
-        target.remove(0, 4)
-        target.remove(1, 3)
+        target.remove(index = 0, amount = 4)
+        target.remove(index = 1, amount = 3)
 
         assertEquals(6, a.amount)
         assertEquals(0, b.amount)

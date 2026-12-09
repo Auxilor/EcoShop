@@ -8,7 +8,8 @@ import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
 object TriggerUseSellWand : Trigger("use_sell_wand") {
-    override val description = "Fires when the player sells a container's contents with a sell wand or the sell_container effect."
+    override val description =
+        "Fires when the player sells a container's contents with a sell wand or the sell_container effect."
 
     override val categories = setOf("economy")
 

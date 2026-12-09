@@ -27,7 +27,14 @@ class SellEngineTest {
     )
 
     private fun line(c: SellCandidate, vararg takes: SlotTake, mult: Double, econ: Double?) =
-        QuoteLine(c, takes.toList(), takes.sumOf { it.amount }, 10.0, mult, econ)
+        QuoteLine(
+            candidate = c,
+            takes = takes.toList(),
+            units = takes.sumOf { it.amount },
+            baseValue = 10.0,
+            priceMultiplier = mult,
+            economyValue = econ
+        )
 
     @Test
     fun `online commit runs every step`() {
@@ -36,7 +43,11 @@ class SellEngineTest {
         every { c.fireSellEvent(player, any(), 5, SellSource.COMMAND) } returns 2.0
         val stack = fakeStack(5)
         val request = SellRequest(Seller.Online(player), SellSource.COMMAND, ListTarget(listOf(stack)))
-        val quote = SellQuote(request, listOf(line(c, SlotTake(0, 5), mult = 5.0, econ = 50.0)), emptyList())
+        val quote = SellQuote(
+            request,
+            listOf(line(c, SlotTake(index = 0, amount = 5), mult = 5.0, econ = 50.0)),
+            emptyList()
+        )
 
         val result = engine.commit(quote)
 
@@ -54,8 +65,17 @@ class SellEngineTest {
         val player = mockk<Player>(relaxed = true)
         val c = testCandidate("diamond")
         val bypass = SellBypass(dynamicPricing = true, playerLimits = true)
-        val request = SellRequest(Seller.Online(player), SellSource.WAND, ListTarget(listOf(fakeStack(3))), bypass = bypass)
-        val quote = SellQuote(request, listOf(line(c, SlotTake(0, 3), mult = 3.0, econ = 30.0)), emptyList())
+        val request = SellRequest(
+            Seller.Online(player),
+            SellSource.WAND,
+            ListTarget(listOf(fakeStack(3))),
+            bypass = bypass
+        )
+        val quote = SellQuote(
+            request,
+            listOf(line(c, SlotTake(index = 0, amount = 3), mult = 3.0, econ = 30.0)),
+            emptyList()
+        )
 
         engine.commit(quote)
 
@@ -67,8 +87,17 @@ class SellEngineTest {
         val player = mockk<Player>(relaxed = true)
         val c = testCandidate("diamond")
         every { c.fireSellEvent(any(), any(), any(), any()) } returns 3.0
-        val request = SellRequest(Seller.Online(player), SellSource.CHEST, ListTarget(listOf(fakeStack(1))), applyEventMultiplier = false)
-        val quote = SellQuote(request, listOf(line(c, SlotTake(0, 1), mult = 1.0, econ = 10.0)), emptyList())
+        val request = SellRequest(
+            Seller.Online(player),
+            SellSource.CHEST,
+            ListTarget(listOf(fakeStack(1))),
+            applyEventMultiplier = false
+        )
+        val quote = SellQuote(
+            request,
+            listOf(line(c, SlotTake(index = 0, amount = 1), mult = 1.0, econ = 10.0)),
+            emptyList()
+        )
 
         engine.commit(quote, mockk<Location>(relaxed = true))
 
@@ -80,8 +109,17 @@ class SellEngineTest {
         val owner = mockk<OfflinePlayer>(relaxed = true) { every { name } returns "Alex" }
         val c = testCandidate("diamond")
         val stack = fakeStack(4)
-        val request = SellRequest(Seller.Offline(owner) { true }, SellSource.CHEST, ListTarget(listOf(stack)), applyEventMultiplier = false)
-        val quote = SellQuote(request, listOf(line(c, SlotTake(0, 4), mult = 4.0, econ = 40.0)), emptyList())
+        val request = SellRequest(
+            Seller.Offline(owner) { true },
+            SellSource.CHEST,
+            ListTarget(listOf(stack)),
+            applyEventMultiplier = false
+        )
+        val quote = SellQuote(
+            request,
+            listOf(line(c, SlotTake(index = 0, amount = 4), mult = 4.0, econ = 40.0)),
+            emptyList()
+        )
 
         val result = engine.commit(quote, mockk(relaxed = true))
 
@@ -99,7 +137,11 @@ class SellEngineTest {
         val c = testCandidate("diamond")
         val stack = fakeStack(4)
         val request = SellRequest(Seller.Offline(owner) { true }, SellSource.CHEST, ListTarget(listOf(stack)))
-        val quote = SellQuote(request, listOf(line(c, SlotTake(0, 4), mult = 4.0, econ = 40.0)), emptyList())
+        val quote = SellQuote(
+            request,
+            listOf(line(c, SlotTake(index = 0, amount = 4), mult = 4.0, econ = 40.0)),
+            emptyList()
+        )
 
         val result = engine.commit(quote, mockk(relaxed = true))
 
@@ -114,7 +156,11 @@ class SellEngineTest {
         val c = testCandidate("diamond")
         val stack = fakeStack(2)
         val request = SellRequest(Seller.Online(player), SellSource.COMMAND, ListTarget(listOf(stack)))
-        val quote = SellQuote(request, listOf(line(c, SlotTake(0, 5), mult = 5.0, econ = 50.0)), emptyList())
+        val quote = SellQuote(
+            request,
+            listOf(line(c, SlotTake(index = 0, amount = 5), mult = 5.0, econ = 50.0)),
+            emptyList()
+        )
 
         val result = engine.commit(quote)
 
@@ -133,7 +179,11 @@ class SellEngineTest {
             log = {}
         )
         val request = SellRequest(Seller.Online(player), SellSource.WAND, ListTarget(listOf(stack)))
-        val quote = SellQuote(request, listOf(line(c, SlotTake(0, 1), mult = 1.0, econ = 10.0)), emptyList())
+        val quote = SellQuote(
+            request,
+            listOf(line(c, SlotTake(index = 0, amount = 1), mult = 1.0, econ = 10.0)),
+            emptyList()
+        )
 
         val result = cancelling.commit(quote, mockk(relaxed = true))
 

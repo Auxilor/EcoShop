@@ -24,12 +24,12 @@ internal fun renderWandLore(
     infinite: String = "∞"
 ): List<String> {
     fun fmt(value: Int) = if (value < 0) infinite else value.toString()
-    return template.map {
-        it.replace("%uses%", fmt(uses))
-            .replace("%max_uses%", fmt(maxUses))
-            .replace("%multiplier%", multiplier.toString())
-            .replace("%sold_items%", "%,d".format(Locale.ROOT, soldItems))
-            .replace("%sold_value%", soldValue)
+    return template.map { line ->
+        line.replace(oldValue = "%uses%", newValue = fmt(uses))
+            .replace(oldValue = "%max_uses%", newValue = fmt(maxUses))
+            .replace(oldValue = "%multiplier%", newValue = multiplier.toString())
+            .replace(oldValue = "%sold_items%", newValue = "%,d".format(Locale.ROOT, soldItems))
+            .replace(oldValue = "%sold_value%", newValue = soldValue)
     }
 }
 

@@ -9,8 +9,8 @@ import wiki.ecohub.ui.text.StringUtils
 internal fun renderValues(totals: SellTotals, formatFor: (String) -> String?): List<String> =
     totals.values.map { (type, value) ->
         (formatFor(type) ?: "%value%")
-            .replace("%value%", NumberUtils.format(value))
-            .replace("%value_commas%", NumberUtils.formatWithCommas(value))
+            .replace(oldValue = "%value%", newValue = NumberUtils.format(value))
+            .replace(oldValue = "%value_commas%", newValue = NumberUtils.formatWithCommas(value))
     }
 
 /** Renders [SellTotals] values with each price type's display format. */

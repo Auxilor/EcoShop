@@ -37,7 +37,11 @@ class ItemFilterTest {
 
     @Test
     fun `whitelist restricts to matches`() {
-        val filter = ItemFilter(listOf(CategoryRule("minerals")), emptyList(), emptyList())
+        val filter = ItemFilter(
+            whitelist = listOf(CategoryRule("minerals")),
+            blacklist = emptyList(),
+            multipliers = emptyList()
+        )
         assertTrue(filter.allows(diamond, stack))
         assertFalse(filter.allows(cobble, stack))
     }
@@ -58,7 +62,10 @@ class ItemFilterTest {
     @Test
     fun `shops and with whitelist`() {
         val filter = ItemFilter(
-            listOf(ShopItemRule("wheat"), ShopItemRule("diamond")), emptyList(), emptyList(),
+            whitelist = listOf(
+                ShopItemRule("wheat"),
+                ShopItemRule("diamond")
+            ), blacklist = emptyList(), multipliers = emptyList(),
             shops = setOf("main"), lookup = lookup
         )
         assertTrue(filter.allows(diamond, stack))
@@ -98,7 +105,12 @@ class ItemFilterTest {
     fun `parse drops unknown ids`() {
         val config = mockk<Config> {
             every { getStrings("shops") } returns listOf("main", "missing_shop")
-            every { getStrings("whitelist") } returns listOf("diamond", "missing_item", "category:missing_cat", "item:stone")
+            every { getStrings("whitelist") } returns listOf(
+                "diamond",
+                "missing_item",
+                "category:missing_cat",
+                "item:stone"
+            )
             every { getStrings("blacklist") } returns emptyList()
             every { getSubsections("multipliers") } returns emptyList()
         }

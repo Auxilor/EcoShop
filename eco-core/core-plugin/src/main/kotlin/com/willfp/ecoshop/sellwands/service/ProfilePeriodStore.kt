@@ -17,7 +17,7 @@ class ProfilePeriodStore : PeriodStore {
     private fun startKey(id: String) = startKeys.computeIfAbsent(id) { ShopKeys.wandPeriodStart(it) }
 
     override fun read(player: OfflinePlayer, wandId: String) =
-        PeriodState(player.profile.read(usesKey(wandId)), player.profile.read(startKey(wandId)))
+        PeriodState(uses = player.profile.read(usesKey(wandId)), startSeconds = player.profile.read(startKey(wandId)))
 
     override fun write(player: OfflinePlayer, wandId: String, state: PeriodState) {
         player.profile.write(usesKey(wandId), state.uses)

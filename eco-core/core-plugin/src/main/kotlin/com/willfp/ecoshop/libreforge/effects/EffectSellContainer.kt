@@ -30,7 +30,7 @@ class EffectSellContainer(
 
     override val additionalInfo = listOf(
         "Per-item wand uses don't apply; use the effect's own cooldown and limit arguments instead.",
-        "When wand is set, that wand's settings, conditions, cooldown and period limit are used, and every other argument is ignored."
+        "If wand is set, the wand's settings, conditions, cooldown and period limit apply; other arguments are ignored."
     )
 
     override val parameters = setOf(
@@ -41,7 +41,8 @@ class EffectSellContainer(
     override val arguments = arguments {
         optional(
             "wand",
-            description = "The ID of a sell wand to copy the filters, multiplier, caps, containers, cooldown and period limit from.",
+            description =
+                "The ID of a sell wand to copy filters, multiplier, caps, containers, cooldown and period limit from.",
             type = ArgType.STRING,
             example = "golden"
         )
@@ -62,8 +63,8 @@ class EffectSellContainer(
         )
         inherit("filters") { SellFilterArguments }
         describeInherit(
-            "filters",
-            "Which items to sell: shops, whitelist, blacklist, and extra multipliers for matching items."
+            subsection = "filters",
+            description = "Which items to sell: shops, whitelist, blacklist, and extra multipliers for matching items."
         )
         optional(
             "max-items",
@@ -74,15 +75,17 @@ class EffectSellContainer(
         )
         optional(
             "max-value",
-            description = "The max money earned per use, or -1 for no limit. Only counts eco:economy prices. Supports expressions.",
+            description =
+                "Max money earned per use, or -1 for no limit. Only counts eco:economy prices. Supports expressions.",
             type = ArgType.EXPRESSION,
             default = "-1",
             example = "50000"
         )
         inherit("bypass") { SellBypassArguments }
         describeInherit(
-            "bypass",
-            "Shop checks to skip: dynamic-pricing, player-limits and global-limits. A bypassed check is ignored, and the sale doesn't count towards it."
+            subsection = "bypass",
+            description =
+                "Checks to skip: dynamic-pricing, player-limits, global-limits. Skipped ones are not applied or counted."
         )
     }
 

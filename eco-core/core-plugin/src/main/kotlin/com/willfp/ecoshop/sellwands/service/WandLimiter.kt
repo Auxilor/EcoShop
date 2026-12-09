@@ -58,7 +58,7 @@ class WandLimiter(
             val state = currentPeriod(player, limits, now)
             val nowSeconds = (now / 1000L).toInt()
             val start = if (state.uses == 0) nowSeconds else state.startSeconds
-            store.write(player, limits.id, PeriodState(state.uses + 1, start))
+            store.write(player, limits.id, PeriodState(uses = state.uses + 1, startSeconds = start))
         }
     }
 

@@ -34,8 +34,8 @@ class SellChestLimitsTest {
 
     @Test
     fun `can place respects limit`() {
-        assertTrue(canPlaceChest(4, 5))
+        assertTrue(canPlaceChest(count = 4, limit = 5))
         assertFalse(canPlaceChest(5, 5))
-        assertTrue(canPlaceChest(999, -1))
+        assertTrue(canPlaceChest(count = 999, limit = -1))
     }
 }

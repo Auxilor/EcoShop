@@ -72,43 +72,8 @@
     <ID>MagicNumber:SellChestHolograms.kt:SellChestHolograms$0.5</ID>
     <ID>MagicNumber:SellTarget.kt:35</ID>
     <ID>MagicNumber:WandLimiter.kt:WandLimiter$60</ID>
-    <ID>MagicNumber:WandSeller.kt:WandSeller$1000</ID>
-    <ID>MagicNumber:WandSeller.kt:WandSeller$999</ID>
     <ID>MaxChainedCallsOnSameLine:WandInspector.kt:WandInspector$quote.unsold.map { it.index }.distinct().size.toString()</ID>
-    <ID>MaxLineLength:BuyMenu.kt:BuyMenu$.</ID>
-    <ID>MaxLineLength:ChunkedPricingTest.kt:ChunkedPricingTest$.</ID>
-    <ID>MaxLineLength:EffectBuyItem.kt:EffectBuyItem$"Fails silently if the player cannot afford the item or has reached its purchase limits, unless bypass-limits is true."</ID>
-    <ID>MaxLineLength:EffectBuyItem.kt:EffectBuyItem$description = "If true, ignores purchase limits and affordability checks, only requiring that the buy type has a price configured."</ID>
-    <ID>MaxLineLength:EffectSellContainer.kt:EffectSellContainer$"Shop checks to skip: dynamic-pricing, player-limits and global-limits. A bypassed check is ignored, and the sale doesn't count towards it."</ID>
-    <ID>MaxLineLength:EffectSellContainer.kt:EffectSellContainer$"When wand is set, that wand's settings, conditions, cooldown and period limit are used, and every other argument is ignored."</ID>
-    <ID>MaxLineLength:EffectSellContainer.kt:EffectSellContainer$description = "The ID of a sell wand to copy the filters, multiplier, caps, containers, cooldown and period limit from."</ID>
-    <ID>MaxLineLength:EffectSellContainer.kt:EffectSellContainer$description = "The max money earned per use, or -1 for no limit. Only counts eco:economy prices. Supports expressions."</ID>
-    <ID>MaxLineLength:FilterShopItem.kt:FilterShopItem$override val description = "Matches when the shop item involved in the triggering purchase or sale is one of the given shop item IDs."</ID>
-    <ID>MaxLineLength:ItemFilterTest.kt:ItemFilterTest$every { getStrings("whitelist") } returns listOf("diamond", "missing_item", "category:missing_cat", "item:stone")</ID>
-    <ID>MaxLineLength:SellBypassArguments.kt:SellBypassArguments$override val description = "Shop checks a sale skips. A bypassed check is ignored, and the sale doesn't count towards it."</ID>
-    <ID>MaxLineLength:SellChestTask.kt:SellChestTask$plugin.logger.warning("Sell chest type '${chest.typeId}' no longer exists; those chests will not sell.")</ID>
-    <ID>MaxLineLength:SellEngine.kt:SellEngine$PaidLine(candidate, line.units, multiplier, line.economyValue?.times(applied), line.baseValue * multiplier)</ID>
-    <ID>MaxLineLength:SellEngineTest.kt:SellEngineTest$val request = SellRequest(Seller.Offline(owner) { true }, SellSource.CHEST, ListTarget(listOf(stack)), applyEventMultiplier = false)</ID>
-    <ID>MaxLineLength:SellEngineTest.kt:SellEngineTest$val request = SellRequest(Seller.Online(player), SellSource.CHEST, ListTarget(listOf(fakeStack(1))), applyEventMultiplier = false)</ID>
-    <ID>MaxLineLength:SellEngineTest.kt:SellEngineTest$val request = SellRequest(Seller.Online(player), SellSource.WAND, ListTarget(listOf(fakeStack(3))), bypass = bypass)</ID>
-    <ID>MaxLineLength:SellFilterArguments.kt:SellFilterArguments$description = "Only sell these shop item IDs or categories (category:&lt;id&gt;). If omitted, every item can sell."</ID>
-    <ID>MaxLineLength:SellMenu.kt:SellMenu$.</ID>
-    <ID>MaxLineLength:SellQuoter.kt:SellQuoter$!candidate.isSellable || candidate.sellPrice == null || !candidate.matchesForSale(stack) -&gt; UnsoldReason.NOT_SELLABLE</ID>
-    <ID>MaxLineLength:SellQuoter.kt:SellQuoter$/** Chunked dynamic pricing, stopping early if [valueBudget] would be exceeded. [dynamic] null means flat base price. */</ID>
-    <ID>MaxLineLength:SellQuoter.kt:SellQuoter$player != null &amp;&amp; request.checkConditions &amp;&amp; !candidate.sellConditionsMet(player) -&gt; UnsoldReason.MISSING_REQUIREMENTS</ID>
-    <ID>MaxLineLength:SellQuoter.kt:SellQuoter$player != null &amp;&amp; request.checkPermissions &amp;&amp; !candidate.hasSellPermission(player) -&gt; UnsoldReason.NO_PERMISSION</ID>
-    <ID>MaxLineLength:SellQuoter.kt:SellQuoter$val priced = price(candidate, dynamic, base, multiplier, requested, if (economy) valueLeft else Double.MAX_VALUE)</ID>
-    <ID>MaxLineLength:SellQuoterTest.kt:SellQuoterTest$listOf(UnsoldReason.NOT_IN_SHOP, UnsoldReason.FILTERED, UnsoldReason.NO_PERMISSION, UnsoldReason.MISSING_REQUIREMENTS)</ID>
-    <ID>MaxLineLength:SellQuoterTest.kt:SellQuoterTest$private</ID>
-    <ID>MaxLineLength:SellQuoterTest.kt:SellQuoterTest$val quote = quoter(mapOf(s to d)).quote(request(s) { copy(bypass = SellBypass(playerLimits = true, globalLimits = true)) })</ID>
-    <ID>MaxLineLength:SellWand.kt:SellWand$val maxValuePerUse = (config.getDoubleOrNull("max-value-per-use") ?: -1.0).let { if (it &lt; 0) Double.MAX_VALUE else it }</ID>
-    <ID>MaxLineLength:ShopItemSlot.kt:ShopItemSlot$.</ID>
-    <ID>MaxLineLength:TriggerUseSellWand.kt:TriggerUseSellWand$override val description = "Fires when the player sells a container's contents with a sell wand or the sell_container effect."</ID>
-    <ID>MaxLineLength:WandItemTest.kt:WandItemTest$val lore = renderWandLore(listOf("Sold %sold_items% for %sold_value%"), 1, 1, 1.0, soldItems = 12345, soldValue = "$99")</ID>
-    <ID>MaxLineLength:WandSeller.kt:WandSeller$fun</ID>
     <ID>MissingUseCall:ShopLogger.kt:ShopLogger$BufferedWriter(FileWriter(file, true))</ID>
-    <ID>MultilineLambdaItParameter:SellChestHolograms.kt:{ it.replace("%type%", typeName) .replace("%owner%", ownerName) .replace("%sold_items%", "%,d".format(Locale.ROOT, soldItems)) .replace("%sold_value%", soldValue) }</ID>
-    <ID>MultilineLambdaItParameter:WandItem.kt:{ it.replace("%uses%", fmt(uses)) .replace("%max_uses%", fmt(maxUses)) .replace("%multiplier%", multiplier.toString()) .replace("%sold_items%", "%,d".format(Locale.ROOT, soldItems)) .replace("%sold_value%", soldValue) }</ID>
     <ID>NullableToStringCall:ShopLogger.kt:ShopLogger$${e.message}</ID>
     <ID>ReturnCount:BuyService.kt:BuyService$fun status: BuyStatus</ID>
     <ID>ReturnCount:ChestKey.kt:ChestKey$fun block: Block?</ID>
@@ -146,59 +111,6 @@
     <ID>TooManyFunctions:ShopItem.kt:ShopItem : SellCandidate</ID>
     <ID>UnderscoresInNumericLiterals:ChestHologramTest.kt:ChestHologramTest$1234567</ID>
     <ID>UnderscoresInNumericLiterals:WandItemTest.kt:WandItemTest$12345</ID>
-    <ID>UnnamedParameterUse:AmountSelector.kt:AmountAdjustSelector$min</ID>
-    <ID>UnnamedParameterUse:BuyMenu.kt:BuyMenu$min</ID>
-    <ID>UnnamedParameterUse:BuyMenu.kt:BuyMenu$replace</ID>
-    <ID>UnnamedParameterUse:BuyMenu.kt:BuyMenu$replaceIn</ID>
-    <ID>UnnamedParameterUse:ChunkedPricingTest.kt:ChunkedPricingTest$PriceDynamicConfig</ID>
-    <ID>UnnamedParameterUse:DynamicPricer.kt:DynamicPricer$coerceIn</ID>
-    <ID>UnnamedParameterUse:DynamicPricer.kt:DynamicPricer$maxOf</ID>
-    <ID>UnnamedParameterUse:DynamicPricer.kt:DynamicPricer$minOf</ID>
-    <ID>UnnamedParameterUse:DynamicPricer.kt:DynamicPricer$replace</ID>
-    <ID>UnnamedParameterUse:DynamicPricerTest.kt:DynamicPricerTest$PriceDynamicConfig</ID>
-    <ID>UnnamedParameterUse:DynamicPricerTest.kt:DynamicPricerTest$factor</ID>
-    <ID>UnnamedParameterUse:DynamicPricerTest.kt:DynamicPricerTest$value</ID>
-    <ID>UnnamedParameterUse:EffectBuyItem.kt:EffectBuyItem$require</ID>
-    <ID>UnnamedParameterUse:EffectOpenShop.kt:EffectOpenShop$require</ID>
-    <ID>UnnamedParameterUse:EffectSellContainer.kt:EffectSellContainer$describeInherit</ID>
-    <ID>UnnamedParameterUse:ItemFilterTest.kt:ItemFilterTest$ItemFilter</ID>
-    <ID>UnnamedParameterUse:MoreMenu.kt:MoreMenu$replace</ID>
-    <ID>UnnamedParameterUse:OfflineEarnings.kt:OfflineEarnings$replace</ID>
-    <ID>UnnamedParameterUse:ProfilePeriodStore.kt:ProfilePeriodStore$PeriodState</ID>
-    <ID>UnnamedParameterUse:RotationPlaceholders.kt:RotationPlaceholders$replace</ID>
-    <ID>UnnamedParameterUse:SellChestHolograms.kt:SellChestHolograms$renderChestLines</ID>
-    <ID>UnnamedParameterUse:SellChestHolograms.kt:replace</ID>
-    <ID>UnnamedParameterUse:SellChestItem.kt:SellChestItem$replace</ID>
-    <ID>UnnamedParameterUse:SellChestLimitsTest.kt:SellChestLimitsTest$canPlaceChest</ID>
-    <ID>UnnamedParameterUse:SellChestListener.kt:SellChestListener$replace</ID>
-    <ID>UnnamedParameterUse:SellChestTask.kt:SellChestTask$replace</ID>
-    <ID>UnnamedParameterUse:SellEngine.kt:SellEngine$PaidLine</ID>
-    <ID>UnnamedParameterUse:SellEngine.kt:SellEngine$SellLogEntry</ID>
-    <ID>UnnamedParameterUse:SellEngine.kt:SellEngine$remove</ID>
-    <ID>UnnamedParameterUse:SellEngineTest.kt:SellEngineTest$QuoteLine</ID>
-    <ID>UnnamedParameterUse:SellEngineTest.kt:SellEngineTest$SlotTake</ID>
-    <ID>UnnamedParameterUse:SellMenu.kt:SellMenu$min</ID>
-    <ID>UnnamedParameterUse:SellMenu.kt:SellMenu$replace</ID>
-    <ID>UnnamedParameterUse:SellMenu.kt:SellMenu$replaceIn</ID>
-    <ID>UnnamedParameterUse:SellMessages.kt:SellMessages$replace</ID>
-    <ID>UnnamedParameterUse:SellQuoter.kt:SellQuoter$QuoteLine</ID>
-    <ID>UnnamedParameterUse:SellQuoter.kt:SellQuoter$minOf</ID>
-    <ID>UnnamedParameterUse:SellQuoterTest.kt:SellQuoterTest$ItemFilter</ID>
-    <ID>UnnamedParameterUse:SellQuoterTest.kt:SellQuoterTest$SlotTake</ID>
-    <ID>UnnamedParameterUse:SellTargetTest.kt:SellTargetTest$remove</ID>
-    <ID>UnnamedParameterUse:SellTotalsOfTest.kt:SellTotalsOfTest$PaidLine</ID>
-    <ID>UnnamedParameterUse:SellTotalsOfTest.kt:SellTotalsOfTest$QuoteLine</ID>
-    <ID>UnnamedParameterUse:SellValueFormat.kt:replace</ID>
-    <ID>UnnamedParameterUse:SellWand.kt:SellWand$WandLimits</ID>
-    <ID>UnnamedParameterUse:Shop.kt:Shop$replace</ID>
-    <ID>UnnamedParameterUse:ShopItemSlot.kt:ShopItemSlot$replace</ID>
-    <ID>UnnamedParameterUse:ShopItemSlot.kt:ShopItemSlot$replaceIn</ID>
-    <ID>UnnamedParameterUse:WandInspector.kt:WandInspector$replace</ID>
-    <ID>UnnamedParameterUse:WandItem.kt:replace</ID>
-    <ID>UnnamedParameterUse:WandItemTest.kt:WandItemTest$renderWandLore</ID>
-    <ID>UnnamedParameterUse:WandLimiter.kt:WandLimiter$PeriodState</ID>
-    <ID>UnnamedParameterUse:WandLimiterTest.kt:WandLimiterTest$WandLimits</ID>
-    <ID>UnnamedParameterUse:WandSeller.kt:WandSeller$replace</ID>
     <ID>UnnecessaryParentheses:ContainerTypes.kt:ContainerTypes$(includeShulkers &amp;&amp; Tag.SHULKER_BOXES.isTagged(material))</ID>
     <ID>UnnecessaryParentheses:DynamicPricer.kt:DynamicPricer$(result == 0.0 &amp;&amp; baseValue != 0.0)</ID>
     <ID>UnnecessaryParentheses:SellQuoter.kt:SellQuoter$(kept.firstOrNull { it.index == take.index }?.amount ?: 0)</ID>

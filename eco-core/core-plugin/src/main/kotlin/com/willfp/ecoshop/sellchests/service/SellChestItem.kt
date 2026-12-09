@@ -24,8 +24,8 @@ class SellChestItem(
         if (type.loreTemplate.isNotEmpty()) {
             stack.fast().setLore(
                 type.loreTemplate.map { line ->
-                    line.replace("%sold_items%", "%,d".format(Locale.ROOT, totals.units))
-                        .replace("%sold_value%", valueFormat.format(totals, null))
+                    line.replace(oldValue = "%sold_items%", newValue = "%,d".format(Locale.ROOT, totals.units))
+                        .replace(oldValue = "%sold_value%", newValue = valueFormat.format(totals, null))
                 }
             )
         }

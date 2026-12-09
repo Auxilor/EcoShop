@@ -37,8 +37,8 @@ class OfflineEarnings(
         if (plugin.configYml.getBoolOrNull("sell-chests.offline-selling.summary-on-join") != false && money > 0) {
             player.sendMessage(
                 plugin.langYml.getMessage("sellchest.offline-summary")
-                    .replace("%price%", NumberUtils.formatWithCommas(money))
-                    .replace("%amount%", units.toString())
+                    .replace(oldValue = "%price%", newValue = NumberUtils.formatWithCommas(money))
+                    .replace(oldValue = "%amount%", newValue = units.toString())
             )
         }
 

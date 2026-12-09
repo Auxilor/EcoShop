@@ -18,7 +18,12 @@ class WandItemTest {
 
     @Test
     fun `lore placeholders render`() {
-        val lore = renderWandLore(listOf("Uses: %uses%/%max_uses%", "x%multiplier%"), 3, 10, 1.5)
+        val lore = renderWandLore(
+            template = listOf("Uses: %uses%/%max_uses%", "x%multiplier%"),
+            uses = 3,
+            maxUses = 10,
+            multiplier = 1.5
+        )
         assertEquals(listOf("Uses: 3/10", "x1.5"), lore)
     }
 
@@ -29,7 +34,14 @@ class WandItemTest {
 
     @Test
     fun `sold stat placeholders render`() {
-        val lore = renderWandLore(listOf("Sold %sold_items% for %sold_value%"), 1, 1, 1.0, soldItems = 12345, soldValue = "$99")
+        val lore = renderWandLore(
+            listOf("Sold %sold_items% for %sold_value%"),
+            1,
+            1,
+            1.0,
+            soldItems = 12345,
+            soldValue = "$99"
+        )
         assertEquals(listOf("Sold 12,345 for $99"), lore)
     }
 }

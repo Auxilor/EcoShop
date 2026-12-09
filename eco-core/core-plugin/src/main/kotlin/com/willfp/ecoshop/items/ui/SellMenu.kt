@@ -34,12 +34,15 @@ class SellMenu(
                     setAmount(stacks)
                     setDisplayName(
                         context.plugin.configYml.getString("sell-more.item-name")
-                            .replace("%stacks%", stacks.toString())
+                            .replace(oldValue = "%stacks%", newValue = stacks.toString())
                     )
                     addLoreLines(
                         context.plugin.langYml.getStrings("confirm-sell-price")
-                            .replaceIn("%price%", item.sellPrice.getDisplay(player, amount * item.sellMultiplier(player)))
-                            .replaceIn("%amount%", amount.toString())
+                            .replaceIn(
+                                token = "%price%",
+                                replacement = item.sellPrice.getDisplay(player, amount * item.sellMultiplier(player))
+                            )
+                            .replaceIn(token = "%amount%", replacement = amount.toString())
                     )
                 }
         }) {
@@ -62,7 +65,7 @@ class SellMenu(
     private val menu = menu(context.plugin.configYml.getGUIRows("sell-menu")) {
         setTitle(
             context.plugin.configYml.getFormattedString("sell-menu.title")
-                .replace("%item%", item.displayName)
+                .replace(oldValue = "%item%", newValue = item.displayName)
         )
 
         allowChangingHeldItem()
@@ -83,8 +86,14 @@ class SellMenu(
 
                         addLoreLines(
                             context.plugin.langYml.getStrings("confirm-sell-price")
-                                .replaceIn("%price%", item.sellPrice.getDisplay(player, amount * item.sellMultiplier(player)))
-                                .replaceIn("%amount%", amount.toString())
+                                .replaceIn(
+                                    token = "%price%",
+                                    replacement = item.sellPrice.getDisplay(
+                                        player,
+                                        amount * item.sellMultiplier(player)
+                                    )
+                                )
+                                .replaceIn(token = "%amount%", replacement = amount.toString())
                         )
                     }
                 }
@@ -121,20 +130,20 @@ class SellMenu(
                         config
                     ) { player ->
                         val maxSellable = min(
-                            context.sales.amountInInventory(item, player),
-                            min(
-                                item.getSellsLeft(player),
-                                item.globalSellLimit - item.sold.global()
+                            a = context.sales.amountInInventory(item, player),
+                            b = min(
+                                a = item.getSellsLeft(player),
+                                b = item.globalSellLimit - item.sold.global()
                             )
                         )
 
                         min(
-                            maxSellable,
-                            item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
+                            a = maxSellable,
+                            b = item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
                         ).coerceAtMost(
                             min(
-                                64,
-                                config.getInt("set")
+                                a = 64,
+                                b = config.getInt("set")
                             )
                         )
                     }
@@ -159,8 +168,8 @@ class SellMenu(
                     confirm.getConfigItem().modify {
                         addLoreLines(
                             context.plugin.langYml.getStrings("confirm-sell-price")
-                                .replaceIn("%price%", price)
-                                .replaceIn("%amount%", amount.toString())
+                                .replaceIn(token = "%price%", replacement = price)
+                                .replaceIn(token = "%amount%", replacement = amount.toString())
                         )
                     }
                 }) {
@@ -199,8 +208,8 @@ class SellMenu(
 
                         sellAllConfig.getConfigItem(
                             lore = sellAllConfig.getStrings("lore").map { line ->
-                                line.replace("%amount%", maxAmount.toString())
-                                    .replace("%price%", priceDisplay)
+                                line.replace(oldValue = "%amount%", newValue = maxAmount.toString())
+                                    .replace(oldValue = "%price%", newValue = priceDisplay)
                             }
                         )
                     }) {

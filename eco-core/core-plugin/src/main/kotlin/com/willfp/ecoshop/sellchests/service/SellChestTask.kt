@@ -57,7 +57,9 @@ class SellChestTask(
             val type = chests.find(chest.typeId)
             if (type == null) {
                 if (warnedTypes.add(chest.typeId)) {
-                    plugin.logger.warning("Sell chest type '${chest.typeId}' no longer exists; those chests will not sell.")
+                    plugin.logger.warning(
+                        "Sell chest type '${chest.typeId}' no longer exists; those chests will not sell."
+                    )
                 }
                 chest.dirty = false
                 continue
@@ -168,8 +170,8 @@ class SellChestTask(
         player.asAudience().sendActionBar(
             StringUtils.toComponent(
                 plugin.langYml.getFormattedString("messages.sellchest.sold")
-                    .replace("%amount%", result.soldUnits.toString())
-                    .replace("%price%", messages.display(result, player))
+                    .replace(oldValue = "%amount%", newValue = result.soldUnits.toString())
+                    .replace(oldValue = "%price%", newValue = messages.display(result, player))
             )
         )
     }

@@ -66,7 +66,13 @@ class SellEngine(
                     val applied = if (request.applyEventMultiplier) eventMultiplier else 1.0
                     val multiplier = line.priceMultiplier * applied
                     candidate.giveSellPayout(player, multiplier)
-                    PaidLine(candidate, line.units, multiplier, line.economyValue?.times(applied), line.baseValue * multiplier)
+                    PaidLine(
+                        candidate = candidate,
+                        units = line.units,
+                        multiplier = multiplier,
+                        economyValue = line.economyValue?.times(applied),
+                        value = line.baseValue * multiplier
+                    )
                 }
 
                 is Seller.Offline -> {
@@ -75,12 +81,18 @@ class SellEngine(
                         failed += line
                         continue
                     }
-                    PaidLine(candidate, line.units, line.priceMultiplier, value, value)
+                    PaidLine(
+                        candidate = candidate,
+                        units = line.units,
+                        multiplier = line.priceMultiplier,
+                        economyValue = value,
+                        value = value
+                    )
                 }
             }
 
             for (take in line.takes) {
-                request.target.remove(take.index, take.amount)
+                request.target.remove(index = take.index, amount = take.amount)
             }
 
             candidate.recordSell(seller.owner, line.units, request.bypass)
@@ -91,11 +103,11 @@ class SellEngine(
 
             log(
                 SellLogEntry(
-                    seller.owner.name ?: seller.owner.uniqueId.toString(),
-                    candidate.id,
-                    line.units,
-                    paidLine.value,
-                    request.source
+                    playerName = seller.owner.name ?: seller.owner.uniqueId.toString(),
+                    itemId = candidate.id,
+                    units = line.units,
+                    value = paidLine.value,
+                    source = request.source
                 )
             )
 

@@ -43,7 +43,7 @@ class SellQuoter(
             val take = minOf(stack.amount.toLong(), playerLeft, globalLeft, itemsLeft).coerceAtLeast(0).toInt()
 
             if (take < stack.amount) {
-                val limiting = minOf(playerLeft, globalLeft, itemsLeft)
+                val limiting = minOf(a = playerLeft, b = globalLeft, c = itemsLeft)
                 val reason = when (limiting) {
                     playerLeft -> UnsoldReason.PLAYER_LIMIT
                     globalLeft -> UnsoldReason.GLOBAL_LIMIT
@@ -71,7 +71,14 @@ class SellQuoter(
             val requested = requestedTakes.sumOf { it.amount }
 
             val dynamic = if (request.bypass.dynamicPricing) null else candidate.sellDynamicConfig
-            val priced = price(candidate, dynamic, base, multiplier, requested, if (economy) valueLeft else Double.MAX_VALUE)
+            val priced = price(
+                candidate,
+                dynamic,
+                base,
+                multiplier,
+                requested,
+                if (economy) valueLeft else Double.MAX_VALUE
+            )
 
             val kept = trimTakes(requestedTakes, priced.units)
             if (priced.units < requested) {
@@ -90,7 +97,14 @@ class SellQuoter(
                 valueLeft -= economyValue
             }
 
-            lines += QuoteLine(candidate, kept, priced.units, base, priced.multiplier, economyValue)
+            lines += QuoteLine(
+                candidate = candidate,
+                takes = kept,
+                units = priced.units,
+                baseValue = base,
+                priceMultiplier = priced.multiplier,
+                economyValue = economyValue
+            )
         }
 
         return SellQuote(request, lines, unsold.sortedBy { it.index })
@@ -105,18 +119,23 @@ class SellQuoter(
         val seller = request.seller
         return when {
             candidate == null -> UnsoldReason.NOT_IN_SHOP
-            !candidate.isSellable || candidate.sellPrice == null || !candidate.matchesForSale(stack) -> UnsoldReason.NOT_SELLABLE
+            !candidate.isSellable || candidate.sellPrice == null || !candidate.matchesForSale(stack) ->
+                UnsoldReason.NOT_SELLABLE
             !request.filter.allows(candidate, stack) -> UnsoldReason.FILTERED
             seller is Seller.Offline && !seller.isEligible(candidate) -> UnsoldReason.OFFLINE_INELIGIBLE
-            player != null && request.checkPermissions && !candidate.hasSellPermission(player) -> UnsoldReason.NO_PERMISSION
-            player != null && request.checkConditions && !candidate.sellConditionsMet(player) -> UnsoldReason.MISSING_REQUIREMENTS
+            player != null && request.checkPermissions && !candidate.hasSellPermission(player) ->
+                UnsoldReason.NO_PERMISSION
+            player != null && request.checkConditions && !candidate.sellConditionsMet(player) ->
+                UnsoldReason.MISSING_REQUIREMENTS
             else -> null
         }
     }
 
     private data class Priced(val units: Int, val multiplier: Double)
 
-    /** Chunked dynamic pricing, stopping early if [valueBudget] would be exceeded. [dynamic] null means flat base price. */
+    /**
+     * Chunked dynamic pricing, stopping early if [valueBudget] would be exceeded. [dynamic] null means flat base price.
+     */
     private fun price(
         candidate: SellCandidate,
         dynamic: PriceDynamicConfig?,
@@ -134,7 +153,7 @@ class SellQuoter(
         var budget = valueBudget
 
         while (sold < units) {
-            var n = minOf(size, units - sold)
+            var n = minOf(a = size, b = units - sold)
             val factor = pricer.factor(dynamic, base, buys, startSells + sold, candidate.id)
             val unitValue = base * factor * multiplier
 
@@ -158,7 +177,7 @@ class SellQuoter(
         val result = mutableListOf<SlotTake>()
         for (take in takes) {
             if (left <= 0) break
-            val amount = minOf(take.amount, left)
+            val amount = minOf(a = take.amount, b = left)
             result += SlotTake(take.index, amount)
             left -= amount
         }

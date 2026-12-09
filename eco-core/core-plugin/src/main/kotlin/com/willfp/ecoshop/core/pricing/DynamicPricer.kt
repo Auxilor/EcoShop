@@ -15,9 +15,9 @@ class DynamicPricer(
 
         val result = evaluator(
             formula
-                .replace("%base_price%", baseValue.toString())
-                .replace("%buys%", buys.toString())
-                .replace("%sells%", sells.toString())
+                .replace(oldValue = "%base_price%", newValue = baseValue.toString())
+                .replace(oldValue = "%buys%", newValue = buys.toString())
+                .replace(oldValue = "%sells%", newValue = sells.toString())
         )
 
         if (result.isNaN() || result.isInfinite() || (result == 0.0 && baseValue != 0.0)) {
@@ -28,8 +28,8 @@ class DynamicPricer(
         }
 
         val clamped = result.coerceIn(
-            minOf(baseValue * config.maxDecrease, baseValue * config.maxIncrease),
-            maxOf(baseValue * config.maxDecrease, baseValue * config.maxIncrease)
+            minimumValue = minOf(a = baseValue * config.maxDecrease, b = baseValue * config.maxIncrease),
+            maximumValue = maxOf(a = baseValue * config.maxDecrease, b = baseValue * config.maxIncrease)
         )
         return Math.round(clamped * 100) / 100.0
     }

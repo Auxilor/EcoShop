@@ -22,8 +22,8 @@ class EffectOpenShop(
 
     override val arguments = arguments {
         require(
-            "shop",
-            "You must specify the shop ID!",
+            name = "shop",
+            message = "You must specify the shop ID!",
             description = "The ID of the shop to open for the player.",
             type = ArgType.STRING
         )

@@ -30,7 +30,13 @@ class WandSeller(
     private val text: ShopText
 ) {
     /** Returns true if anything was sold. */
-    fun use(player: Player, block: Block, container: Container, profile: WandProfile, consumeFromHand: Boolean): Boolean {
+    fun use(
+        player: Player,
+        block: Block,
+        container: Container,
+        profile: WandProfile,
+        consumeFromHand: Boolean
+    ): Boolean {
         if (!player.hasPermission("ecoshop.sellwand.use")) {
             player.sendMessage(plugin.langYml.getMessage("sellwand.no-permission"))
             return false
@@ -56,7 +62,7 @@ class WandSeller(
                 is LimitCheck.OnCooldown -> {
                     player.sendMessage(
                         plugin.langYml.getMessage("sellwand.on-cooldown")
-                            .replace("%time%", ((check.remainingMillis + 999) / 1000).toString())
+                            .replace(oldValue = "%time%", newValue = ((check.remainingMillis + 999) / 1000).toString())
                     )
                     return false
                 }
@@ -64,7 +70,10 @@ class WandSeller(
                 is LimitCheck.PeriodExhausted -> {
                     player.sendMessage(
                         plugin.langYml.getMessage("sellwand.period-limit")
-                            .replace("%time%", formatCompactDuration(check.resetsInSeconds.toLong()))
+                            .replace(
+                                oldValue = "%time%",
+                                newValue = formatCompactDuration(check.resetsInSeconds.toLong())
+                            )
                     )
                     return false
                 }
@@ -102,9 +111,9 @@ class WandSeller(
 
         player.sendMessage(
             plugin.langYml.getMessage("sellwand.sold")
-                .replace("%amount%", result.soldUnits.toString())
-                .replace("%price%", messages.display(result, player))
-                .replace("%uses%", text.count(usesAfter))
+                .replace(oldValue = "%amount%", newValue = result.soldUnits.toString())
+                .replace(oldValue = "%price%", newValue = messages.display(result, player))
+                .replace(oldValue = "%uses%", newValue = text.count(usesAfter))
         )
 
         return true

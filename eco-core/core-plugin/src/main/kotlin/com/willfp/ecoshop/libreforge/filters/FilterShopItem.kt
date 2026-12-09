@@ -8,7 +8,8 @@ import wiki.ecohub.rules.filter.Filter
 import wiki.ecohub.rules.trigger.TriggerData
 
 object FilterShopItem : Filter<NoCompileData, Collection<String>>("shop_item") {
-    override val description = "Matches when the shop item involved in the triggering purchase or sale is one of the given shop item IDs."
+    override val description =
+        "Matches when the shop item involved in the triggering purchase or sale is one of the given shop item IDs."
 
     override val categories = setOf("inventory")
 

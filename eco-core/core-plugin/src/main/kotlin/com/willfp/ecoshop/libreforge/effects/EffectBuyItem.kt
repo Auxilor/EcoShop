@@ -25,7 +25,7 @@ class EffectBuyItem(
     override val categories = setOf("economy")
 
     override val additionalInfo = listOf(
-        "Fails silently if the player cannot afford the item or has reached its purchase limits, unless bypass-limits is true."
+        "Fails silently if the player can't afford the item or is at its purchase limits, unless bypass-limits is true."
     )
 
     override val parameters = setOf(
@@ -34,14 +34,14 @@ class EffectBuyItem(
 
     override val arguments = arguments {
         require(
-            "item",
-            "You must specify the shop item ID!",
+            name = "item",
+            message = "You must specify the shop item ID!",
             description = "The ID of the shop item to buy.",
             type = ArgType.STRING
         )
         require(
-            "type",
-            "You must specify the buy type (buy or alt_buy)!",
+            name = "type",
+            message = "You must specify the buy type (buy or alt_buy)!",
             description = "Which price to buy the item with.",
             type = ArgType.STRING,
             choices = listOf("buy", "alt_buy")
@@ -66,7 +66,8 @@ class EffectBuyItem(
         )
         optional(
             "bypass-limits",
-            description = "If true, ignores purchase limits and affordability checks, only requiring that the buy type has a price configured.",
+            description =
+                "If true, ignores purchase limits and affordability, only requiring a price for the buy type.",
             type = ArgType.BOOLEAN,
             default = "false"
         )

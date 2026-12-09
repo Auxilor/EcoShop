@@ -25,7 +25,7 @@ class MoreMenu(
     private val menu = menu(plugin.configYml.getGUIRows("$key-more")) {
         setTitle(
             plugin.configYml.getFormattedString("$key-more.title")
-                .replace("%item%", item.displayName)
+                .replace(oldValue = "%item%", newValue = item.displayName)
         )
 
         allowChangingHeldItem()

@@ -59,7 +59,10 @@ class SellChestListener(
         if (!canPlaceChest(chests.limits.count(player), limit)) {
             event.isCancelled = true
             player.sendMessage(
-                plugin.langYml.getMessage("sellchest.limit-reached").replace("%limit%", limit.toString())
+                plugin.langYml.getMessage("sellchest.limit-reached").replace(
+                    oldValue = "%limit%",
+                    newValue = limit.toString()
+                )
             )
         }
     }
@@ -104,7 +107,10 @@ class SellChestListener(
             event.isCancelled = true
             event.player.sendMessage(
                 plugin.langYml.getMessage("sellchest.not-owner")
-                    .replace("%owner%", PlayerUtils.getSavedDisplayName(Bukkit.getOfflinePlayer(info.owner)))
+                    .replace(
+                        oldValue = "%owner%",
+                        newValue = PlayerUtils.getSavedDisplayName(Bukkit.getOfflinePlayer(info.owner))
+                    )
             )
         }
     }
@@ -162,7 +168,10 @@ class SellChestListener(
             event.isCancelled = true
             player.sendMessage(
                 plugin.langYml.getMessage("sellchest.not-owner")
-                    .replace("%owner%", PlayerUtils.getSavedDisplayName(Bukkit.getOfflinePlayer(info.owner)))
+                    .replace(
+                        oldValue = "%owner%",
+                        newValue = PlayerUtils.getSavedDisplayName(Bukkit.getOfflinePlayer(info.owner))
+                    )
             )
         }
     }

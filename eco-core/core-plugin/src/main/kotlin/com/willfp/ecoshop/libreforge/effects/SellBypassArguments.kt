@@ -8,7 +8,8 @@ import wiki.ecohub.core.registry.NoCompileData
 object SellBypassArguments : Compilable<NoCompileData>() {
     override val id = "sell_bypass"
 
-    override val description = "Shop checks a sale skips. A bypassed check is ignored, and the sale doesn't count towards it."
+    override val description =
+        "Shop checks a sale skips. A bypassed check is ignored, and the sale doesn't count towards it."
 
     override val arguments = arguments {
         optional(
