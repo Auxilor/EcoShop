@@ -1,28 +1,22 @@
 package com.willfp.ecoshop.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecoshop.plugin
-import org.bukkit.command.CommandSender
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandEcoShop : PluginCommand(
-    plugin,
-    "ecoshop",
-    "ecoshop.command.ecoshop",
-    false
-) {
-    init {
-        this.addSubcommand(CommandReload)
-            .addSubcommand(CommandResetBuys)
-            .addSubcommand(CommandResetSells)
-            .addSubcommand(CommandResetDynamicPricing)
-            .addSubcommand(CommandRotate)
-            .addSubcommand(CommandHistory)
-            .addSubcommand(CommandGiveWand)
-            .addSubcommand(CommandGiveSellChest)
-            .addSubcommand(CommandSellChestCount)
+internal fun EcoPlugin.ecoShopCommand(services: CommandServices) =
+    command(name = "ecoshop", permission = "ecoshop.command.ecoshop") {
+        reloadSubcommand(
+            "ecoshop.command.reload",
+            "shops" to { services.shops.all().size },
+            "categories" to { services.shops.categories.all().size }
+        )
+        resetCountsCommand(ResetKind.BUYS, services.items)
+        resetCountsCommand(ResetKind.SELLS, services.items)
+        resetDynamicPricingCommand(services.items)
+        rotateCommand(services.shops)
+        historyCommand(services.history)
+        giveWandCommand(services.wands)
+        giveSellChestCommand(services.chests)
+        sellChestCountCommand(services.chests)
     }
-
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(plugin.langYml.getMessage("invalid-command"))
-    }
-}

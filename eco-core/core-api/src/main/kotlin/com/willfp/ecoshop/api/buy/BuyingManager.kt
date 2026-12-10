@@ -1,0 +1,21 @@
+package com.willfp.ecoshop.api.buy
+
+import com.willfp.ecoshop.api.item.BuyStatus
+import com.willfp.ecoshop.api.item.BuyType
+import com.willfp.ecoshop.api.item.ShopItem
+import org.bukkit.entity.Player
+
+/** Buying shop items. [amount] counts purchases, each giving the item's `buyAmount`. */
+interface BuyingManager {
+    /** If [player] can buy [item] [amount] times with the [type] price, and why not when they cannot. */
+    fun getBuyStatus(player: Player, item: ShopItem, amount: Int, type: BuyType): BuyStatus
+
+    /**
+     * [player] buys [item] [amount] times with the [type] price, as the `buy_item` effect does:
+     * checks the status, fires `EcoShopBuyEvent`, charges the price, gives the item, runs the buy
+     * effects and counts the purchase towards the limits.
+     *
+     * @return False, with nothing bought, when the status is not [BuyStatus.ALLOW] or the item is not loaded.
+     */
+    fun buy(player: Player, item: ShopItem, amount: Int, type: BuyType): Boolean
+}
