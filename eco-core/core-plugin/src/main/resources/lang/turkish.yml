@@ -33,7 +33,6 @@ messages:
   reset-dynamic-pricing: "&f&r%item%&f için dinamik fiyatlar sıfırlandı!"
   reset-dynamic-pricing-batch: "&f&r%items%&f eşya için dinamik fiyatlar sıfırlandı."
   invalid-amount: "&cGeçersiz miktar!"
-  max-purchase-amount-exceeded: "&cBir eşyadan tek seferde %maxAmount% taneden fazla alamazsın!"
 
   sell-status:
     cannot-sell: "&cBu eşya satılamaz!"
@@ -59,7 +58,6 @@ messages:
   sold-item: "&f%amount%x&r %item%&r&f, %price%&r&f karşılığında satıldı!"
   sold-multiple: "&f%amount% eşya %price%&r&f karşılığında satıldı!"
 
-  must-specify-sell-type: "&cSatış türünü belirtmelisin! (hand/all/handall)"
   invalid-sell-type: "&cGeçersiz satış türü! (hand/all/handall)"
 
   not-sellable: "&cBu eşyayı satamazsın!"

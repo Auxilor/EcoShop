@@ -33,7 +33,6 @@ messages:
   reset-dynamic-pricing: "&fДинамические цены для &r%item%&f сброшены!"
   reset-dynamic-pricing-batch: "&fДинамические цены сброшены для предметов: &r%items%&f."
   invalid-amount: "&cНеверное количество!"
-  max-purchase-amount-exceeded: "&cНельзя купить больше %maxAmount% шт. предмета за раз!"
 
   sell-status:
     cannot-sell: "&cЭтот предмет нельзя продать!"
@@ -59,7 +58,6 @@ messages:
   sold-item: "&fТы продал %amount%x&r %item%&r&f за %price%&r&f!"
   sold-multiple: "&fТы продал предметы (%amount%) за %price%&r&f!"
 
-  must-specify-sell-type: "&cУкажи тип продажи! (hand/all/handall)"
   invalid-sell-type: "&cНеверный тип продажи! (hand/all/handall)"
 
   not-sellable: "&cТы не можешь продать этот предмет!"

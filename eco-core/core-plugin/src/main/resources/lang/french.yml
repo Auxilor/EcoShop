@@ -33,7 +33,6 @@ messages:
   reset-dynamic-pricing: "&fPrix dynamiques réinitialisés pour &r%item%&f !"
   reset-dynamic-pricing-batch: "&fPrix dynamiques réinitialisés pour &r%items%&f objet(s)."
   invalid-amount: "&cQuantité invalide !"
-  max-purchase-amount-exceeded: "&cTu ne peux pas acheter plus de %maxAmount% d'un objet à la fois !"
 
   sell-status:
     cannot-sell: "&cCet objet ne peut pas être vendu !"
@@ -59,7 +58,6 @@ messages:
   sold-item: "&fTu as vendu %amount%x&r %item%&r&f pour %price%&r&f !"
   sold-multiple: "&fTu as vendu %amount% objets pour %price%&r&f !"
 
-  must-specify-sell-type: "&cTu dois indiquer le type de vente ! (hand/all/handall)"
   invalid-sell-type: "&cType de vente invalide ! (hand/all/handall)"
 
   not-sellable: "&cTu ne peux pas vendre cet objet !"

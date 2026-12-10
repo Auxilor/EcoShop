@@ -33,7 +33,6 @@ messages:
   reset-dynamic-pricing: "&f已重置 &r%item%&f 的动态价格！"
   reset-dynamic-pricing-batch: "&f已重置 &r%items%&f 个物品的动态价格。"
   invalid-amount: "&c无效的数量！"
-  max-purchase-amount-exceeded: "&c一次最多只能购买 %maxAmount% 个同一物品！"
 
   sell-status:
     cannot-sell: "&c此物品无法出售！"
@@ -59,7 +58,6 @@ messages:
   sold-item: "&f你以 %price%&r&f 出售了 %amount%x&r %item%&r&f！"
   sold-multiple: "&f你以 %price%&r&f 出售了 %amount% 个物品！"
 
-  must-specify-sell-type: "&c你必须指定出售类型！(hand/all/handall)"
   invalid-sell-type: "&c无效的出售类型！(hand/all/handall)"
 
   not-sellable: "&c你无法出售此物品！"
