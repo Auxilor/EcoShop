@@ -4,6 +4,7 @@ import com.willfp.ecoshop.api.item.ShopItem
 
 /** A category from `categories/<id>.yml`. */
 interface ShopCategory {
+    /** The category's id: the config file name. */
     val id: String
 
     /** Every item in the category, rotating or not. */

@@ -10,6 +10,7 @@ interface SellChestsManager {
     /** Every loaded sell chest type, sorted by id. */
     fun getTypes(): Collection<SellChestType>
 
+    /** The loaded sell chest type with [id], or null when there is none. */
     fun getType(id: String): SellChestType?
 
     /** The type [itemStack] is the chest item of, or null when it is not one of a loaded type. */

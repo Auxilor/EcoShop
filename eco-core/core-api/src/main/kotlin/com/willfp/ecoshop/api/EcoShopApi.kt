@@ -28,7 +28,14 @@ interface EcoShopApi {
     /** Sell chest types, chest items and players' placed chests: `/ecoshop givesellchest`. */
     val chests: SellChestsManager
 
+    /** Looks up the registered API. */
     companion object {
+        /**
+         * Gets the API from Bukkit's services manager.
+         *
+         * @return The API.
+         * @throws IllegalStateException When EcoShop is not enabled.
+         */
         @JvmStatic
         fun get(): EcoShopApi =
             Bukkit.getServicesManager().load(EcoShopApi::class.java) ?: error("EcoShop is not enabled")

@@ -10,7 +10,9 @@ import org.bukkit.event.player.PlayerEvent
 abstract class EcoShopBuyEvent(
     player: Player,
     override val shopItem: ShopItem,
+    /** Which price is paid: `buy` or `alt-buy`. */
     val buyType: BuyType,
+    /** How many times the item is bought. */
     val amount: Int
 ) : PlayerEvent(player), ShopEvent {
     /** The value of the price for one buy, before dynamic pricing. */
@@ -21,7 +23,9 @@ abstract class EcoShopBuyEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

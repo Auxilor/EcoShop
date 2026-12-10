@@ -7,6 +7,7 @@ interface SellWandsManager {
     /** Every loaded wand type, sorted by id. */
     fun getWands(): Collection<SellWand>
 
+    /** The loaded wand type with [id], or null when there is none. */
     fun getWand(id: String): SellWand?
 
     /** The wand type [itemStack] is a wand of, or null when it is not a wand of a loaded type. */

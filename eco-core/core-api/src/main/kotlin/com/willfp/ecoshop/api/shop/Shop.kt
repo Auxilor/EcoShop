@@ -2,6 +2,7 @@ package com.willfp.ecoshop.api.shop
 
 /** A shop from `shops/<id>.yml`. */
 interface Shop {
+    /** The shop's id: the config file name. */
     val id: String
 
     /** The command that opens the shop: `command`. */

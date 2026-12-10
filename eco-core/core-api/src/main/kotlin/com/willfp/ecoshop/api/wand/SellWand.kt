@@ -2,6 +2,7 @@ package com.willfp.ecoshop.api.wand
 
 /** A sell wand type from `sellwands/<id>.yml`. */
 interface SellWand {
+    /** The wand type's id: the config file name. */
     val id: String
 
     /** The `name`, with colour codes, or the id when it has none. */

@@ -2,6 +2,7 @@ package com.willfp.ecoshop.api.item
 
 /** An item in a category's `items` list. A limit of [UNLIMITED] means no limit. */
 interface ShopItem {
+    /** The item's id. */
     val id: String
 
     /** The `name`, or the display item's name, with colour codes. */
@@ -31,6 +32,7 @@ interface ShopItem {
     /** How many the whole server can sell: `sell.global-limit`. */
     val globalSellLimit: Int
 
+    /** Holds [UNLIMITED]. */
     companion object {
         /** The limit of an item with no limit. */
         const val UNLIMITED: Int = Int.MAX_VALUE

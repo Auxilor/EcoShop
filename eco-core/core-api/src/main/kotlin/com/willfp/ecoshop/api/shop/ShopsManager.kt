@@ -7,11 +7,13 @@ interface ShopsManager {
     /** Every loaded shop, sorted by id. */
     fun getShops(): Collection<Shop>
 
+    /** The loaded shop with [id], or null when there is none. */
     fun getShop(id: String): Shop?
 
     /** Every loaded category, sorted by id. */
     fun getCategories(): Collection<ShopCategory>
 
+    /** The loaded category with [id], or null when there is none. */
     fun getCategory(id: String): ShopCategory?
 
     /**

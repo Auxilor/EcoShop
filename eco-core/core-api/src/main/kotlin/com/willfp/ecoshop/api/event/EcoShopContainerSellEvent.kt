@@ -14,10 +14,15 @@ import org.bukkit.event.HandlerList
  * [actor] is null when the owner is offline. Cancelling it sells nothing.
  */
 class EcoShopContainerSellEvent(
+    /** The player who owns the container and is paid. */
     val owner: OfflinePlayer,
+    /** The online player who triggered the sale, or null when the owner is offline. */
     val actor: Player?,
+    /** What sold the container: a wand, the effect or a sell chest. */
     val source: SellSource,
+    /** Where the container is. */
     val location: Location,
+    /** One line per shop item being sold. */
     val lines: List<ContainerSaleLine>
 ) : Event(), Cancellable {
     private var cancelled = false
@@ -30,7 +35,9 @@ class EcoShopContainerSellEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

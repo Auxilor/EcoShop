@@ -11,8 +11,11 @@ import org.bukkit.inventory.ItemStack
 abstract class EcoShopSellEvent(
     player: Player,
     override val shopItem: ShopItem,
+    /** The item stack being sold. */
     val item: ItemStack,
+    /** How many units are sold. */
     val amount: Int,
+    /** Where the sale came from. */
     val source: SellSource
 ) : PlayerEvent(player), ShopEvent {
     /** The payout multiplier. Wand and chest settings may ignore it. */
@@ -23,7 +26,9 @@ abstract class EcoShopSellEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

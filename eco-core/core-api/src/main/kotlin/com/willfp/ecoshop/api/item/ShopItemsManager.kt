@@ -8,6 +8,7 @@ interface ShopItemsManager {
     /** Every loaded shop item, sorted by id. */
     fun getItems(): Collection<ShopItem>
 
+    /** The loaded shop item with [id], or null when there is none. */
     fun getItem(id: String): ShopItem?
 
     /** The shop item whose item [itemStack] matches, or null when it matches none. */
