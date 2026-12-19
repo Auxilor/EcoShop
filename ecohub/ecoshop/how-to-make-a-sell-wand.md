@@ -224,7 +224,7 @@ inspect:
     - "&7%unsold% stacks can't be sold"
 ```
 
-`message` sends the `sellwand.inspect` message from `lang.yml`, and `hologram` shows `lines` above the container, visible only to that player. The previewed price doesn't include boosters, since those are only applied when the sale happens.
+`message` sends the `sellwand.inspect` message from your language file, and `hologram` shows `lines` above the container, visible only to that player. The previewed price doesn't include boosters, since those are only applied when the sale happens.
 
 ## Internal placeholders
 

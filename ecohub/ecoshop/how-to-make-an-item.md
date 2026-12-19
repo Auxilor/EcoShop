@@ -93,12 +93,15 @@ The icon is whatever `item:` resolves to, but you can override its name and lore
     page: 1
     show-quick-buy-sell: false # Optional; hides the default quick buy/sell lore.
     display: # Optional; change the shown icon without changing the purchased item.
-      item: diamond name:"&bSpecial Diamond"
+      item: diamond
+      name: "&bSpecial Diamond"
       lore:
         - "&7A very special diamond!"
       bottom-lore: # Lore under the price, rendered per player, so placeholders work.
         - "&7You have bought &e%playerbuys%&7 of these!"
 ```
+
+The older form with the name inline in the item (`item: diamond name:"&bSpecial Diamond"`) still works.
 
 #### `sold-out-item`
 
@@ -165,7 +168,7 @@ buy:
 
 #### `max-at-once`
 
-Caps how many a player can buy in one go, and removes the multi-buy GUI. Defaults to unlimited. Buying more than this at once (for example a quick-buy `amount` above it, or a `buy_item` effect) is refused with `buy-status.too-many-at-once` from `lang.yml`.
+Caps how many a player can buy in one go, and removes the multi-buy GUI. Defaults to unlimited. Buying more than this at once (for example a quick-buy `amount` above it, or a `buy_item` effect) is refused with `buy-status.too-many-at-once` from your language file.
 
 ```yaml
 buy:
@@ -290,7 +293,8 @@ Effects run extra behaviour on a trade, and conditions gate whether the trade is
         message: "&f%player% sold %item% for &b%value%❖&f!"
   gui:
     display: # Required for effect-only items, since there is no item icon.
-      item: diamond_chestplate name:"&fIron Rank"
+      item: diamond_chestplate
+      name: "&fIron Rank"
       lore:
         - "&fGrants the Iron rank."
     row: 3
