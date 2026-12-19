@@ -3,7 +3,7 @@
   "findings": [
     {
       "code": "U003",
-      "path": "eco-core/core-api/src/main/kotlin/com/willfp/ecoshop/api/event/EcoShopContainerSellEvent.kt",
+      "path": "eco-core/core-api/src/main/kotlin/wiki/ecohub/ecoshop/api/event/EcoShopContainerSellEvent.kt",
       "message": "Unused property `actor`"
     }
   ]
