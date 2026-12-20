@@ -20,7 +20,7 @@ A **sell chest** is a placeable chest that automatically sells its contents at s
 
 ## Naming and IDs
 
-The file name without `.yml` is the sell chest's ID. This is what `/ecoshop givesellchest` references. Every sell chest is also a custom item with the ID `ecoshop:sellchest_<id>`, so you can sell it in a shop, use it in recipes, or give it with effects. The `item` uses the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system) format, so you can use vanilla items, custom items, and modifiers.
+The file name without `.yml` is the sell chest's ID. This is what `/ecoshop givesellchest` references. Every sell chest is also a custom item with the ID `ecoshop:sellchest_<id>`, so you can sell it in a shop, use it in recipes, or give it with effects. The `item` uses the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) format, so you can use vanilla items, custom items, and modifiers.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the sell chest will not load.
@@ -47,7 +47,7 @@ block: chest # The placed block: chest, trapped_chest, or barrel.
 
 # === Selling: when and how it sells ===
 sell-interval: 100 # Ticks between sales.
-overflow: keep # keep or stop; what happens when unsellable items are left inside.
+overflow: keep # keep or stop. What happens when unsellable items are left inside.
 notify: true # If the owner gets an actionbar summary of sales.
 
 # === Filters: what the sell chest sells ===
@@ -97,7 +97,7 @@ How often the sell chest sells, what happens to items it can't sell, and whether
 
 ```yaml
 sell-interval: 100 # Ticks between sales.
-overflow: keep # keep or stop; what happens when unsellable items are left inside.
+overflow: keep # keep or stop. What happens when unsellable items are left inside.
 notify: true # If the owner gets an actionbar summary of sales.
 ```
 

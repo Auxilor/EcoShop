@@ -3,7 +3,7 @@ title: "How to Make an Item"
 sidebar_position: 3
 ---
 
-An **item** is a single entry in a category's `items` list, the thing a player actually buys or sells. It carries a **buy** price, a **sell** price, or both, a **display** in the menu, and optional **effects** that run on purchase. Items can be physical items, commands, or pure effects, with per-player and server-wide limits. This page covers writing one.
+An **item** is a single entry in a category's `items` list, the thing a player actually buys or sells. It carries a **buy** price, a **sell** price, or both, a **display** in the menu, and optional **effects** that run on purchase. Items can be physical items, commands, or pure effects, with per-player and server-wide limits. This page covers making one from scratch.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ An **item** is a single entry in a category's `items` list, the thing a player a
 
 ## Naming and IDs
 
-Unlike shops and categories, an item's ID is the `id:` field you set, not a file name. That ID is what commands and placeholders use, so keep it unique within the category. The `item:` field uses the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system) syntax.
+Unlike shops and categories, an item's ID is the `id:` field you set, not a file name. That ID is what commands and placeholders use, so keep it unique across all categories: items from every category share one list, and a duplicate ID replaces the earlier item and shares its buy and sell counts. The `item:` field uses the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) syntax.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the item will not load.
@@ -29,7 +29,7 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 
 ## The structure of an item
 
-An item is made of four parts:
+An item is made of five parts:
 
 | Part | What it controls |
 | --- | --- |
@@ -44,8 +44,8 @@ Here is a complete item with the common parts in place:
 ```yaml
 # === Display: the icon and name in the menu ===
 - id: enchanted_diamond # Internal ID, used in commands and placeholders, never shown to players.
-  item: ecoitems:enchanted_diamond # The item bought or sold; uses Item Lookup System syntax.
-  name: "&bEnchanted Diamond" # Optional; overrides the icon's name in the menu.
+  item: ecoitems:enchanted_diamond # The item bought or sold. Uses Item Lookup System syntax.
+  name: "&bEnchanted Diamond" # Optional. Overrides the icon's name in the menu.
   gui:
     row: 3 # Row in the menu (1-6).
     column: 4 # Column in the menu (1-9).
@@ -53,13 +53,13 @@ Here is a complete item with the common parts in place:
 
   # === Buying: price and limits to purchase ===
   buy:
-    type: coins # Currency type; see the prices system.
-    value: 500 # Price; can be a plain number or an expression.
+    type: coins # Currency type. See the prices system.
+    value: 500 # Price. Can be a plain number or an expression.
     display: "$%value%" # How the price renders in the menu.
-    amount: 8 # Optional; default buy amount, defaults to 1.
-    max-at-once: 16 # Optional; cap per purchase, removes the multi-buy GUI.
-    limit: 10 # Optional; max times each player can buy, defaults to unlimited.
-    global-limit: 100000 # Optional; max buys across all players, defaults to unlimited.
+    amount: 8 # Optional. Default buy amount, defaults to 1.
+    max-at-once: 16 # Optional. Cap per purchase, removes the multi-buy GUI.
+    limit: 10 # Optional. Max times each player can buy, defaults to unlimited.
+    global-limit: 100000 # Optional. Max buys across all players, defaults to unlimited.
   alt-buy: # Optional second currency the player can choose instead.
     type: crystals
     value: 65
@@ -70,10 +70,10 @@ Here is a complete item with the common parts in place:
     type: coins
     value: 100
     display: "$%value%"
-    limit: 256 # Optional; max times each player can sell.
+    limit: 256 # Optional. Max times each player can sell.
 
   # === Effects and conditions: extra behaviour ===
-  buy-effects: # Optional; run on purchase, with or without a physical item.
+  buy-effects: # Optional. Run on purchase, with or without a physical item. effects also works as the key.
     - id: run_command
       args:
         command: "lp user %player% parent set iron"
@@ -86,13 +86,13 @@ The icon is whatever `item:` resolves to, but you can override its name and lore
 ```yaml
 - id: cooked_mutton
   item: cooked_mutton # What the player actually gets.
-  name: "&6&lMutton Chop" # Optional; overrides only the menu name.
+  name: "&6&lMutton Chop" # Optional. Overrides only the menu name.
   gui:
     row: 1
     column: 4
     page: 1
-    show-quick-buy-sell: false # Optional; hides the default quick buy/sell lore.
-    display: # Optional; change the shown icon without changing the purchased item.
+    show-quick-buy-sell: false # Optional. Hides the default quick buy/sell lore.
+    display: # Optional. Change the shown icon without changing the purchased item.
       item: diamond name:"&bSpecial Diamond"
       lore:
         - "&7A very special diamond!"
@@ -116,13 +116,13 @@ The `buy` block sets the price. Only `type`, `value`, and `display` are required
 
 ```yaml
 buy:
-  type: coins # Currency; see the prices system.
-  value: 500 - (%player_rank% * 25) # Price; expressions are allowed.
+  type: coins # Currency. See the prices system.
+  value: 500 - (%player_rank% * 25) # Price. Expressions are allowed.
   display: "$%value%" # How the price renders in the menu.
 ```
 
 :::info Values are expressions
-`value` and `require` are evaluated as math, so you can use placeholders and arithmetic, e.g. `500 - (%player_rank% * 25)`. See the [Math](https://plugins.auxilor.io/all-plugins/math) and [Prices](https://plugins.auxilor.io/all-plugins/prices) guides.
+`value` is evaluated as math, so you can use placeholders and arithmetic, e.g. `500 - (%player_rank% * 25)`. See the [Math](https://hub.auxilor.io/wiki/eco/math) and [Prices](https://hub.auxilor.io/wiki/eco/the-price-lookup-system) guides.
 :::
 
 #### `alt-buy`
@@ -188,15 +188,6 @@ The maximum number of times all players combined may buy this item. Defaults to 
 ```yaml
 buy:
   global-limit: 1
-```
-
-#### `require`
-
-A math expression that must hold true for the player to buy. Defaults to always allowed.
-
-```yaml
-buy:
-  require: "%player_level% >= 10"
 ```
 
 #### `conditions`
@@ -280,11 +271,11 @@ Effects run extra behaviour on a trade, and conditions gate whether the trade is
 
 ```yaml
 - id: iron_rank
-  buy-effects: # Run when bought; here, grant a rank.
+  buy-effects: # Run when bought. Here, grant a rank.
     - id: run_command
       args:
         command: "lp user %player% parent set iron"
-  sell-effects: # Optional; run when the item is sold.
+  sell-effects: # Optional. Run when the item is sold.
     - id: broadcast
       args:
         message: "&f%player% sold %item% for &b%value%❖&f!"
@@ -310,8 +301,8 @@ Effects run extra behaviour on a trade, and conditions gate whether the trade is
 :::danger Effects are their own system
 Effects and conditions are configured by the shared eco system, not by EcoShop, so the full list of effect and condition IDs and their arguments lives there:
 
-- [Configuring an Effect](https://plugins.auxilor.io/effects/configuring-an-effect)
-- [Configuring an Effect Chain](https://plugins.auxilor.io/effects/configuring-a-chain)
+- [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect)
+- [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain)
 :::
 
 ### Rotation
@@ -349,7 +340,7 @@ These placeholders are available in an item's `display`, `bottom-lore`, and pric
 
 :::tip Troubleshooting
 - **Item icon is missing or barren?** It is an effect-only item with no `gui.display`. Add a `display` with an `item` and `lore`.
-- **Players cannot buy it?** A `require` expression or a `conditions` entry is failing, or a `limit` is reached. Check those against the player.
+- **Players cannot buy it?** A `conditions` entry is failing, or a `limit` is reached. Check those against the player.
 - **Price shows blank?** The `display` is empty or omits `%value%`. Set `display: "$%value%"`.
 :::
 
@@ -361,3 +352,4 @@ These placeholders are available in an item's `display`, `bottom-lore`, and pric
 - **Make prices move:** [Dynamic Pricing](dynamic-pricing) covers the `dynamic-pricing` overrides referenced above.
 - **Rotate the stock:** [Rotating Shops](rotating-shops) covers the `rotation` block referenced above in full.
 - **Tune global menus:** [Plugin Config](plugin-config) controls the shared buy and sell GUIs.
+- **Defaults:** the shipped categories and their items live [here](https://github.com/Auxilor/EcoShop/tree/master/eco-core/core-plugin/src/main/resources/categories).
