@@ -22,4 +22,9 @@ class ShopBuyingService(
         buying.buy(player, BuyOrder(item = shopItem, type = type, amount = amount))
         return true
     }
+
+    override fun getPriceDisplay(player: Player, item: ApiShopItem, amount: Int, type: BuyType): String {
+        val shopItem = items.find(item.id) ?: return ""
+        return shopItem.getBuyPrice(type).getDisplay(player, amount * shopItem.buyMultiplier(type, player))
+    }
 }

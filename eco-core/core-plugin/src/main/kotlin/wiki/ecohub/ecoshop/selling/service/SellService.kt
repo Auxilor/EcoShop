@@ -11,6 +11,9 @@ class SellService(
     /** What [request] would sell, without selling. */
     fun quote(request: SellRequest): SellQuote = quoter.quote(request)
 
+    /** Sells what [quote] priced. */
+    fun commit(quote: SellQuote, location: Location? = null): SellResult = engine.commit(quote, location)
+
     fun sell(
         request: SellRequest,
         location: Location? = null,

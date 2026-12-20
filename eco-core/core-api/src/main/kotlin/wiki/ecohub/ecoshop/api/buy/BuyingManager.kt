@@ -18,4 +18,12 @@ interface BuyingManager {
      * @return False, with nothing bought, when the status is not [BuyStatus.ALLOW] or the item is not loaded.
      */
     fun buy(player: Player, item: ShopItem, amount: Int, type: BuyType): Boolean
+
+    /**
+     * The [type] price of buying [item] [amount] times, as the buy menu shows it, with the
+     * player's buy multipliers.
+     *
+     * @return The price, or empty when the item has no [type] price or is not loaded.
+     */
+    fun getPriceDisplay(player: Player, item: ShopItem, amount: Int, type: BuyType): String
 }

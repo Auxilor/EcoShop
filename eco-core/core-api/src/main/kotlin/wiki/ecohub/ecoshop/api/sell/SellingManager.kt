@@ -37,4 +37,19 @@ interface SellingManager {
 
     /** The sell GUI, as `/sell` opens. */
     fun openSellMenu(player: Player)
+
+    /**
+     * What [request] would sell and pay, without selling. Prices use dynamic pricing and the
+     * player's sell multipliers.
+     */
+    fun quote(request: SaleRequest): SaleQuote
+
+    /**
+     * Sells what [quote] priced through the full pipeline: pays, takes the items, fires
+     * `EcoShopSellEvent`, runs the sell effects and counts the sale towards the limits.
+     *
+     * @return What was sold. Nothing is sold when the quote has no player or did not come from
+     * [quote], and a line is skipped when its stacks changed since it was quoted.
+     */
+    fun sell(quote: SaleQuote): SaleResult
 }
