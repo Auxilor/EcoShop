@@ -24,8 +24,10 @@ dynamic-pricing:
   bulk-chunk-size: 64 # Bulk sales re-price after every this-many items. Lower = sales move the price more accurately. Set very high to price whole batches at the starting price.
 
 shop-items:
-  register-permissions: false # Show shop permissions in permission plugins; slows reloads, so off by default.
-  sell-strict-match: true # Sold items must match the shop item exactly (name, lore, enchants); false matches only material.
+  register-permissions: false # Show shop permissions in permission plugins. Slows reloads, so off by default.
+  sell-strict-match: true # Sold items must match the shop item exactly (name, lore, enchants). False matches only material.
+  full-inventory-behaviour: drop-items # What to do when a purchase does not fit in the inventory: drop-items drops the rest on the ground, reject-sale blocks the purchase.
+  sold-out-item: "" # Optional. An icon shown in place of an item once it is sold out, e.g. barrier. Items can override it with gui.display.sold-out-item. Empty keeps the normal icon.
   global-bottom-lore: # Lore shown on every shop icon, off by default.
     buy: [ ] # Shown under buyable items, e.g. "&e&oLeft Click to buy".
     sell: [ ] # Shown under sellable items, e.g. "&e&oRight Click to sell".
@@ -48,21 +50,21 @@ buy-menu:
   item: # Where the item being bought is shown.
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
   buy-more: # Button to open the buy-more menu.
     row: 6
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: emerald 64 unbreaking:1 hide_enchants name:"&aBuy More"
   cancel: # Button to close without buying.
     row: 5
     column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: barrier name:"&cCancel"
   confirm: # Button to confirm the purchase.
     row: 5
     column: 6
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: diamond unbreaking:1 hide_enchants name:"&aConfirm"
   add-buttons: # Buttons that change the amount by a fixed step.
     - add: 1 # +1 button.
@@ -133,7 +135,7 @@ buy-more:
   back: # Button back to the buy menu.
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: arrow 1 name:"&cGo Back"
   custom-slots: [ ] # Extra decorative or command slots.
 
@@ -154,21 +156,21 @@ sell-menu:
   item: # Where the item being sold is shown.
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
   sell-more: # Button to open the sell-more menu.
     row: 6
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: emerald 64 unbreaking:1 hide_enchants name:"&aSell More"
   cancel: # Button to close without selling.
     row: 5
     column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: barrier name:"&cCancel"
   confirm: # Button to confirm the sale.
     row: 5
     column: 6
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: diamond unbreaking:1 hide_enchants name:"&aConfirm"
   sell-all-button: # Button that sells every matching item the player holds.
     enabled: true
@@ -179,7 +181,7 @@ sell-menu:
       - "&7Price: &e%price%"
     row: 3
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
   add-buttons: # Buttons that change the amount by a fixed step.
     - add: 1 # +1 button.
       row: 4
@@ -249,7 +251,7 @@ sell-more:
   back: # Button back to the sell menu.
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: arrow 1 name:"&cGo Back"
   custom-slots: [ ] # Extra decorative or command slots.
 

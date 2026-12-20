@@ -9,6 +9,7 @@ This page lists every EcoShop command, the permission it needs, and the extra pe
 
 | Command | Description | Permission |
 | --- | --- | --- |
+| `/ecoshop` | The base command | `ecoshop.command.ecoshop` (everyone) |
 | `/ecoshop reload` | Reloads the plugin | `ecoshop.command.reload` |
 | `/ecoshop resetbuys <player/all> <id/all>` | Resets how many times a player has bought an item | `ecoshop.command.resetbuys` |
 | `/ecoshop resetsells <player/all> <id/all>` | Resets how many times a player has sold an item | `ecoshop.command.resetsells` |
@@ -21,13 +22,15 @@ This page lists every EcoShop command, the permission it needs, and the extra pe
 | `/sell` | Opens the mass-sell GUI | `ecoshop.command.sell` |
 | `/sell hand` | Sells the items in the player's hand | `ecoshop.command.sell.hand` |
 | `/sell all` | Sells all sellable items in the player's inventory | `ecoshop.command.sell.all` |
-| `/sell handall` | Sells the items in hand and all sellable items at once | `ecoshop.command.sell.handall` |
+| `/sell handall` | Sells every stack in your inventory that matches the item in your hand | `ecoshop.command.sell.handall` |
 | `/<shop command> <player>` | Opens that shop for another player; the console can run it too, and the player does not need `ecoshop.open.<id>` | `ecoshop.command.open.others` |
 
 ## Additional permissions
 
 | Permission | Description |
 | --- | --- |
+| `ecoshop.*` | Every EcoShop permission except `ecoshop.command.resetdynamicpricing` (operators by default) |
+| `ecoshop.command.sell.*` | Every `/sell` command (everyone by default) |
 | `ecoshop.open.<id>` | Required to open the shop with that ID |
 | `ecoshop.buy.<id>` | Restricts buying the item with that ID to players who hold it |
 | `ecoshop.sell.<id>` | Restricts selling the item with that ID to players who hold it |

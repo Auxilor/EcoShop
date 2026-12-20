@@ -3,7 +3,7 @@ title: "How to Make a Shop"
 sidebar_position: 1
 ---
 
-A **shop** is the top-level menu a player opens with a **command**; it holds a set of **categories**, either as a paged picker or as a single category the player lands in directly. This page covers creating a shop file, naming it, and laying out its parts.
+A **shop** is the top-level menu a player opens with a **command**; it holds a set of **categories**, either as a paged picker or as a single category the player lands in directly. This page covers making one from scratch.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ A **shop** is the top-level menu a player opens with a **command**; it holds a s
 
 ## Naming and IDs
 
-The file name without `.yml` is the shop's ID. That ID is what you use in commands, effects, and placeholders. Item fields like the arrows below use the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system) syntax.
+The file name without `.yml` is the shop's ID. That ID is what you use in commands, effects, and placeholders. Item fields like the arrows below use the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) syntax.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the shop will not load.
@@ -49,15 +49,15 @@ forwards-arrow: # Shown on every page except the last.
   item: arrow name:"&fNext Page" # Item syntax comes from the Item Lookup System.
   row: 6
   column: 6
-  locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+  locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 backwards-arrow: # Shown on every page except the first.
   item: arrow name:"&fPrevious Page"
   row: 6
   column: 4
-  locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+  locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
 # === Broadcasts and sounds: feedback on actions ===
-buy-broadcasts: # Announce purchases to the whole server; good for /buy menus.
+buy-broadcasts: # Announce purchases to the whole server. Good for /buy menus.
   enabled: true
   message: "&b%player%&f bought &r%item%&f!" # Supports %player%, %item%, and %amount%.
   sound:
@@ -121,24 +121,29 @@ command: demoshop # The command players run to open this shop.
 
 ### Navigation
 
-The arrows move players between pages and hide themselves when there is nowhere to go.
+The arrows move players between pages and hide themselves when there is nowhere to go. `page-change-sound` plays when a player changes page; remove it or set `enabled: false` to turn it off.
 
 ```yaml
+page-change-sound:
+  enabled: true
+  sound: ui.button.click
+  pitch: 1.0
+  volume: 1.0
 forwards-arrow: # Hidden on the last page.
   item: arrow name:"&fNext Page"
   row: 6
   column: 6
-  locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+  locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 backwards-arrow: # Hidden on the first page.
   item: arrow name:"&fPrevious Page"
   row: 6
   column: 4
-  locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+  locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 ```
 
 ### Broadcasts and sounds
 
-These give feedback when players act in the shop. Broadcasts go to the whole server; the three sounds play locally for the buyer. See the [Sound Configs](https://plugins.auxilor.io/all-plugins/sounds) guide for the sound fields.
+These give feedback when players act in the shop. Broadcasts go to the whole server; `click-sound`, `buy-sound` and `sell-sound` play locally for the player. See the [Sound Configs](https://hub.auxilor.io/wiki/eco/sounds) guide for the sound fields.
 
 ```yaml
 buy-broadcasts:
@@ -156,6 +161,18 @@ click-sound: # Played when an icon is clicked.
   pitch: 1
   volume: 1
   category: UI
+buy-sound: # Played on a successful purchase.
+  enabled: true
+  sound: entity_player_levelup
+  pitch: 2
+  volume: 1
+  category: players
+sell-sound: # Played on a successful sale.
+  enabled: true
+  sound: block_amethyst_block_place
+  pitch: 1.5
+  volume: 1
+  category: players
 ```
 
 ### Categories
@@ -208,3 +225,4 @@ These placeholders are available inside `buy-broadcasts.message`:
 - **Fill your shop:** [How to make a Category](how-to-make-a-category) is the next step; shops are empty without categories.
 - **Add things to sell:** [How to make an Item](how-to-make-an-item) covers the items inside a category.
 - **Global menus:** [Plugin Config](plugin-config) configures the shared buy, sell, and mass-sell GUIs.
+- **Defaults:** the shipped shops live [here](https://github.com/Auxilor/EcoShop/tree/master/eco-core/core-plugin/src/main/resources/shops).
