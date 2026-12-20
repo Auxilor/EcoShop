@@ -187,7 +187,6 @@ items:
       value: "%ecomc_iron_price%"
       type: crystals
       display: "&b%value% Crystals ❖"
-      require: "%ecomc_iron_price% >= 0" # (Optional) This expression must hold true in order to be allowed to buy the item.
       limit: 1 # (Optional) The max amount of times each player can buy this item, defaults to infinite.
       # The conditions that must be met in order to buy this item.
       # Read here: https://hub.auxilor.io/wiki/libreforge/configuring-a-condition

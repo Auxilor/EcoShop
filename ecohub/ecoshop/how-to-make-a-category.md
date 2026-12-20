@@ -3,7 +3,7 @@ title: "How to Make a Category"
 sidebar_position: 2
 ---
 
-A **category** is the actual shop screen, the menu where players buy and sell; a [shop](how-to-make-a-shop) is just a doorway to one or more of them. Each category is one file holding an **icon**, an optional **dynamic pricing** block, the **GUI** layout, and a list of **items**. This page covers building one from scratch.
+A **category** is the actual shop screen, the menu where players buy and sell; a [shop](how-to-make-a-shop) is just a doorway to one or more of them. Each category is one file holding an **icon**, an optional **dynamic pricing** block, the **GUI** layout, and a list of **items**. This page covers making one from scratch.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ A **category** is the actual shop screen, the menu where players buy and sell; a
 
 ## Naming and IDs
 
-The file name without `.yml` is the category's ID, and that is what shops reference and what placeholders use. The `item:` icon uses the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system) syntax. One category can sit in as many shops as you like.
+The file name without `.yml` is the category's ID, and that is what shops reference and what placeholders use. The `item:` icon uses the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) syntax. One category can sit in as many shops as you like.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the category will not load.
@@ -46,11 +46,11 @@ item: diamond_sword # The icon shown for this category in a shop.
 name: "&fExample Category" # The name of that icon.
 lore: # Lore lines on that icon.
   - "&aBuy all the best gear here!"
-permission: ecoshop.category.permission1 # Optional; permission required to open the category.
+permission: ecoshop.category.permission1 # Optional. Permission required to open the category.
 
 # === Dynamic pricing: demand-based prices ===
 dynamic-pricing:
-  enabled: false # Off by default; see the Dynamic Pricing page for the full system.
+  enabled: false # Off by default. See the Dynamic Pricing page for the full system.
   max-increase: 1.5 # Cap prices at 150% of base.
   max-decrease: 0.5 # Floor prices at 50% of base.
   buy:
@@ -65,13 +65,13 @@ gui:
     name: "&fNext Page"
     row: 6
     column: 6
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
   backwards-arrow:
     item: arrow
     name: "&fPrevious Page"
     row: 6
     column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
   pages:
     - page: 1
       mask: # Decorative background.
@@ -88,7 +88,7 @@ gui:
       custom-slots: [ ] # Extra decorative or command slots.
 
 # === Items: what players buy and sell ===
-items: [] # Each entry is a shop item; see How to make an Item.
+items: [] # Each entry is a shop item. See How to make an Item.
 ```
 
 ### Category info
@@ -100,7 +100,7 @@ item: diamond_sword # The icon shown for this category in a shop.
 name: "&fExample Category" # The name of that icon.
 lore: # Lore lines on that icon.
   - "&aBuy all the best gear here!"
-permission: ecoshop.category.permission1 # Optional; without it the category is open to everyone.
+permission: ecoshop.category.permission1 # Optional. Without it the category is open to everyone.
 ```
 
 The older form with the name inline in the item (`item: diamond_sword name:"&fExample Category"`) still works.
@@ -123,7 +123,7 @@ Dynamic pricing is a system of its own, including decay, per-price-type formulas
 
 ### GUI
 
-The GUI block lays out the category menu itself. See [GUI Options](https://plugins.auxilor.io/all-plugins/pages) for the mask, pattern, and page fields.
+The GUI block lays out the category menu itself. See [GUI Options](https://hub.auxilor.io/wiki/eco/pages) for the mask, pattern, and page fields. `gui.page-change-sound` plays when a player changes page, with the same fields as a shop's `page-change-sound`.
 
 :::tip Rotating shops
 Marking a cell in a page's mask `pattern` with `r` turns it into a rotation slot, which fills with a rotating selection of items on a timer instead of holding one fixed item. This is an optional, separate `rotation` block on both the category and its items; see [Rotating Shops](rotating-shops) for the full setup.
@@ -137,13 +137,13 @@ gui:
     name: "&fNext Page"
     row: 6
     column: 6
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
   backwards-arrow: # Hidden on the first page.
     item: arrow
     name: "&fPrevious Page"
     row: 6
     column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
   pages:
     - page: 1
       custom-slots: [ ] # Add as many pages as you want by appending to this list.
@@ -185,3 +185,4 @@ Building items is a topic on its own; see [How to make an Item](how-to-make-an-i
 - **React to demand:** [Dynamic Pricing](dynamic-pricing) explains the pricing block above in full.
 - **Rotate the stock:** [Rotating Shops](rotating-shops) covers the optional `r` mask cells and rotation config.
 - **Wire it up:** [How to make a Shop](how-to-make-a-shop) shows how shops point at this category.
+- **Defaults:** the shipped categories live [here](https://github.com/Auxilor/EcoShop/tree/master/eco-core/core-plugin/src/main/resources/categories).

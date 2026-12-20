@@ -12,14 +12,6 @@ Changing `use-local-storage` switches the storage backend, so it does not take e
 ## Default config.yml
 
 ```yaml
-#
-# EcoShop
-# by Auxilor
-#
-
-# Even if eco is set up to use a database, you can
-# force EcoShop to save to local storage to disable
-# cross-server sync.
 use-local-storage: false
 
 logging:
@@ -30,13 +22,10 @@ dynamic-pricing:
   bulk-chunk-size: 64 # Bulk sales re-price after every this-many items. Lower = sales move the price more accurately. Set very high to price whole batches at the starting price.
 
 shop-items:
-  register-permissions: false # Registering permissions will show them in permission plugins, but leads to long reload times.
-
-  sell-strict-match: true # If true, items being sold must match the shop item exactly (name, lore, enchantments, etc). If false, only the material and data value are checked.
-
-  full-inventory-behaviour: drop-items # What to do when a player's inventory can't fit a purchase. Options: "drop-items" (drop the excess on the ground), "reject-sale" (block the purchase entirely).
-
-  sold-out-item: "" # Optional icon shown in place of an item once it is out of stock (buy limit or global limit reached), e.g. "barrier". Shop items can override it with gui.display.sold-out-item. Leave empty to keep the normal icon.
+  register-permissions: false # Show shop permissions in permission plugins. Slows reloads, so off by default.
+  sell-strict-match: true # Sold items must match the shop item exactly (name, lore, enchants). False matches only material.
+  full-inventory-behaviour: drop-items # What to do when a purchase does not fit in the inventory: drop-items drops the rest on the ground, reject-sale blocks the purchase.
+  sold-out-item: "" # Optional. An icon shown in place of an item once it is sold out, e.g. barrier. Items can override it with gui.display.sold-out-item. Empty keeps the normal icon.
 
   global-bottom-lore: # Options for global lore to be shown on all shop icons, disabled by default.
     buy: [ ] # Shown under buyable items.
@@ -64,26 +53,26 @@ buy-menu:
   item:
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   buy-more:
     row: 6
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: emerald 64 unbreaking:1 hide_enchants
     name: "&aBuy More"
 
   cancel:
     row: 5
     column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: barrier
     name: "&cCancel"
 
   confirm:
     row: 5
     column: 6
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: diamond unbreaking:1 hide_enchants
     name: "&aConfirm"
 
@@ -181,7 +170,7 @@ buy-more:
   back:
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: arrow 1
     name: "&cGo Back"
 
@@ -207,26 +196,26 @@ sell-menu:
   item:
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   sell-more:
     row: 6
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: emerald 64 unbreaking:1 hide_enchants
     name: "&aSell More"
 
   cancel:
     row: 5
     column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: barrier
     name: "&cCancel"
 
   confirm:
     row: 5
     column: 6
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: diamond unbreaking:1 hide_enchants
     name: "&aConfirm"
 
@@ -240,7 +229,7 @@ sell-menu:
       - "&7Price: &e%price%"
     row: 3
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   add-buttons:
     - add: 1
@@ -336,7 +325,7 @@ sell-more:
   back:
     row: 2
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     item: arrow 1
     name: "&cGo Back"
 
@@ -346,6 +335,25 @@ sell-more:
 # Options for the mass-sell gui (/sell)
 sell-gui:
   title: Sell Items
+
+  mask: # The background material
+    items:
+      - black_stained_glass_pane
+    pattern: # 1 for the first item, 2 for the second item, etc
+      - "000000000"
+      - "000000000"
+      - "000000000"
+      - "000000000"
+      - "000000000"
+      - "000000000"
+
+  sell-area: # The slots items can be dropped into to sell them
+    top-left:
+      row: 1
+      column: 1
+    bottom-right:
+      row: 6
+      column: 9
 
   # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots:

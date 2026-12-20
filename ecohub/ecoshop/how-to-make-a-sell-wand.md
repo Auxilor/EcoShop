@@ -20,7 +20,7 @@ A **sell wand** is an item that sells the contents of a container at shop prices
 
 ## Naming and IDs
 
-The file name without `.yml` is the wand's ID. This is what `/ecoshop givewand` references. Every wand is also a custom item with the ID `ecoshop:sellwand_<id>`, so you can sell it in a shop, use it in recipes, or give it with effects. The `item` uses the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system) format, so you can use vanilla items, custom items, and modifiers.
+The file name without `.yml` is the wand's ID. This is what `/ecoshop givewand` references. Every wand is also a custom item with the ID `ecoshop:sellwand_<id>`, so you can sell it in a shop, use it in recipes, or give it with effects. The `item` uses the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) format, so you can use vanilla items, custom items, and modifiers.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the wand will not load.
@@ -205,7 +205,7 @@ conditions:
 ```
 
 :::info
-Conditions are configured by the shared eco system, not by EcoShop. See [Configuring an Effect](https://plugins.auxilor.io/effects/configuring-an-effect) for the full list of conditions and their arguments.
+Conditions are configured by the shared eco system, not by EcoShop. See [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect) for the full list of conditions and their arguments.
 :::
 
 ### Inspect
