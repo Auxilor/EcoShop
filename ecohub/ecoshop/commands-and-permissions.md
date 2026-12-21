@@ -29,7 +29,7 @@ This page lists every EcoShop command, the permission it needs, and the extra pe
 
 | Permission | Description |
 | --- | --- |
-| `ecoshop.*` | Every EcoShop permission except `ecoshop.command.resetdynamicpricing` (operators by default) |
+| `ecoshop.*` | Every EcoShop permission (operators by default) |
 | `ecoshop.command.sell.*` | Every `/sell` command (everyone by default) |
 | `ecoshop.open.<id>` | Required to open the shop with that ID |
 | `ecoshop.buy.<id>` | Restricts buying the item with that ID to players who hold it |
