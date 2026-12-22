@@ -104,7 +104,7 @@ class SellChestTask(
 
             else -> {
                 chest.queued = true
-                plugin.scheduler.at(location).run {
+                plugin.scheduler.atLocation(location).run {
                     chest.queued = false
                     if (chest.dirty) sellChest(chest, type, nowTick)
                 }

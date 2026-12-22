@@ -73,7 +73,7 @@ class WandInspector(
         hologram.show(player)
         holograms[player.uniqueId] = hologram
 
-        plugin.scheduler.at(block.location).runLater(config.durationTicks.toLong()) {
+        plugin.scheduler.atLocation(block.location).runLater(config.durationTicks.toLong()) {
             if (holograms.remove(player.uniqueId, hologram)) {
                 hologram.remove()
             }

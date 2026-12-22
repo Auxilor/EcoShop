@@ -33,7 +33,7 @@ class ShopItemService {
     fun find(id: String?): ShopItem? = id?.let { items[it] }
 
     /** The first shop item whose item matches [stack]. */
-    fun byStack(stack: ItemStack): ShopItem? = stackCache.get(HashedItem.of(stack)) {
+    fun byStack(stack: ItemStack): ShopItem? = stackCache.get(HashedItem.from(stack)) {
         Optional.ofNullable(items.values.firstOrNull { item -> item.item?.matches(stack) == true })
     }.orElse(null)
 }

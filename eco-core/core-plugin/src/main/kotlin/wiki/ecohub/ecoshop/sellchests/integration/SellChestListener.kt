@@ -49,7 +49,7 @@ class SellChestListener(
     }
 
     private fun forceSingleNextTick(block: Block) {
-        plugin.scheduler.at(block.location).runLater(1) {
+        plugin.scheduler.atLocation(block.location).runLater(1) {
             for (target in listOf(block) + horizontal.map { block.getRelative(it) }) {
                 val data = target.blockData as? Chest ?: continue
                 if (data.type != Chest.Type.SINGLE) {
@@ -111,7 +111,7 @@ class SellChestListener(
         if (chest.blockedByUnsellable) {
             event.isCancelled = true
         } else {
-            plugin.scheduler.at(location).runLater(1) {
+            plugin.scheduler.atLocation(location).runLater(1) {
                 chests.index.markDirty(chest.key)
             }
         }

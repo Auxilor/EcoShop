@@ -95,7 +95,7 @@ class BuyMenu(
             setSlot(
                 row = location.row,
                 column = location.column,
-                slot = slot { player, menu ->
+                slot = slot(provider = { player, menu ->
                     item.displayItem.modify {
                         val amount = menu.amountOfItem[player]
 
@@ -115,7 +115,7 @@ class BuyMenu(
                                 .replaceIn(token = "%amount%", replacement = amount.toString())
                         )
                     }
-                }
+                })
             )
         }
 

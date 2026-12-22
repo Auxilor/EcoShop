@@ -29,7 +29,7 @@ internal fun CommandBuilder<CommandSender>.historyCommand(history: ShopLogger) =
 
         plugin.scheduler.async().run {
             val matches = scanHistory(history, playerName, HistoryQuery(amount, type, maxDays))
-            val replyContext = (sender as? Player)?.let { plugin.scheduler.on(it) } ?: plugin.scheduler.global()
+            val replyContext = (sender as? Player)?.let { plugin.scheduler.onEntity(it) } ?: plugin.scheduler.global()
 
             replyContext.run { sendHistory(playerName, matches) }
         }
