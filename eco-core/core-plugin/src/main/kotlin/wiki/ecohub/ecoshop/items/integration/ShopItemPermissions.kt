@@ -3,6 +3,7 @@ package wiki.ecohub.ecoshop.items.integration
 import org.bukkit.Bukkit
 import org.bukkit.permissions.Permission
 import org.bukkit.permissions.PermissionDefault
+import wiki.ecohub.core.platform.registerPermission
 
 /** Registers `ecoshop.buy.<id>` and `ecoshop.sell.<id>` under their wildcards. */
 object ShopItemPermissions {
@@ -29,11 +30,10 @@ object ShopItemPermissions {
 
         val wildcard = pluginManager.getPermission("$prefix.*")
             ?: Permission("$prefix.*", wildcardDescription, PermissionDefault.TRUE).also {
-                pluginManager.addPermission(it)
+                pluginManager.registerPermission(it)
             }
 
         val permission = Permission("$prefix.$itemId", description, PermissionDefault.TRUE)
-        permission.addParent(wildcard, true)
-        pluginManager.addPermission(permission)
+        pluginManager.registerPermission(permission, wildcard)
     }
 }
