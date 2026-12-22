@@ -86,7 +86,7 @@ class ShopSellingService(
             lines = quote.lines.map { line ->
                 SaleLine(
                     item = line.candidate,
-                    stacks = line.takes.mapNotNull { take -> target.get(take.index)?.asQuantity(take.amount) },
+                    stacks = line.takes.mapNotNull { take -> target.get(take.index)?.withAmount(take.amount) },
                     units = line.units,
                     value = line.baseValue * line.priceMultiplier,
                     economyValue = line.economyValue
@@ -122,3 +122,5 @@ private class QuotedSale(
     override val lines: List<SaleLine>,
     override val hasUnsold: Boolean
 ) : SaleQuote
+
+private fun ItemStack.withAmount(amount: Int): ItemStack = clone().also { it.amount = amount }
