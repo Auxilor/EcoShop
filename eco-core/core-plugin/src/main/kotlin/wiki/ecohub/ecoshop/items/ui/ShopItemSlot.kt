@@ -8,16 +8,22 @@ import wiki.ecohub.ecoshop.core.text.replaceIn
 import wiki.ecohub.ecoshop.items.model.configKey
 import wiki.ecohub.ecoshop.items.service.BuyOrder
 import wiki.ecohub.ecoshop.items.service.ShopItem
+import wiki.ecohub.ecoshop.items.service.buyMultiplier
+import wiki.ecohub.ecoshop.items.service.getBuyPrice
+import wiki.ecohub.ecoshop.items.service.getBuysLeft
 import wiki.ecohub.ecoshop.items.service.getDisplay
+import wiki.ecohub.ecoshop.items.service.getMaxBuysAtOnce
+import wiki.ecohub.ecoshop.items.service.getSellsLeft
+import wiki.ecohub.ecoshop.items.service.sellMultiplier
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.game.item.modify
-import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.helper.onLeftClick
 import wiki.ecohub.modules.menus.helper.onRightClick
 import wiki.ecohub.modules.menus.helper.onShiftLeftClick
 import wiki.ecohub.modules.menus.helper.onShiftRightClick
 import wiki.ecohub.modules.menus.helper.slot
+import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.slot.CustomSlot
 import wiki.ecohub.ui.text.formatEco
 

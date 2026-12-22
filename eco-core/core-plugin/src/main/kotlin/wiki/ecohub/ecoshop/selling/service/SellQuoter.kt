@@ -103,7 +103,7 @@ class SellQuoter(
         valueLeft: Double
     ): QuoteLine? {
         val request = state.request
-        val economy = candidate.isEconomyPrice()
+        val economy = candidate.isEconomyPrice
         val pricing = Pricing(
             dynamic = if (request.bypass.dynamicPricing) null else candidate.sellDynamicConfig,
             base = candidate.baseSellValue(state.player),

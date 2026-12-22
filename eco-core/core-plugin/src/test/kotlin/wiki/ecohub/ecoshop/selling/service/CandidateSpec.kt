@@ -36,7 +36,7 @@ fun testCandidate(candidateId: String, spec: CandidateSpec = CandidateSpec()): S
     every { dynamicGlobalBuys() } returns 0
     every { dynamicGlobalSells() } returns spec.dynamicSells
     every { sellDynamicConfig } returns spec.dynamic
-    every { isEconomyPrice() } returns spec.economy
+    every { isEconomyPrice } returns spec.economy
     every { hasSellPermission(any()) } returns spec.permitted
     every { sellConditionsMet(any()) } returns spec.conditionsMet
     every { hasSellConditions } returns spec.hasConditions

@@ -1,22 +1,19 @@
 package wiki.ecohub.ecoshop.items.service
 
-import wiki.ecohub.ecoshop.api.item.BuyType
-import wiki.ecohub.ecoshop.api.sell.SellSource
-import wiki.ecohub.ecoshop.core.event.EventDispatcher
-import wiki.ecohub.ecoshop.core.persistence.ItemKeys
-import wiki.ecohub.ecoshop.core.pricing.DynamicPricer
-import wiki.ecohub.ecoshop.core.pricing.DynamicPricingConfig
-import wiki.ecohub.ecoshop.core.pricing.PriceDynamicConfig
-import wiki.ecohub.ecoshop.items.integration.ShopItemSettings
-import wiki.ecohub.ecoshop.selling.model.SellBypass
-import wiki.ecohub.ecoshop.selling.service.SellCandidate
 import org.bukkit.Material
-import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ViolationContext
 import wiki.ecohub.core.price.ConfiguredPrice
+import wiki.ecohub.ecoshop.api.item.BuyType
+import wiki.ecohub.ecoshop.api.sell.SellSource
+import wiki.ecohub.ecoshop.core.event.EventDispatcher
+import wiki.ecohub.ecoshop.core.pricing.DynamicPricingConfig
+import wiki.ecohub.ecoshop.core.pricing.PriceDynamicConfig
+import wiki.ecohub.ecoshop.items.integration.ShopItemSettings
+import wiki.ecohub.ecoshop.selling.service.SellCandidate
+import wiki.ecohub.ecoshop.selling.service.SellCounters
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
@@ -32,13 +29,16 @@ import java.util.concurrent.ConcurrentHashMap
 /** An item in a category's `items` list: its prices, limits, display and counters. */
 class ShopItem(
     val config: Config,
-    val dynamicPricing: DynamicPricingConfig?,
+    val pricing: ItemPricing,
     private val settings: ShopItemSettings,
-    private val pricer: DynamicPricer,
+    val counters: ItemCounters,
     private val events: EventDispatcher,
     context: ViolationContext
-) : SellCandidate {
+) : SellCandidate, SellCounters by counters {
     override val id: String = config.getString("id")
+
+    val dynamicPricing: DynamicPricingConfig?
+        get() = pricing.config
 
     val item = if (config.has("item")) Items.lookup(config.getString("item")) else null
 
@@ -139,21 +139,25 @@ class ShopItem(
     override val sellDynamicConfig: PriceDynamicConfig?
         get() = dynamicPricing?.sell
 
+    override val isEconomyPrice: Boolean
+        get() = sellPrice?.getIdentifier() == "eco:economy"
+
     private val categories: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
     override val categoryIds: Set<String>
         get() = categories
 
-    private val counterLock = Any()
-
     /** The server-wide counters dynamic pricing reads. */
-    val dynamicState = DynamicPricingState(id)
+    val dynamicState: DynamicPricingState
+        get() = counters.dynamicState
 
     /** How many times each player, and the server, has bought this item. */
-    val bought = ItemCounter(key = ItemKeys.timesBought(id), lock = counterLock)
+    val bought: ItemCounter
+        get() = counters.bought
 
     /** How many times each player, and the server, has sold this item. */
-    val sold = ItemCounter(key = ItemKeys.timesSold(id), lock = counterLock)
+    val sold: ItemCounter
+        get() = counters.sold
 
     fun addCategory(categoryId: String) {
         categories += categoryId
@@ -163,85 +167,13 @@ class ShopItem(
     fun getDisplayItem(player: Player): ItemStack =
         soldOutDisplayItem?.takeIf { isSoldOut(player) }?.clone() ?: displayItem
 
-    fun getBuyPrice(buyType: BuyType): ConfiguredPrice? = when (buyType) {
-        BuyType.ALT -> altBuyPrice
-        BuyType.NORMAL -> buyPrice
-    }
-
     fun buyConditions(buyType: BuyType): ConditionList =
         if (buyType == BuyType.ALT) altBuyConditions else buyConditions
-
-    /** Dynamic pricing's factor on the [buyType] price for [player]. */
-    fun buyMultiplier(buyType: BuyType, player: Player): Double {
-        val baseValue = getBuyPrice(buyType)?.getValue(player) ?: return 1.0
-        val config = if (buyType == BuyType.ALT) dynamicPricing?.altBuy else dynamicPricing?.buy
-        return dynamicFactor(config, baseValue)
-    }
-
-    /** Dynamic pricing's factor on the sell price for [player]. */
-    fun sellMultiplier(player: Player): Double {
-        val baseValue = sellPrice?.getValue(player) ?: return 1.0
-        return dynamicFactor(dynamicPricing?.sell, baseValue)
-    }
-
-    private fun dynamicFactor(config: PriceDynamicConfig?, baseValue: Double): Double = pricer.factor(
-        config = config,
-        baseValue = baseValue,
-        buys = dynamicState.globalBuys(),
-        sells = dynamicState.globalSells(),
-        warnKey = id
-    )
-
-    /** The most times [player] can buy this item at once. */
-    fun getMaxBuysAtOnce(player: Player): Int = maxAtOnce.coerceAtMost(getBuysLeft(player))
-
-    /** Whether this item is out of stock for [player], from their own buy limit or the global one. */
-    fun isSoldOut(player: OfflinePlayer): Boolean =
-        isBuyable && (getBuysLeft(player) <= 0 || bought.global() >= globalBuyLimit)
-
-    fun getBuysLeft(player: OfflinePlayer): Int = buyLimit - bought.total(player)
-
-    fun getSellsLeft(player: OfflinePlayer): Int = sellLimit - sold.total(player)
-
-    /** Adds [amount] to the player, global and dynamic buy counters together. */
-    fun recordBuy(player: OfflinePlayer, amount: Int) {
-        synchronized(counterLock) {
-            bought.addPlayer(player, amount)
-            bought.addGlobal(amount)
-            dynamicState.addBuys(amount)
-        }
-    }
-
-    override fun recordSell(player: OfflinePlayer, amount: Int, bypass: SellBypass) {
-        if (amount <= 0) {
-            return
-        }
-
-        synchronized(counterLock) {
-            if (!bypass.playerLimits) {
-                sold.addPlayer(player, amount)
-            }
-            if (!bypass.globalLimits) {
-                sold.addGlobal(amount)
-            }
-            if (!bypass.dynamicPricing) {
-                dynamicState.addSells(amount)
-            }
-        }
-    }
 
     override fun matchesForSale(itemStack: ItemStack): Boolean {
         val shopItem = item ?: return false
         return if (settings.strictMatch) itemStack.isSimilar(shopItem.getItem()) else shopItem.matches(itemStack)
     }
-
-    override fun totalSells(player: OfflinePlayer): Int = sold.total(player)
-
-    override fun totalGlobalSells(): Int = sold.global()
-
-    override fun dynamicGlobalBuys(): Int = dynamicState.globalBuys()
-
-    override fun dynamicGlobalSells(): Int = dynamicState.globalSells()
 
     override fun hasSellPermission(player: Player): Boolean = player.hasPermission("ecoshop.sell.$id")
 
@@ -253,8 +185,6 @@ class ShopItem(
     } else {
         rawSellValueExpression?.let { NumberUtils.evaluateExpression(it, PlaceholderContext.EMPTY) } ?: 0.0
     }
-
-    override fun isEconomyPrice(): Boolean = sellPrice?.getIdentifier() == "eco:economy"
 
     override fun fireSellEvent(player: Player, stack: ItemStack, units: Int, source: SellSource): Double {
         val event = ItemSellEvent(

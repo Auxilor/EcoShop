@@ -2,14 +2,15 @@ package wiki.ecohub.ecoshop.items.ui
 
 import wiki.ecohub.ecoshop.core.menu.parentShop
 import wiki.ecohub.ecoshop.items.service.ShopItem
+import wiki.ecohub.ecoshop.items.service.getMaxBuysAtOnce
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.modules.menus.component.GUIComponent
 import wiki.ecohub.modules.menus.helper.getConfigItem
-import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.menu.menuStateVar
 import wiki.ecohub.modules.menus.helper.onLeftClick
 import wiki.ecohub.modules.menus.helper.slot
+import wiki.ecohub.modules.menus.menu.Menu
+import wiki.ecohub.modules.menus.menu.menuStateVar
 import wiki.ecohub.modules.menus.slot.Slot
 import kotlin.math.min
 

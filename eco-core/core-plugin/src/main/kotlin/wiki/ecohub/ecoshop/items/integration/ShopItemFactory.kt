@@ -4,6 +4,8 @@ import wiki.ecohub.ecoshop.core.error.LoadContext
 import wiki.ecohub.ecoshop.core.event.EventDispatcher
 import wiki.ecohub.ecoshop.core.pricing.DynamicPricer
 import wiki.ecohub.ecoshop.core.pricing.DynamicPricingConfig
+import wiki.ecohub.ecoshop.items.service.ItemCounters
+import wiki.ecohub.ecoshop.items.service.ItemPricing
 import wiki.ecohub.ecoshop.items.service.ShopItem
 import wiki.ecohub.config.Config
 
@@ -17,9 +19,9 @@ class ShopItemFactory(
     fun create(config: Config, categoryPricing: DynamicPricingConfig?, context: LoadContext): ShopItem? {
         val item = ShopItem(
             config,
-            parseItemDynamicPricing(config, categoryPricing),
+            ItemPricing(parseItemDynamicPricing(config, categoryPricing), pricer),
             settings,
-            pricer,
+            ItemCounters(config.getString("id")),
             events,
             context.violationContext.with("shop item ${config.getString("id")}")
         )

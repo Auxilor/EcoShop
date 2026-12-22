@@ -6,6 +6,7 @@ import wiki.ecohub.ecoshop.items.service.BuyOrder
 import wiki.ecohub.ecoshop.items.service.BuyService
 import wiki.ecohub.ecoshop.items.service.ShopItem
 import wiki.ecohub.ecoshop.items.service.ShopItemService
+import wiki.ecohub.ecoshop.items.service.getBuyPrice
 import wiki.ecohub.ecoshop.shops.service.ShopService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType

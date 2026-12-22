@@ -4,6 +4,10 @@ import wiki.ecohub.ecoshop.api.item.BuyType
 import wiki.ecohub.ecoshop.categories.service.ShopCategory
 import wiki.ecohub.ecoshop.core.placeholders.PlaceholderSource
 import wiki.ecohub.ecoshop.items.service.ShopItem
+import wiki.ecohub.ecoshop.items.service.buyMultiplier
+import wiki.ecohub.ecoshop.items.service.getBuysLeft
+import wiki.ecohub.ecoshop.items.service.getSellsLeft
+import wiki.ecohub.ecoshop.items.service.sellMultiplier
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.price.ConfiguredPrice

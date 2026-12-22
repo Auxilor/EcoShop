@@ -90,7 +90,7 @@ class BuyService(
         }
 
         item.triggerBuyEffects(player, amount, basePrice.getValue(player) * amount)
-        item.recordBuy(player, amount)
+        item.counters.recordBuy(player, amount)
 
         order.venue?.announcePurchase(player, item.displayName, amount)
         order.venue?.buySound?.playTo(player)

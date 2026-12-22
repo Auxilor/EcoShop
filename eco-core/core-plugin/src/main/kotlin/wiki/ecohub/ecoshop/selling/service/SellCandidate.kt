@@ -33,6 +33,7 @@ interface SellCandidate : ShopItem, SellCounters, SellPayout {
     val sellPrice: ConfiguredPrice?
     val rawSellValueExpression: String?
     val hasSellConditions: Boolean
+    val isEconomyPrice: Boolean
     val sellDynamicConfig: PriceDynamicConfig?
 
     fun matchesForSale(itemStack: ItemStack): Boolean
@@ -41,5 +42,4 @@ interface SellCandidate : ShopItem, SellCounters, SellPayout {
 
     /** Base unit value. [player] null means offline: evaluate the raw expression without placeholders. */
     fun baseSellValue(player: Player?): Double
-    fun isEconomyPrice(): Boolean
 }

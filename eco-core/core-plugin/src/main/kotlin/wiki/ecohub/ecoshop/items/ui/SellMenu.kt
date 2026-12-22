@@ -8,19 +8,21 @@ import wiki.ecohub.ecoshop.core.text.replaceIn
 import wiki.ecohub.ecoshop.items.model.configKey
 import wiki.ecohub.ecoshop.items.service.ShopItem
 import wiki.ecohub.ecoshop.items.service.getDisplay
+import wiki.ecohub.ecoshop.items.service.getSellsLeft
+import wiki.ecohub.ecoshop.items.service.sellMultiplier
 import org.bukkit.entity.Player
 import wiki.ecohub.game.item.modify
-import wiki.ecohub.modules.menus.helper.addCustomSlots
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
+import wiki.ecohub.modules.menus.helper.addCustomSlots
 import wiki.ecohub.modules.menus.helper.getConfigItem
 import wiki.ecohub.modules.menus.helper.getGUIRows
 import wiki.ecohub.modules.menus.helper.getSlotLocations
 import wiki.ecohub.modules.menus.helper.menu
-import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.helper.onLeftClick
 import wiki.ecohub.modules.menus.helper.setMask
 import wiki.ecohub.modules.menus.helper.slot
+import wiki.ecohub.modules.menus.menu.Menu
 import kotlin.math.min
 
 class SellMenu(

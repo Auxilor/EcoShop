@@ -1,7 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>TooManyFunctions:ShopItem.kt:ShopItem : SellCandidate</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>
