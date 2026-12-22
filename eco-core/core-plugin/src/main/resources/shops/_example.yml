@@ -14,14 +14,22 @@ page-change-sound: # The sound played when changing pages. Remove or set enabled
   volume: 1.0
 
 forwards-arrow: # The arrow for switching between pages. Supports %page% and %max_page% placeholders.
-  item: arrow name:"&fNext Page" # Shown when there is a next page
-  item-inactive: gray_dye name:"&7Next Page" # Shown on the last page. Remove to hide the button instead.
+  item:
+    active: arrow # Shown when there is a next page
+    inactive: gray_dye # Shown on the last page. Remove to hide the button instead.
+  name:
+    active: "&fNext Page"
+    inactive: "&7Next Page"
   row: 6
   column: 6
 
 backwards-arrow: # The arrow for switching between pages. Supports %page% and %max_page% placeholders.
-  item: arrow name:"&fPrevious Page" # Shown when there is a previous page
-  item-inactive: gray_dye name:"&7Previous Page" # Shown on the first page. Remove to hide the button instead.
+  item:
+    active: arrow # Shown when there is a previous page
+    inactive: gray_dye # Shown on the first page. Remove to hide the button instead.
+  name:
+    active: "&fPrevious Page"
+    inactive: "&7Previous Page"
   row: 6
   column: 4
 
@@ -65,7 +73,6 @@ sell-sound: # A sound to be played when selling something in this shop
 # direct-category: example_category
 
 # If you want a regular shop that contains multiple categories, use these options here
-rows: 3
 pages: # All the pages in the preview GUI. You can add as many pages as you want.
   - page: 1
     mask: # Filler items for decoration

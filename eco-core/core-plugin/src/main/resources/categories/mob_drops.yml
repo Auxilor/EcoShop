@@ -1,4 +1,5 @@
-item: rotten_flesh name:"&aMob Drops"
+item: rotten_flesh
+name: "&aMob Drops"
 lore: [ ]
 
 dynamic-pricing:
@@ -24,7 +25,6 @@ dynamic-pricing:
     formula: "%base_price% * (1 + 0.0781 * log(1 + max(%buys% - %sells%, 0)) - 0.0781 * log(1 + max(%sells% - %buys%, 0)))"
 
 gui:
-  rows: 5
   title: "Mob Drops (%page%/%max_page%)"
 
   page-change-sound:
@@ -34,12 +34,17 @@ gui:
     volume: 1.0
 
   forwards-arrow:
-    item: arrow name:"&fNext Page"
-    item-inactive: gray_dye name:"&7Next Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fNext Page"
+      inactive: "&7Next Page"
     row: 5
     column: 6
   backwards-arrow:
-    item: arrow name:"&fPrevious Page"
+    item: arrow
+    name: "&fPrevious Page"
     row: 5
     column: 4
 
