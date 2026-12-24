@@ -19,6 +19,10 @@ object ShopCategories : RegistrableCategory<ShopCategory>("category", "categorie
 
     override fun afterReload(plugin: LibreforgePlugin) {
         clearShopItemCache()
+
+        if (plugin.configYml.getBool("shop-items.register-permissions")) {
+            registerItemPermissions(ShopItems.values().map { it.id })
+        }
     }
 
     override fun acceptConfig(plugin: LibreforgePlugin, id: String, config: Config) {
