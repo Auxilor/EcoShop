@@ -49,8 +49,6 @@ import org.bukkit.Material
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
-import org.bukkit.permissions.Permission
-import org.bukkit.permissions.PermissionDefault
 import java.util.Optional
 import java.time.Duration
 import java.util.UUID
@@ -323,58 +321,6 @@ class ShopItem(
                 throw InvalidShopItemException(
                     "Item $id must be buyable in order to be alt buyable!"
                 )
-            }
-        }
-
-        if (plugin.configYml.getBool("shop-items.register-permissions")) {
-            if (Bukkit.getPluginManager().getPermission("ecoshop.buy.$id") == null) {
-                val permission = Permission(
-                    "ecoshop.buy.$id",
-                    "Allows buying $id",
-                    PermissionDefault.TRUE
-                )
-
-                if (Bukkit.getPluginManager().getPermission("ecoshop.buy.*") == null) {
-                    Bukkit.getPluginManager().addPermission(
-                        Permission(
-                            "ecoshop.buy.*",
-                            "Allows buying all items from shops",
-                            PermissionDefault.TRUE
-                        )
-                    )
-                }
-
-                permission.addParent(
-                    Bukkit.getPluginManager().getPermission("ecoshop.buy.*")!!,
-                    true
-                )
-
-                Bukkit.getPluginManager().addPermission(permission)
-            }
-
-            if (Bukkit.getPluginManager().getPermission("ecoshop.sell.$id") == null) {
-                val permission = Permission(
-                    "ecoshop.sell.$id",
-                    "Allows selling $id",
-                    PermissionDefault.TRUE
-                )
-
-                if (Bukkit.getPluginManager().getPermission("ecoshop.sell.*") == null) {
-                    Bukkit.getPluginManager().addPermission(
-                        Permission(
-                            "ecoshop.sell.*",
-                            "Allows selling all items to shops",
-                            PermissionDefault.TRUE
-                        )
-                    )
-                }
-
-                permission.addParent(
-                    Bukkit.getPluginManager().getPermission("ecoshop.sell.*")!!,
-                    true
-                )
-
-                Bukkit.getPluginManager().addPermission(permission)
             }
         }
     }
