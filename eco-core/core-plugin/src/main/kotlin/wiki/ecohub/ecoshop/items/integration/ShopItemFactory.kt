@@ -32,9 +32,6 @@ class ShopItemFactory(
             return null
         }
 
-        if (settings.registerPermissions) {
-            ShopItemPermissions.register(item.id)
-        }
         return item
     }
 

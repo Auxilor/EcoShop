@@ -25,6 +25,7 @@ import wiki.ecohub.ecoshop.history.service.ShopLogger
 import wiki.ecohub.ecoshop.items.integration.EcoShopAdapter
 import wiki.ecohub.ecoshop.items.integration.PriceTypeFormats
 import wiki.ecohub.ecoshop.items.integration.ShopItemFactory
+import wiki.ecohub.ecoshop.items.integration.ShopItemPermissions
 import wiki.ecohub.ecoshop.items.integration.ShopItemSettings
 import wiki.ecohub.ecoshop.items.service.BuyService
 import wiki.ecohub.ecoshop.items.service.DynamicPricingDecay
@@ -213,6 +214,10 @@ class EcoShopPlugin : EcoPlugin() {
         inspector.clear()
 
         sellGui.update()
+
+        if (settings.registerPermissions) {
+            ShopItemPermissions.register(items.all().map { it.id })
+        }
 
         shops.registerCommands { shopCommand(it, shops) }
         categoryRegistry.all().forEach { it.scheduler?.start() }
