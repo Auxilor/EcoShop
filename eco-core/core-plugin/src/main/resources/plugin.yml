@@ -39,6 +39,7 @@ permissions:
       ecoshop.command.reload: true
       ecoshop.command.resetbuys: true
       ecoshop.command.resetsells: true
+      ecoshop.command.resetdynamicpricing: true
       ecoshop.command.ecoshop: true
       ecoshop.command.rotate: true
       ecoshop.command.history: true
@@ -63,6 +64,9 @@ permissions:
     default: op
   ecoshop.command.resetsells:
     description: Allows resetting sells (for testing)
+    default: op
+  ecoshop.command.resetdynamicpricing:
+    description: Allows resetting dynamic pricing counters
     default: op
   ecoshop.command.history:
     description: Allows viewing shop transaction history
