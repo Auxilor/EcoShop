@@ -27,7 +27,7 @@ import kotlin.math.min
 
 class SellMenu(
     val item: ShopItem,
-    context: ItemMenuContext
+    private val context: ItemMenuContext
 ) {
     private val sellMoreMenu = MoreMenu(item, "sell", context.plugin) { amount, stacks ->
         slot({ player, _ ->
@@ -114,11 +114,7 @@ class SellMenu(
                 addComponent(
                     row = location.row,
                     column = location.column,
-                    component = AmountAdjustSelector(
-                        item,
-                        config.getInt("add"),
-                        config
-                    )
+                    component = AmountAdjustSelector(config.getInt("add"), config, ::maxAmount)
                 )
             }
         }
@@ -131,23 +127,7 @@ class SellMenu(
                     component = AmountSetSelector(
                         config
                     ) { player ->
-                        val maxSellable = min(
-                            a = context.sales.amountInInventory(item, player),
-                            b = min(
-                                a = item.getSellsLeft(player),
-                                b = item.globalSellLimit - item.sold.global()
-                            )
-                        )
-
-                        min(
-                            a = maxSellable,
-                            b = item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
-                        ).coerceAtMost(
-                            min(
-                                a = 64,
-                                b = config.getInt("set")
-                            )
-                        )
+                        maxAmount(player).coerceAtMost(min(a = 64, b = config.getInt("set")))
                     }
                 )
             }
@@ -253,6 +233,13 @@ class SellMenu(
             menu.amountOfItem[player] = 1
         }
     }
+
+    private fun maxAmount(player: Player): Int = minOf(
+        context.sales.amountInInventory(item, player),
+        item.getSellsLeft(player),
+        item.globalSellLimit - item.sold.global(),
+        item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
+    )
 
     fun open(player: Player, previousMenu: Menu) {
         menu.openAndStack(player, previousMenu)

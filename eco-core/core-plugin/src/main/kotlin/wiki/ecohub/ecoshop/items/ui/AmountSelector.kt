@@ -1,8 +1,6 @@
 package wiki.ecohub.ecoshop.items.ui
 
 import wiki.ecohub.ecoshop.core.menu.parentShop
-import wiki.ecohub.ecoshop.items.service.ShopItem
-import wiki.ecohub.ecoshop.items.service.getMaxBuysAtOnce
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.modules.menus.component.GUIComponent
@@ -12,14 +10,13 @@ import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.menuStateVar
 import wiki.ecohub.modules.menus.slot.Slot
-import kotlin.math.min
 
 val Menu.amountOfItem by menuStateVar(1)
 
 class AmountAdjustSelector(
-    private val item: ShopItem,
     private val adjust: Int,
-    config: Config
+    config: Config,
+    private val maxAmount: (Player) -> Int
 ) : GUIComponent {
     private val slot = slot(config.getConfigItem()) {
         onLeftClick { player, _, _, menu ->
@@ -36,12 +33,7 @@ class AmountAdjustSelector(
 
         val adjusted = currentAmount + adjust
 
-        val max = min(
-            a = item.getMaxBuysAtOnce(player),
-            b = item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
-        )
-
-        return if (adjusted !in 1..max) {
+        return if (adjusted !in 1..maxAmount(player)) {
             null
         } else {
             slot

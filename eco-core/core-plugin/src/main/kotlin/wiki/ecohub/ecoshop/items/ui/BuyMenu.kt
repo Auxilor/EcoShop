@@ -134,11 +134,7 @@ class BuyMenu(
                 addComponent(
                     row = location.row,
                     column = location.column,
-                    component = AmountAdjustSelector(
-                        item,
-                        config.getInt("add"),
-                        config
-                    )
+                    component = AmountAdjustSelector(config.getInt("add"), config, ::maxAmount)
                 )
             }
         }
@@ -151,15 +147,7 @@ class BuyMenu(
                     component = AmountSetSelector(
                         config
                     ) { player ->
-                        min(
-                            a = item.getMaxBuysAtOnce(player),
-                            b = item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
-                        ).coerceAtMost(
-                            min(
-                                a = 64,
-                                b = config.getInt("set")
-                            )
-                        )
+                        maxAmount(player).coerceAtMost(min(a = 64, b = config.getInt("set")))
                     }
                 )
             }
@@ -234,6 +222,11 @@ class BuyMenu(
             menu.amountOfItem[player] = item.buyAmount
         }
     }
+
+    private fun maxAmount(player: Player): Int = min(
+        a = item.getMaxBuysAtOnce(player),
+        b = item.item?.run { getItem().type.maxStackSize } ?: Int.MAX_VALUE
+    )
 
     fun open(player: Player, previousMenu: Menu) {
         menu.openAndStack(player, previousMenu)
