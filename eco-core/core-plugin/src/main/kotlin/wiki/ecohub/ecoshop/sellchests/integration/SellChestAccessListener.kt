@@ -17,6 +17,7 @@ import org.bukkit.event.inventory.InventoryOpenEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.item.locationOrNull
 
 /** Stops players placing sell chests they may not place, and using sell chests they do not own. */
 class SellChestAccessListener(
@@ -51,7 +52,7 @@ class SellChestAccessListener(
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun onOpen(event: InventoryOpenEvent) {
-        val info = event.inventory.location?.run { SellChestData.read(block) }
+        val info = event.inventory.locationOrNull?.run { SellChestData.read(block) }
         val player = event.player as? Player
 
         if (info != null && player != null && !mayManage(player, info)) {

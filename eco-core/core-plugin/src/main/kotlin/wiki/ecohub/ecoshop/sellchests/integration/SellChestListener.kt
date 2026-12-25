@@ -23,6 +23,7 @@ import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.event.world.ChunkLoadEvent
 import org.bukkit.event.world.ChunkUnloadEvent
 import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.game.item.locationOrNull
 
 class SellChestListener(
     private val plugin: EcoPlugin,
@@ -119,7 +120,7 @@ class SellChestListener(
 
     @EventHandler(priority = EventPriority.MONITOR)
     fun onClose(event: InventoryCloseEvent) {
-        val location = event.inventory.location ?: return
+        val location = event.inventory.locationOrNull ?: return
         val chest = chests.index.get(location.block) ?: return
         chest.blockedByUnsellable = false
         chest.dirty = true
