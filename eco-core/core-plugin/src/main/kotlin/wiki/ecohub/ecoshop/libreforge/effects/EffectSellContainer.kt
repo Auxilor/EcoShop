@@ -89,8 +89,9 @@ class EffectSellContainer(
         )
     }
 
+    /** The access check fires a click of its own, which must not sell again. */
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val player = data.player
+        val player = data.player?.takeUnless { wands.access.isFiringSynthetic }
         val container = data.location?.takeIf { it.isReachable() }?.run { block.liveState } as? Container
         val profile = profileFor(config, data)?.takeIf { container != null && it.containers.matches(container.type) }
 
