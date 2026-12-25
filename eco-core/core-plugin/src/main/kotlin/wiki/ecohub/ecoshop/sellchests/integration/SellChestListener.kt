@@ -137,9 +137,19 @@ class SellChestListener(
         chests.earnings.snapshotPermission(event.player)
     }
 
+    /**
+     * Scans the chunk a tick later: on Spigot, reading its block entities during the event
+     * updates the chunk tickets while the server is already updating them, which crashes it.
+     */
     @EventHandler
     fun onChunkLoad(event: ChunkLoadEvent) {
-        chests.index.scanChunk(event.chunk)
+        val chunk = event.chunk
+
+        plugin.scheduler.atChunk(chunk.world, chunkX = chunk.x, chunkZ = chunk.z).run {
+            if (chunk.isLoaded) {
+                chests.index.scanChunk(chunk)
+            }
+        }
     }
 
     @EventHandler
