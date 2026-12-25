@@ -30,14 +30,17 @@ class EcoShopAdapter(
 
     override fun isSellable(itemStack: ItemStack, player: Player): Boolean = sales.isSellable(itemStack, player)
 
-    /** Fires eco's own sell event for each EcoShop sale and takes its multiplier and price back. */
+    /**
+     * Fires eco's own sell event for each EcoShop sale and takes its multiplier and price back. EcoShop's price is for
+     * one unit and eco's is for the whole sale, so the amount is part of eco's multiplier.
+     */
     private inner class SellEventAdapter : Listener {
         @EventHandler
         fun adaptShopSellEvent(event: ItemSellEvent) {
-            val ecoEvent = ShopSellEvent(event.player, event.price, event.item)
+            val ecoEvent = ShopSellEvent(event.player, event.price, event.item, event.amount.toDouble())
             events.dispatch(ecoEvent)
 
-            event.multiplier = ecoEvent.multiplier
+            event.multiplier = ecoEvent.multiplier / event.amount
             event.price = ecoEvent.value
         }
     }
