@@ -5,7 +5,7 @@ import wiki.ecohub.ecoshop.api.item.BuyType
 import wiki.ecohub.ecoshop.api.item.ShopItem
 import org.bukkit.entity.Player
 
-/** Buying shop items. [amount] counts purchases, each giving the item's `buyAmount`. */
+/** Buying shop items. [amount] counts items, not multiples of the item's `buyAmount`. */
 interface BuyingManager {
     /** If [player] can buy [item] [amount] times with the [type] price, and why not when they cannot. */
     fun getBuyStatus(player: Player, item: ShopItem, amount: Int, type: BuyType): BuyStatus

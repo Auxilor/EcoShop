@@ -17,7 +17,7 @@ interface ShopItem {
     /** If the item has a `sell` price. */
     val isSellable: Boolean
 
-    /** How many of the item one purchase gives: `buy.amount`. */
+    /** How many of the item a quick buy buys: `buy.amount`. */
     val buyAmount: Int
 
     /** How many times each player can buy the item: `buy.limit`. */
