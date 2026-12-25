@@ -139,7 +139,7 @@ class ShopItemSlot(
                             context.plugin.langYml.getMessage("sell-status.${SellStatus.SOLD_TOO_MANY.configKey}")
                         )
                     } else {
-                        val result = context.sales.sell(item, player, cappedAmount)
+                        val result = context.sales.sell(item, player, cappedAmount, menu.parentShop[player])
                         context.messages.soldItem(player, item.displayName, result)
                     }
                 }
@@ -229,7 +229,6 @@ class ShopItemSlot(
 
         if (item.isSellable) {
             addAll(context.plugin.langYml.getStrings("quick-sell"))
-            addAll(context.plugin.configYml.getStrings("shop-items.global-bottom-lore.sell").formatEco(player))
         }
     }
 
