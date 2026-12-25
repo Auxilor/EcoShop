@@ -46,7 +46,12 @@ data class CategoryLayout(
 
             val fixedIds = fixed.values.map { it.id }.toSet()
             val weighted = rotationItems.filter { it.id !in fixedIds }
-            val plan = RotationPlan(weighted + fixed.values, fixed, positions.size - blocked.size)
+            val slotOfPosition = free.mapIndexed { index, entry -> entry.value to index }.toMap()
+            val plan = RotationPlan(
+                rotatingItems = weighted + fixed.values,
+                fixedSlotItems = fixed.mapKeys { (position, _) -> slotOfPosition.getValue(position) },
+                capacity = free.size
+            )
 
             return CategoryLayout(staticItems, slots, plan)
         }
