@@ -18,7 +18,13 @@ class SellWandLoader(
 ) : ConfigLoader<SellWand> {
     private val registered = ConcurrentHashMap.newKeySet<String>()
 
-    override fun load(id: String, config: Config, context: LoadContext): SellWand {
+    override fun load(id: String, config: Config, context: LoadContext): SellWand? {
+        val item = config.getString("item")
+        if (Items.lookup(item).getItem().itemMeta == null) {
+            context.violation(param = "item", message = "[sell wand $id] Invalid item '$item'")
+            return null
+        }
+
         val wand = SellWand(id, config, parser.bypass(config.getSubsection("bypass")), context.violationContext)
 
         CustomItem(
