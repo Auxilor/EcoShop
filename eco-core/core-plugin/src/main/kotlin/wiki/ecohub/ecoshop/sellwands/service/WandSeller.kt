@@ -1,8 +1,12 @@
 package wiki.ecohub.ecoshop.sellwands.service
 
+import org.bukkit.block.Block
+import org.bukkit.block.Container
+import org.bukkit.entity.Player
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecoshop.api.sell.SellSource
 import wiki.ecohub.ecoshop.core.text.ShopText
-import wiki.ecohub.ecoshop.libreforge.triggers.TriggerUseSellWand
+import wiki.ecohub.ecoshop.effectssystem.triggers.TriggerUseSellWand
 import wiki.ecohub.ecoshop.selling.service.InventoryTarget
 import wiki.ecohub.ecoshop.selling.service.SellRequest
 import wiki.ecohub.ecoshop.selling.service.SellResult
@@ -11,10 +15,6 @@ import wiki.ecohub.ecoshop.selling.service.Seller
 import wiki.ecohub.ecoshop.selling.ui.SellMessages
 import wiki.ecohub.ecoshop.sellwands.model.WandLimits
 import wiki.ecohub.ecoshop.sellwands.model.WandProfile
-import org.bukkit.block.Block
-import org.bukkit.block.Container
-import org.bukkit.entity.Player
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.rules.holder.EmptyProvidedHolder

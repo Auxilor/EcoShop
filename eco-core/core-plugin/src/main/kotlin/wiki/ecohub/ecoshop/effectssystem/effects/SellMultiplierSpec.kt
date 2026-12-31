@@ -1,4 +1,4 @@
-package wiki.ecohub.ecoshop.libreforge.effects
+package wiki.ecohub.ecoshop.effectssystem.effects
 
 /**
  * Schema for a single sell multiplier subsection (see [EffectSellContainer]).
