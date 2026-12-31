@@ -1,9 +1,5 @@
-environment:
-  - name: libreforge version
-    value: ${libreforgeVersion}
-
 options:
-  resource-id: 3177
+  ecohub-id: ecoshop
   bstats-id: 16978
   color: '&#76b852'
   uses-reflective-reload: false
