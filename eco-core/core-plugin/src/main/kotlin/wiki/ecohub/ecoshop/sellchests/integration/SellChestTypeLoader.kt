@@ -9,6 +9,7 @@ import wiki.ecohub.ecoshop.selling.integration.SellConfigParser
 import wiki.ecohub.config.Config
 import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.Items
+import wiki.ecohub.game.lookup.LookupKey
 import java.util.concurrent.ConcurrentHashMap
 
 /** Loads a sell chest type and registers it as `ecoshop:sellchest_<id>` in eco item lookups. */
@@ -21,6 +22,7 @@ class SellChestTypeLoader(
     override fun load(id: String, config: Config, context: LoadContext): SellChestType {
         val type = SellChestType(id, config, parser.bypass(config.getSubsection("bypass")), context)
 
+        @LookupKey("ecoshop:sellchest_<id>")
         CustomItem(
             ShopKeys.customItem("sellchest_$id"),
             { stack -> chestItem.typeIdOf(stack) == id },

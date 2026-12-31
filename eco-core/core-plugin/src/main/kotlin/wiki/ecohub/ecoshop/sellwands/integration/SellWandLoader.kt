@@ -9,6 +9,7 @@ import wiki.ecohub.ecoshop.sellwands.service.WandItem
 import wiki.ecohub.config.Config
 import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.Items
+import wiki.ecohub.game.lookup.LookupKey
 import java.util.concurrent.ConcurrentHashMap
 
 /** Loads a wand type and registers it as `ecoshop:sellwand_<id>` in eco item lookups. */
@@ -27,6 +28,7 @@ class SellWandLoader(
 
         val wand = SellWand(id, config, parser.bypass(config.getSubsection("bypass")), context.violationContext)
 
+        @LookupKey("ecoshop:sellwand_<id>")
         CustomItem(
             ShopKeys.customItem("sellwand_$id"),
             { stack -> wandItem.idOf(stack) == id },
