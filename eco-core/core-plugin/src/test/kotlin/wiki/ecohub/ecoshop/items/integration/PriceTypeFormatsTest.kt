@@ -19,6 +19,15 @@ class PriceTypeFormatsTest {
     }
 
     @Test
+    fun `old eco types`() {
+        val old = "com.willfp.eco.internal.spigot.integrations.price.PriceFactory"
+        val current = sequenceOf("eco:item-1", "eco:player-points", "eco:coins-engine:coins")
+
+        assertEquals("eco:player-points", currentPriceType("${old}PlayerPoints\$PricePlayerPoints", current))
+        assertEquals("eco:coins-engine:coins", currentPriceType("${old}CoinsEngine\$PriceCoinsEngine", current))
+    }
+
+    @Test
     fun `other types stay`() {
         assertEquals("ecobits:bits", currentPriceType("ecobits:bits", sold))
         assertEquals("eco:economy", currentPriceType("eco:economy", sold))

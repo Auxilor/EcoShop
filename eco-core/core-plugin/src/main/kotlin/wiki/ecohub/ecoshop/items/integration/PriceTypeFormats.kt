@@ -3,22 +3,35 @@ package wiki.ecohub.ecoshop.items.integration
 import wiki.ecohub.ecoshop.items.service.ShopItemService
 import wiki.ecohub.core.Eco
 
-private const val OLD_ECOBITS_TYPE = "com.willfp.ecobits.currencies.PriceFactoryCurrency\$PriceCurrency"
-private val ECOBITS_TYPE = Regex("ecobits:[^,]+")
+private val OLD_TYPE = Regex("""[\w.]+\.PriceFactory(\w+)\$\w+""")
+
+private val NEW_TYPES = mapOf(
+    "Currency" to "ecobits:",
+    "PlayerPoints" to "eco:player-points",
+    "CoinsEngine" to "eco:coins-engine:",
+    "RedisEconomy" to "eco:redis-economy:",
+    "RoyaleEconomy" to "eco:royale-economy:",
+    "UltraEconomy" to "eco:ultra-economy:"
+)
 
 /**
- * The type in [current] that [saved] now has. EcoBits totals saved before 2027.01 all have
- * [OLD_ECOBITS_TYPE], which does not say the currency. They count as the first currency that a
- * shop item sells for.
+ * The type in [current] that [saved] now has. Sell totals saved before 2027.01 have the class name
+ * of the price, which does not say the currency. They count as the first currency of that plugin
+ * that a shop item sells for.
  */
-internal fun currentPriceType(saved: String, current: Sequence<String>): String =
-    if (OLD_ECOBITS_TYPE in saved) {
-        current.firstOrNull { type ->
-            ECOBITS_TYPE.replace(input = type, replacement = Regex.escapeReplacement(OLD_ECOBITS_TYPE)) == saved
-        } ?: saved
-    } else {
-        saved
+internal fun currentPriceType(saved: String, current: Sequence<String>): String {
+    if (!OLD_TYPE.containsMatchIn(saved)) return saved
+    val wanted = saved.split(',').map { part ->
+        OLD_TYPE.replace(part) { NEW_TYPES[it.groupValues[1]] ?: it.value }
     }
+    return current.firstOrNull { type ->
+        val parts = type.split(',')
+        parts.size == wanted.size && parts.zip(wanted).all { (part, new) -> part.isTypeOrCurrencyOf(new) }
+    } ?: saved
+}
+
+private fun String.isTypeOrCurrencyOf(wanted: String): Boolean =
+    if (wanted.endsWith(':')) startsWith(wanted) else this == wanted
 
 /** The display format of each sell price type, from eco's `price-display` or the item's `sell.display`. */
 class PriceTypeFormats(
