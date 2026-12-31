@@ -20,7 +20,7 @@ A **shop** is the top-level menu a player opens with a **command**; it holds a s
 
 ## Naming and IDs
 
-The file name without `.yml` is the shop's ID. That ID is what you use in commands, effects, and placeholders. Item fields like the arrows below use the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) syntax.
+The file name without `.yml` is the shop's ID. That ID is what you use in commands, effects, and placeholders. Item fields like the arrows below use the [Item Lookup System](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system) syntax.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the shop will not load.
@@ -148,7 +148,7 @@ To show a greyed-out button instead of hiding it, use `item.active` / `item.inac
 
 ### Broadcasts and sounds
 
-These give feedback when players act in the shop. Broadcasts go to the whole server; `click-sound`, `buy-sound` and `sell-sound` play locally for the player. See the [Sound Configs](https://hub.auxilor.io/wiki/eco/sounds) guide for the sound fields.
+These give feedback when players act in the shop. Broadcasts go to the whole server; `click-sound`, `buy-sound` and `sell-sound` play locally for the player. See the [Sound Configs](https://ecohub.wiki/wiki/eco/sounds) guide for the sound fields.
 
 ```yaml
 buy-broadcasts:

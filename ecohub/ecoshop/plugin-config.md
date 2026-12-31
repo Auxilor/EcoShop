@@ -114,7 +114,7 @@ buy-menu:
       item: lime_concrete 64
       name: "&aSet to full stack"
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 buy-more:
@@ -174,7 +174,7 @@ buy-more:
     item: arrow 1
     name: "&cGo Back"
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 sell-menu:
@@ -269,7 +269,7 @@ sell-menu:
       item: red_concrete 64
       name: "&cSet to full stack"
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 sell-more:
@@ -329,7 +329,7 @@ sell-more:
     item: arrow 1
     name: "&cGo Back"
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 # Options for the mass-sell gui (/sell)
@@ -355,7 +355,7 @@ sell-gui:
       row: 6
       column: 9
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots:
     - row: 6
       column: 9
