@@ -99,7 +99,12 @@ class EcoShopPlugin : EcoPlugin() {
     private val items = ShopItemService()
     private val history = ShopLogger(this)
 
-    private val valueFormat = SellValueFormat(text, PriceTypeFormats(items)::formatFor)
+    private val priceTypes = PriceTypeFormats(items)
+    private val valueFormat = SellValueFormat(
+        text = text,
+        formatFor = priceTypes::formatFor,
+        currentType = priceTypes::currentType
+    )
     private val messages = SellMessages(this, text)
     private val selling = SellService(
         SellQuoter(pricer, items::byStack) { settings.bulkChunkSize },

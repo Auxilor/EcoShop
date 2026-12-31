@@ -17,6 +17,12 @@ data class SellTotals(
         (values.keys + other.values.keys).associateWith { (values[it] ?: 0.0) + (other.values[it] ?: 0.0) }
     )
 
+    /** Renames each price type with [rename], adding up the values of types that get the same name. */
+    fun renameTypes(rename: (String) -> String) = SellTotals(
+        units,
+        values.entries.groupBy({ rename(it.key) }, { it.value }).mapValues { (_, amounts) -> amounts.sum() }
+    )
+
     /** `units;type=value;type=value`, with types URL-encoded. Stored in item and block PDC. */
     fun encode(): String = buildString {
         append(units)
