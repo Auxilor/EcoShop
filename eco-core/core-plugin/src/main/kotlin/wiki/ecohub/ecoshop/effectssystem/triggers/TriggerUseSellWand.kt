@@ -1,4 +1,4 @@
-package wiki.ecohub.ecoshop.libreforge.triggers
+package wiki.ecohub.ecoshop.effectssystem.triggers
 
 import org.bukkit.Location
 import org.bukkit.entity.Player

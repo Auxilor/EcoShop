@@ -1,4 +1,4 @@
-package wiki.ecohub.ecoshop.libreforge.effects
+package wiki.ecohub.ecoshop.effectssystem.effects
 
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.arguments

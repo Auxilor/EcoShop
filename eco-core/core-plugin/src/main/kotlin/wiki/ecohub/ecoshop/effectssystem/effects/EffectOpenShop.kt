@@ -1,10 +1,10 @@
-package wiki.ecohub.ecoshop.libreforge.effects
+package wiki.ecohub.ecoshop.effectssystem.effects
 
-import wiki.ecohub.ecoshop.shops.service.ShopService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoshop.shops.service.ShopService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter

@@ -1,5 +1,10 @@
 package wiki.ecohub.ecoshop
 
+import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecoshop.api.EcoShopApi
 import wiki.ecohub.ecoshop.categories.integration.CategoryItemPlaceholders
 import wiki.ecohub.ecoshop.categories.integration.CategoryLoader
@@ -20,6 +25,7 @@ import wiki.ecohub.ecoshop.core.pricing.DynamicPricer
 import wiki.ecohub.ecoshop.core.registry.CategoryOptions
 import wiki.ecohub.ecoshop.core.registry.ConfigDrivenRegistry
 import wiki.ecohub.ecoshop.core.text.ShopText
+import wiki.ecohub.ecoshop.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.ecoshop.history.integration.ShopLogListener
 import wiki.ecohub.ecoshop.history.service.ShopLogger
 import wiki.ecohub.ecoshop.items.integration.EcoShopAdapter
@@ -37,7 +43,6 @@ import wiki.ecohub.ecoshop.items.service.ShopItemService
 import wiki.ecohub.ecoshop.items.service.ShopSellingService
 import wiki.ecohub.ecoshop.items.ui.ItemMenuContext
 import wiki.ecohub.ecoshop.items.ui.ShopItemMenus
-import wiki.ecohub.ecoshop.libreforge.LibreforgeRegistrations
 import wiki.ecohub.ecoshop.rotation.integration.RotationPlaceholders
 import wiki.ecohub.ecoshop.sellchests.integration.SellChestAccessListener
 import wiki.ecohub.ecoshop.sellchests.integration.SellChestListener
@@ -78,11 +83,6 @@ import wiki.ecohub.ecoshop.shops.service.Shop
 import wiki.ecohub.ecoshop.shops.service.ShopCatalogueService
 import wiki.ecohub.ecoshop.shops.service.ShopService
 import wiki.ecohub.ecoshop.shops.ui.ShopMenus
-import org.bukkit.event.Listener
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.block.guard.guardBlocks
 import wiki.ecohub.math.NumberUtils
 import wiki.ecohub.provider.ExternalProviderLoader
@@ -200,7 +200,7 @@ class EcoShopPlugin : EcoPlugin() {
 
         sellGui.update()
 
-        LibreforgeRegistrations(this, items, buying, shops, wands, parser).register()
+        EffectsSystemRegistrations(this, items, buying, shops, wands, parser).register()
 
         val api = EcoShopServices(
             items = ShopItemCatalogueService(items),

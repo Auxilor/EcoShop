@@ -1,9 +1,9 @@
-package wiki.ecohub.ecoshop.libreforge.filters
+package wiki.ecohub.ecoshop.effectssystem.filters
 
-import wiki.ecohub.ecoshop.api.event.ShopEvent
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoshop.api.event.ShopEvent
 import wiki.ecohub.rules.filter.Filter
 import wiki.ecohub.rules.trigger.TriggerData
 

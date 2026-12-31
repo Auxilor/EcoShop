@@ -1,5 +1,11 @@
-package wiki.ecohub.ecoshop.libreforge.effects
+package wiki.ecohub.ecoshop.effectssystem.effects
 
+import org.bukkit.entity.Player
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
+import wiki.ecohub.config.section.getDoubleFromExpression
+import wiki.ecohub.core.registry.NoCompileData
 import wiki.ecohub.ecoshop.api.item.BuyStatus
 import wiki.ecohub.ecoshop.api.item.BuyType
 import wiki.ecohub.ecoshop.items.service.BuyOrder
@@ -8,12 +14,6 @@ import wiki.ecohub.ecoshop.items.service.ShopItem
 import wiki.ecohub.ecoshop.items.service.ShopItemService
 import wiki.ecohub.ecoshop.items.service.getBuyPrice
 import wiki.ecohub.ecoshop.shops.service.ShopService
-import org.bukkit.entity.Player
-import wiki.ecohub.config.ArgType
-import wiki.ecohub.config.Config
-import wiki.ecohub.config.arguments
-import wiki.ecohub.config.section.getDoubleFromExpression
-import wiki.ecohub.core.registry.NoCompileData
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter

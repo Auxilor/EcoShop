@@ -1,14 +1,15 @@
-package wiki.ecohub.ecoshop.libreforge.triggers
+package wiki.ecohub.ecoshop.effectssystem.triggers
 
-import wiki.ecohub.ecoshop.api.event.EcoShopBuyEvent
 import org.bukkit.event.EventHandler
+import org.bukkit.event.EventPriority
+import wiki.ecohub.ecoshop.api.event.EcoShopSellEvent
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
-object TriggerBuyItem : Trigger("buy_item") {
-    override val description = "Fires when the player buys an item from the shop."
+object TriggerSellItem : Trigger("sell_item") {
+    override val description = "Fires when the player sells an item to the shop."
 
     override val categories = setOf("economy")
 
@@ -20,11 +21,12 @@ object TriggerBuyItem : Trigger("buy_item") {
     )
 
     override val parameterDescriptions = mapOf(
-        TriggerParameter.VALUE to "The price the player paid for the item"
+        TriggerParameter.VALUE to "The total sell value of the items."
     )
 
-    @EventHandler(ignoreCancelled = true)
-    fun handle(event: EcoShopBuyEvent) {
+    /** Fires for the whole sale, late enough that other plugins have set the multiplier. */
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
+    fun handle(event: EcoShopSellEvent) {
         val player = event.player
 
         this.dispatch(
@@ -33,7 +35,7 @@ object TriggerBuyItem : Trigger("buy_item") {
                 player = player,
                 location = player.location,
                 event = event,
-                value = event.value
+                value = event.value * event.amount * event.multiplier
             )
         )
     }
